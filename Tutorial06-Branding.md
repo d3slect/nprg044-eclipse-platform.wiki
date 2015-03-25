@@ -20,7 +20,7 @@ Here we use a small hierarchy created with a mixed top-down and bottom-up approa
 The basic structure is defined using a top-down approach - see the `<link toc=... />` elements. 
 The bottom-up approach is represented here by the `<anchor>` elements that indicate locations where other plugins can contribute something.
 
-```
+```xml
 <toc label="T4Eclipse Documentation">
 	<anchor id="pre" />
 	
