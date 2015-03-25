@@ -15,4 +15,4 @@ This is a tutorial for the Eclipse-related part of the course [Netbeans and Ecli
 
 ## Source code
 
-Source code for each lecture can be found in [SVN repository](http://code.google.com/a/eclipselabs.org/p/nprg044-eclipse-platform/source/browse/trunk/2014-15).
+Source code for each lecture can be found in [Git repository](https://github.com/d3slect/nprg044-eclipse-platform).
