@@ -1,5 +1,3 @@
-# Twitter client example design
-
 # Example: Twitter client
 
 <wiki:toc max_depth="2" />
@@ -11,7 +9,12 @@ Create a Twitter client as an updateable Eclipse application (PDE as well as sta
 ## Wireframe
 
 Application wireframe:
+
 http://svn.codespot.com/a/eclipselabs.org/nprg044-eclipse-platform/wiki/images/twitter-client-wireframe.png
+
+[[https://github.com/d3slect/nprg044-eclipse-platform/wiki/images/twitter-client-wireframe.png]]
+
+[[images/twitter-client-wireframe.png]]
 
 ## Details
 
