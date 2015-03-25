@@ -21,7 +21,7 @@ See http://help.eclipse.org/juno/topic/org.eclipse.platform.doc.isv/guide/swt_th
  - Class `SWT` - contains definition of style bits. E.g., SWT.YES, SWT.NO, SWT.VERTICAL, SWT.BORDER. Interpretation of the style bits depends on a particular widget (e.g., SWT.SINGLE - single selection, single line).
 
 Typical structure of standalone SWT application implementation:
-```
+```java
   public static void main (String [args) {
       // create the top-level window	  
       Display display = new Display();
@@ -46,7 +46,7 @@ Typical structure of standalone SWT application implementation:
    }
 ```
 
-http://svn.codespot.com/a/eclipselabs.org/nprg044-eclipse-platform/wiki/images/swt-example00.png
+[[images/swt-example00.png]]
 
 Observations:
  - A new widget always requires its parent.
@@ -97,7 +97,7 @@ Class `GC` (graphical context) can be used to draw customized widgets. See http:
  - create a new plug-in project `swt.examples`
  - add the `org.eclipse.ui` plug-in into dependencies
  - create a new class `swt.examples.Example01` with the main method
-```
+```java
 // based on SWT code snippets http://www.eclipse.org/swt/snippets/
 public class Example01 {	
 	public static void main(String[args) {
@@ -143,7 +143,7 @@ public class Example01 {
 ```
  - run the class `swt.examples.Example01` as a *Java Application* !
 
-http://svn.codespot.com/a/eclipselabs.org/nprg044-eclipse-platform/wiki/images/swt-example01.png
+[[images/swt-example01.png]]
 
   ||*Note: for more SWT code snippets please visit http://www.eclipse.org/swt/snippets/.*||
 
@@ -151,7 +151,7 @@ http://svn.codespot.com/a/eclipselabs.org/nprg044-eclipse-platform/wiki/images/s
 
 See [swt.examples.Example02](http://code.google.com/a/eclipselabs.org/p/nprg044-eclipse-platform/source/browse/trunk/2013-14/03-ui-basics-views/swt.examples/src/swt/examples/Example02.java).
 
-http://svn.codespot.com/a/eclipselabs.org/nprg044-eclipse-platform/wiki/images/swt-form-layout-example.png
+[[images/swt-form-layout-example.png]]
 
 ## JFace
 
@@ -191,7 +191,7 @@ The shared implementation is provided by the `ContentViewer` class:
 
 See [jface.examples.Example01](http://code.google.com/a/eclipselabs.org/p/nprg044-eclipse-platform/source/browse/trunk/2013-14/03-ui-basics-views/jface.examples/src/jface/examples/Example01.java).
 
-http://svn.codespot.com/a/eclipselabs.org/nprg044-eclipse-platform/wiki/images/jface-table-viewer-example.png
+[[images/jface-table-viewer-example.png]]
 
 # Workbench UI
 
@@ -251,14 +251,14 @@ Important points:
     - implements the class (inherits from the `ViewPart` class)
       - method `createPartControl(Composite parent)
         - create `GridLayout`, pass it to `parent.setLayout()`
-```
+```java
 // grid with one column
 GridLayout layout = new GridLayout(1, true);
 parent.setLayout(layout);
 ```
         - create a `Text` control `searchBox` with the flags `SWT.SINGLE | SWT.SEARCH | SWT.ICON_SEARCH`
          - setup the layout data - `new GridData(GridData.FILL_HORIZONTAL)`
-```
+```java
 // it allows single line and supports searching
 searchBox = new Text(parent, SWT.SINGLE | SWT.SEARCH | SWT.ICON_SEARCH);		
 // modify layout: fill the available horizontal space
@@ -268,7 +268,7 @@ searchBox.setText("vtipy");
         - create a `TableViewer` control `viewer` with the flags `SWT.SINGLE | SWT.H_SCROLL | SWT.V_SCROLL | SWT.BORDER`
          - setup the layout data `new GridData(GridData.FILL_BOTH)`
            - you have to call `viewer.getControl()` to access the underlying SWT control (`TableViewer` is a JFace widget)
-```
+```java
 // it has a border and scroll bars 
 viewer = new TableViewer(parent, SWT.SINGLE | SWT.H_SCROLL | SWT.V_SCROLL | SWT.BORDER);
 // fill the available horizontal and vertical space
@@ -276,7 +276,7 @@ viewer.getControl().setLayoutData(new GridData(GridData.FILL_BOTH));
 ```
          - set the input to `viewer.setInput(getViewSite())`
       - if you need lazy content resolving then put `SWT.VIRTUAL` into the `viewer`'s flags. But, the content provider has to implement `ILazyContentProvider` instead of `IStructureContentProvider` in that case
-```
+```java
 public class TwitterMessageTimelineView extends ViewPart {
 	private static final String[COLUMN_NAMES = {"#", "username", "message"};
 	private static final int[](]) COLUMN_WIDTHS = {30, 100, 200};
@@ -359,7 +359,7 @@ public class TwitterMessageTimelineView extends ViewPart {
     - implement a content provider `MessageTimelineContentProvider` inheriting from `IStructureContentProvider`
        - implement the `inputChange` method
          - register/deregister listeners to the input, refreshing of the viewer is not necessary because it is done by the underlying infrastructure
-```
+```java
 /**
  - Notification that a different control is now the input for this provider.
  */
@@ -387,7 +387,7 @@ public void inputChanged(Viewer viewer, Object oldInput, Object newInput) {
 }
 ```
        - add a key listener
-```
+```java
 private KeyListener keyListener = new KeyAdapter() {
 	private String username;
 		
@@ -417,7 +417,7 @@ private KeyListener keyListener = new KeyAdapter() {
 ```
        - implement the `getElements` method
         - parameter `inputElement` is an input element set by calling the `setInput` method of the viewer
-```
+```java
 public Object[getElements(Object inputElement) {
 	String username = getUsername(inputElement);
 	if (username == null || username.equals("")) {
@@ -462,7 +462,7 @@ private String getUsername(Object inputElement) {
      - it is neccessary to return the right text/image for each column
        - there is also another way via the method `TableViewerColumn.setLabelProvider()` to configure separated label provider for each column
      - for images you can use built-in images accessible via the call `PlatformUI.getWorkbench().getSharedImages().getImage(ISharedImages.IMG_OBJ_ELEMENT);`
-```
+```java
 public class MessageTimelineLabelProvider extends LabelProvider implements ITableLabelProvider {
 
 	// return image (a part of the label) for the given column
