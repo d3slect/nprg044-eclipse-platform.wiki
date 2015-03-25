@@ -1,5 +1,3 @@
-# Tutorial about OSGi basics
-
 # Tutorial #1 - OSGi basics
 
 See [slides](http://svn.codespot.com/a/eclipselabs.org/nprg044-eclipse-platform/slides/2014-15/01-osgi/01-osgi.pdf).
