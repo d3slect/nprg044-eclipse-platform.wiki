@@ -1,5 +1,3 @@
-# Eclipse Platform Basics
-
 # Eclipse basics
 
 <wiki:toc max_depth="3" />
