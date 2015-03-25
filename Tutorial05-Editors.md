@@ -171,7 +171,7 @@ The class `TextEditor` is highly configurable and supports:
     - *ID* = `cz.cuni.mff.d3s.nprg044.twitter.editor.MarkdownTextEditor`
     - *extension* = `markdown`
   - implement the class `cz.cuni.mff.d3s.nprg044.twitter.editor.text.MarkdownTextEditor` extending the class `TextEditor`
-```
+```java
 public class MarkdownTextEditor extends TextEditor {
 	
 	private ColorManager colorManager;
@@ -217,7 +217,7 @@ Document provider can also provide information about hidden annotations (i.e., t
 </table>
 
 Implement the class `MarkdownTextDocumentProvider`:
-```
+```java
 public class MarkdownTextDocumentProvider extends FileDocumentProvider {
 	/**
 	 - Return an IDocument object that allows to work with the actual text representation
@@ -252,7 +252,7 @@ Multiple partitioning strategies can be registered (see interface `IDocumentExte
 
 It is recommended to use the rule-based partitioning via `FastPartitioner` which needs a scanner that recognizes different partitions. 
 In our case, we have four partitions that follow the markdown syntax rules (heading1, heading2, bold, italics):
-```
+```java
 public class MarkdownTextPartitionScanner extends RuleBasedPartitionScanner {
 	public static final String MARKDOWN_H1 = "__markdown_h1";
 	public static final String MARKDOWN_H2 = "__markdown_h2";
@@ -295,7 +295,7 @@ The class `TextEditor` internally uses the `SourceViewer` JFace widget (see the 
   - register the supported content types
     - there are 4 content types from the partitioner
     - the rest of the text is represented by IDocument.DEFAULT_CONTENT_TYPE (the default content type)
-```
+```java
 public class MarkdownTextEditorConfiguration extends SourceViewerConfiguration {
 
 	@Override
@@ -320,7 +320,7 @@ The coloring itself is based on the reconciler (`PresentationReconciler`) which 
 </table>
 
 In our example we use `DefaultDamagerRepairer` which is based on a scanner that returns tokens with text attributes for the given content type region to be repaired.
-```
+```java
 
 /**
  - Returns the PresentationReconciler object that is responsible for the proper
@@ -375,7 +375,7 @@ private ITokenScanner getMarkdownH1Scanner() {
 ### = Hover support =
 
 To support hovers in the text, add the following method to the implementation of `MarkdownTextEditorConfiguration`:
-```
+```java
 @Override
 public ITextHover getTextHover(ISourceViewer sourceViewer, String contentType) {
 	return new MarkdownTextHover();
@@ -418,7 +418,7 @@ public class MarkdownTextHover implements ITextHover, ITextHoverExtension2 {
 ### = Content assist support
 
 Different content assistants (e.g., for code completion) can be registered for each partition content-type:
-```
+```java
 @Override
 public IContentAssistant getContentAssistant(ISourceViewer sourceViewer) {
 	ContentAssistant assistant = new ContentAssistant();
@@ -440,7 +440,7 @@ public IContentAssistant getContentAssistant(ISourceViewer sourceViewer) {
 ```
 
  - It is recommended to use default implementation `ContentAssistant` and to specify various `IContentAssistProcessor` objects:
-```
+```java
 public class MarkdownContentAssistProcessor implements IContentAssistProcessor {
 	private static final String[](]) PROPOSALS = { "=", "==", "**", "_" };
 
@@ -494,7 +494,7 @@ We want to support the *Ctrl+B* shortcut to mark bold text in the editor:
    - add a new command `cz.cuni.mff.d3s.nprg044.twitter.editor.MarkBoldCommand`
     - implement a *default handler* `cz.cuni.mff.d3s.nprg044.twitter.editor.text.commands.MarkBoldHandler`
       - recognizes selection and encapsulates it with the `**` marks
-```
+```java
 public class MarkBoldHandler extends AbstractHandler {
 
 	@Override
@@ -543,7 +543,7 @@ A typical way of providing the implementation is via the `IAdaptable` interface:
 
  - text editor `MarkdownTextEditor` implements an adapter for the `IContentOutlinePage` interface
    - override the `getAdapter` method:
-```
+```java
 	// page that will show the text structure (headings)
 	private MarkdownTextOutlinePage outlinePage;
 	
@@ -567,7 +567,7 @@ A typical way of providing the implementation is via the `IAdaptable` interface:
 ```
  - the class `MarkdownTextOutlinePage` implements the interface `IContentOutlinePage` via extending the support class `ContentOutlinePage`
    - override the method `createControl` and provide appropriate content provider and label provider
-```
+```java
 public class MarkdownTextOutlinePage extends ContentOutlinePage  {
 
 	private IDocument input;
@@ -621,7 +621,7 @@ public class MarkdownTextOutlinePage extends ContentOutlinePage  {
    - set input via `TreeViewer.setInput`
 
  - implement the content provider `MarkdownSyntaxContentProvider` to show hierarchy of the level1 and level2 headings.
-```
+```java
 public class MarkdownSyntaxContentProvider implements ITreeContentProvider {
 
 	private static final Object[EMPTY = {};
@@ -747,7 +747,7 @@ public class MarkdownSyntaxContentProvider implements ITreeContentProvider {
 If a node in the content outline is selected then the cursor should move to the corresponding section in the text editor.
 
  - in the `getAdapter` method, register a listener for selection of elements in the content outline page:
-```
+```java
 // register a listener for selection of elements in the content outline page
 outlinePage.addSelectionChangedListener(new ISelectionChangedListener() {
 	@Override
@@ -767,7 +767,7 @@ outlinePage.addSelectionChangedListener(new ISelectionChangedListener() {
 
 We want to show the appropriate content outline node highlighted if the editor cursor is placed on the location of some heading.
 The solution is to implement `CaretListener` (SWT listener) in `MarkdownTextOutlinePage`:
-```
+```java
 @Override
 public void caretMoved(CaretEvent event) {
 	try {
@@ -789,7 +789,7 @@ public void caretMoved(CaretEvent event) {
 ```
 
 The listener has to be registered during creation of `MarkdownTextOutlinePage`:
-```
+```java
 // outline page will be notified about changes of the caret position
 getSourceViewer().getTextWidget().addCaretListener(outlinePage);
 ```
@@ -803,7 +803,7 @@ getSourceViewer().getTextWidget().addCaretListener(outlinePage);
 
 To show information about the current selection, the `Property View` is provided. If we want to show a property of the node (`ITypedRegion`) selected in the content provider, the selection of the underlying tree viewer has to be propagated. 
 It means that the selection provider has to be configured in the method `createControl` of the content outline page (it registers the tree viewer as a selection producer in `ISelectionService`):
-```
+```java
 getSite().setSelectionProvider(treeViewer);
 ```
 
@@ -825,7 +825,7 @@ Hence, it is necessary to register an adapter factory for the given type:
       - _type_ = `org.eclipse.ui.views.properties.IPropertySource`
   
 Implement the factory:
-```
+```java
 public class EditorsAdapterFactory implements IAdapterFactory {
 
 	private static final Class[](]) SUPPORTED_ADAPTERS = { IPropertySource.class };
@@ -847,7 +847,7 @@ public class EditorsAdapterFactory implements IAdapterFactory {
 ```
 
 and the associated implementation of the `IPropertySource` interface:
-```
+```java
 public class TypedRegionPropertySource implements IPropertySource {
 
 	private static final String TYPED_REGION_VALUE_ID = "typedregion.value";
