@@ -1,4 +1,4 @@
-- [Introduction](Intro)
+- [Introduction](Home)
 - Tutorial structure
   - [OSGi basics](Tutorial01 OSGi Basics)
   - Eclipse basics
