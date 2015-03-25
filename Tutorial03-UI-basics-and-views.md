@@ -1,5 +1,3 @@
-# UI Basics and Views
-
 # Eclipse UI basics and views
 
 <wiki:toc max_depth="2" />
