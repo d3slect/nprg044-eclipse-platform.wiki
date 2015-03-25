@@ -105,5 +105,5 @@ Normally, `splash.bmp` figure is shown if it is located in the root directory of
 
   - Eclipse Help - Product customization - http://help.eclipse.org/juno/topic/org.eclipse.platform.doc.isv/guide/product_configproduct.htm
   - Eclipse Article - Branding your Application - http://www.eclipse.org/articles/Article-Branding/branding-your-application.html
-  - IBM developerworks - ** http://www.ibm.com/developerworks/opensource/library/os-ecfeat/index.html
-  - Lars Vogella - RCP Tutorial - http://www.vogella.de/articles/EclipseRCP/article.html
+  - IBM developerworks - **http://www.ibm.com/developerworks/opensource/library/os-ecfeat/index.html**
+  - **Lars Vogella - RCP Tutorial - http://www.vogella.de/articles/EclipseRCP/article.html**
