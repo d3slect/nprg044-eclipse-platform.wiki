@@ -1,5 +1,3 @@
-# Advanced UI, Perspectives, Wizards
-
 # Advanced UI, perspectives, wizards
 
 <wiki:toc max_depth="2" />
