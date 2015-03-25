@@ -46,7 +46,7 @@ The class `IEditorInput` represents the input which will be managed by the edito
      - to access parent SWT container use the method `getContainer()`
      - numbering of pages is 0-based
 
-```
+```java
 private TextEditor textEditor;
 private ListViewer listViewer;
 
@@ -88,7 +88,7 @@ private void createPage1() {
 ```
 
    - implement save methods by delegating them on the `textEditor` widget
-```
+```java
 @Override
 public void doSave(IProgressMonitor monitor) {
 	// tell editor to save its content
@@ -107,7 +107,7 @@ public boolean isSaveAsAllowed() {
 ```
 
    - fill the `listViewer` widget only if it is shown:
-```
+```java
 // notification that some page (tab) has been activated (displayed)
 @Override
 protected void pageChange(int newPageIndex) {
