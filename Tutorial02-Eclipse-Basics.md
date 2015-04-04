@@ -181,7 +181,7 @@ How?
  - Edit the code of `TwitterTestActivator` and put `System.out.println` calls into the constructor, start and stop methods.
    - ||Hint: start typing `sys` and then press *Ctrl+space*, the template dialog will be shown and you can select the required option (e.g., `System.out.println`)||
  - Append the method `showUserStatus()`
-```
+```java
 protected void showUserStatus(String username) {
     try {
         Twitter twitter = TwitterAuthUtil.getTwitterInstance();		
@@ -289,7 +289,7 @@ Placement-modifiers represents a position in the given menu/toolbar/popup - for 
    - add the extension `org.eclipse.ui.handlers`
      - define a new handler for the given command `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus`
      - implement the handler class (click on the link *class*):
-```
+```java
 public class ShowUserStatusHandler extends AbstractHandler {
 
 	public ShowUserStatusHandler() {
