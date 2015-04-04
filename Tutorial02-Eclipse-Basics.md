@@ -4,8 +4,8 @@
 
 ## Overall Plan
 
-The overall plan of the lectures about Eclipse is to show basics of the Eclipse RCP development on a simple example of [[Example Twitter Client Design|Twitter client]]. 
-The tutorial and source code are published at http://code.google.com/a/eclipselabs.org/p/nprg044-eclipse-platform/. 
+The overall plan of the lectures about Eclipse is to show basics of the Eclipse RCP development on a simple example of [[Twitter client|Example Twitter Client Design]]. 
+The tutorial and source code are published at https://github.com/d3slect/nprg044-eclipse-platform/. 
 
 This text serves as an outline for the lectures.
  
@@ -16,7 +16,7 @@ Unpack the downloaded archive and run the command `eclipse`.
 
 ## Basic concepts of Eclipse Workbench
 
-### =Eclipse platform design=
+### Eclipse platform design
 
 Eclipse IDE is a Java application running on top of the extended OSGi Equinox runtime. It is composed of OSGi bundles called Eclipse plugins.
 http://svn.codespot.com/a/eclipselabs.org/nprg044-eclipse-platform/wiki/images/eclipse-architecture.jpg 
@@ -25,7 +25,7 @@ http://svn.codespot.com/a/eclipselabs.org/nprg044-eclipse-platform/wiki/images/e
     - *Plugin* - an extended OSGi bundle. Defines `MANIFEST.MF` (bundle metadata) and `plugin.xml` (plugin metadata).
   - *Workbench UI* - View of the platform. Defines extension points to inject new views and editors.
 
-### =Eclipse installation=
+### Eclipse installation
 
 Important files and directories
 ```
@@ -39,7 +39,7 @@ eclipse/
  - eclipse.ini
 ```
 
-### =Eclipse launcher=
+### Eclipse launcher
 
 Eclipse can be started using a binary launcher which detects the available Java platform and launches the Eclipse Java application:
 Parameters of the Eclipse Java application are stored in the file `eclipse.ini`.
@@ -78,39 +78,39 @@ Other useful arguments are (see also [Running Eclipse help page](http://help.ecl
 
 ### Basic terminology of Eclipse workbench
 
-### =Workbench=
+### Workbench
 
 The active Eclipse window. It is also referred to as the *desktop development environment*. It contains a *workbench page* composed of views and editors.
 
-### =Perspective=
+### Perspective
 
 Eclipse IDE provides multiple workbench configurations, called *perspectives*. A perspective defines the organization of the workbench - layout of *views*, *editors*, *menus*, toolbars and their items. 
 
-### =Page=
+### Page
 
 Defines mechanism of grouping included parts - views and editors.
 
-### =Menus and toolbars=
+### Menus and toolbars
 
-### =Views=
+### Views
 
 A view typically shows a structural information, properties, or additional information about the edited document.
 
-### =Editors=
+### Editors
 
 An editor is used to edit, view, or browse a document (e.g., file, virtual node).
 
-### =Workspace=
+### Workspace
 
 It is a core working area (i.e., directory) where your instance of Eclipse is running. It can be changed. It contains a set of various projects.
 
-### =Projects=
+### Projects
 
 Project is a directory containing the *.project* file describing project's metadata (name, dependencies, builders). The project's directory can be a part of the workspace directory or just linked to a workspace (typically used when the project is a part of a SVN/HG repository).
 
 http://svn.codespot.com/a/eclipselabs.org/nprg044-eclipse-platform/wiki/screens/eclipse-terminology.png
 
-### =Resources=
+### Resources
 
 A resource represents an entity inside the project - it can be mapped to some existing entity (e.g., a file, folder, or a server) or it can be virtual. The Eclipse platform introduces its own resource model and management.
 
@@ -118,7 +118,7 @@ A resource represents an entity inside the project - it can be mapped to some ex
 
 An Eclipse plug-in is an OSGi bundle with additional meta-information stored in the file `plugin.xml` (e.g., extension point definitions). It also brings additional MANIFEST.MF headers (e.g., `Eclipse-BundleShape` for controlling if the plugin should be deployed as a jar file or unpacked).
 
-### =Plug-in Project structure=
+### Plug-in Project structure
 
 ```
 simple-eclipse-plugin\
@@ -129,7 +129,7 @@ simple-eclipse-plugin\
   - plugin.xml
 ```
 
-### =Extension point=
+### Extension point
 
 It is a well-defined (via xsd) location in the Eclipse infrastructure which helps plug-ins to contribute into the UI or Eclipse platform.
 For example, definition of new views, editors, actions, jobs, early startup initializers.
@@ -212,7 +212,7 @@ Launch configuration can be used in two modes:
   - regular run
   - debugging
 
-### =Create launch configuration=
+### Create launch configuration
 
  - *Toolbar > Run > Launch configurations*
  - Create a new *Eclipse application* launch configuration:
@@ -263,7 +263,7 @@ Commands are defined via extension points:
   - `org.eclipse.ui.bindings` - associate a given key shorcut with a command.
   - `org.eclipse.ui.menus` - define a location in the Eclipse UI where the command is shown.
 
-### = Commands contribution =
+### Commands contribution
 
 The extension point `org.eclipse.ui.menus` defines a place where the command contributes. 
 The location is defined via locationURI which have the structure `<scheme>:<menu-id>[?<placement-modifier>]`
@@ -373,7 +373,7 @@ See the reference documentation for the interface `org.eclipse.ui.ide.IIDEAction
   1. Add the *About action* into the main *Help* menu.
   1. Add the *About action* into all pop-up menus
 
-## Useful Hints =
+## Useful Hints
 
 It is useful to learn basic shortcuts to speed up Eclipse development:
   - Open type - *Ctrl+Shift+T*
