@@ -2,6 +2,22 @@
 
 <wiki:toc max_depth="3" />
 
+* [Overall Plan](#overall-plan)
+* [Eclipse installation](#eclipse-installation)
+* [Basic concepts of Eclipse Workbench](#basic-concepts-of-eclipse-workbench)
+  * [Basic terminology of Eclipse workbench](#basic-terminology-of-eclipse-workbench)
+  * [Eclipse Plug-in](#eclipse-plug-in)
+* [Plug-in project from existing JAR: cz.cuni.mff.d3s.nprg044.twitter.api](#plug-in-project-from-existing-JAR-cz.cuni.mff.d3s.nprg044.twitter.api)
+* [Simple plug-in project: cz.cuni.mff.d3s.nprg044.twitter.api.test](#simple-plug-in-project:cz.cuni.mff.d3s.nprg044.twitter.api.test)
+  * [Run the plug-in](#run-the-plug-in)
+  * [Debugging](#debugging)
+* [Commands](#commands)
+* [Plug-in defining commands: cz.cuni.mff.d3s.nprg044.twitter.commands](#plug-in-defining-commands: cz.cuni.mff.d3s.nprg044.twitter.commands)
+  * [Your tasks (exercise)](#your-tasks-(exercise))
+* [Useful Hints](#useful-hints)
+* [Recommended reading & links](#recommended-reading-&-links)
+ 
+
 ## Overall Plan
 
 The overall plan of the lectures about Eclipse is to show basics of the Eclipse RCP development on a simple example of [[Twitter client|Example Twitter Client Design]]. 
@@ -19,7 +35,7 @@ Unpack the downloaded archive and run the command `eclipse`.
 ### Eclipse platform design
 
 Eclipse IDE is a Java application running on top of the extended OSGi Equinox runtime. It is composed of OSGi bundles called Eclipse plugins.
-http://svn.codespot.com/a/eclipselabs.org/nprg044-eclipse-platform/wiki/images/eclipse-architecture.jpg 
+[[images/eclipse-architecture.jpg]]
 
   - *Platform runtime* - Defines the extension points and plug-in model. It dynamically discovers plug-ins and maintains information about the plug-ins and their extension points in a platform registry. Plug-ins are started when required according to the user operation of the platform. The runtime is implemented using the OSGi framework. The runtime kernel is constituted by the plugins `org.eclipse.core.runtime` and `org.eclipse.osgi`.
     - *Plugin* - an extended OSGi bundle. Defines `MANIFEST.MF` (bundle metadata) and `plugin.xml` (plugin metadata).
@@ -106,9 +122,10 @@ It is a core working area (i.e., directory) where your instance of Eclipse is ru
 
 ### Projects
 
-Project is a directory containing the *.project* file describing project's metadata (name, dependencies, builders). The project's directory can be a part of the workspace directory or just linked to a workspace (typically used when the project is a part of a SVN/HG repository).
+Project is a directory containing the *.project* file describing project's metadata (name, dependencies, builders). The project's directory can be a part of the workspace directory or just linked to a workspace (typically used when the project is a part of a SVN/Hg/Git repository).
 
-http://svn.codespot.com/a/eclipselabs.org/nprg044-eclipse-platform/wiki/screens/eclipse-terminology.png
+
+[[screens/eclipse-terminology.png]]
 
 ### Resources
 
