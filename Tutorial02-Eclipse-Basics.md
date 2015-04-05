@@ -198,7 +198,7 @@ How?
  - Edit MANIFEST.MF and add the plug-ins `cz.cuni.mff.d3s.nprg044.twitter.api` and `cz.cuni.mff.d3s.nprg044.twitter.auth` to Dependencies
    - Download the bundle `cz.cuni.mff.d3s.nprg044.twitter.auth` from the subversion repository and change the authentication credentials based on `twitter4j.properties`
  - Edit the code of `TwitterTestActivator` and put `System.out.println` calls into the constructor, start and stop methods.
-   - ||Hint: start typing `sys` and then press *Ctrl+space*, the template dialog will be shown and you can select the required option (e.g., `System.out.println`)||
+   - <table><tr><td>Hint: start typing <code>sys</code> and then press <i>Ctrl+space</i>, the template dialog will be shown and you can select the required option (e.g., <code>System.out.println</code>)</td></tr></table>
  - Append the method `showUserStatus()`
 ```java
 protected void showUserStatus(String username) {
