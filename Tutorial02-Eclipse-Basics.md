@@ -7,15 +7,15 @@
 * [Basic concepts of Eclipse Workbench](#basic-concepts-of-eclipse-workbench)
   * [Basic terminology of Eclipse workbench](#basic-terminology-of-eclipse-workbench)
   * [Eclipse Plug-in](#eclipse-plug-in)
-* [Plug-in project from existing JAR: cz.cuni.mff.d3s.nprg044.twitter.api](#plug-in-project-from-existing-JAR-cz.cuni.mff.d3s.nprg044.twitter.api)
-* [Simple plug-in project: cz.cuni.mff.d3s.nprg044.twitter.api.test](#simple-plug-in-project:cz.cuni.mff.d3s.nprg044.twitter.api.test)
+* [Plug-in project from existing JAR: cz.cuni.mff.d3s.nprg044.twitter.api](#plug-in-project-from-existing-jar-czcunimffd3snprg044twitterapi)
+* [Simple plug-in project: cz.cuni.mff.d3s.nprg044.twitter.api.test](#simple-plug-in-project-czcunimffd3snprg044twitterapitest)
   * [Run the plug-in](#run-the-plug-in)
   * [Debugging](#debugging)
 * [Commands](#commands)
-* [Plug-in defining commands: cz.cuni.mff.d3s.nprg044.twitter.commands](#plug-in-defining-commands: cz.cuni.mff.d3s.nprg044.twitter.commands)
-  * [Your tasks (exercise)](#your-tasks-(exercise))
+* [Plug-in defining commands: cz.cuni.mff.d3s.nprg044.twitter.commands](#plug-in-defining-commands-czcunimffd3snprg044twittercommands)
+  * [Your tasks (exercise)](#your-tasks-exercise)
 * [Useful Hints](#useful-hints)
-* [Recommended reading & links](#recommended-reading-&-links)
+* [Recommended reading & links](#recommended-reading--links)
  
 
 ## Overall Plan
