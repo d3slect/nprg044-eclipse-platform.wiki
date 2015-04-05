@@ -85,10 +85,13 @@ Other useful arguments are (see also [Running Eclipse help page](http://help.ecl
   - `-consoleLog` : shows log messages from the Eclipse Java application
   - `-clean` : cleans cached data, bundles, services information
 
+<table><tr><td> Note: <i>Sometimes it is recommended to increase the parameter XX:MaxPermSize.</i> </td></tr></table>
 
-<table><tr><td> Note: *Sometimes it is recommended to increase the parameter XX:MaxPermSize.* </td></tr></table>
+<table><tr><td>Note: <i>Product defines an application to be run. The default Eclipse installation runs <code>org.eclipse.ui.ide.workbench</code>. However, it can be changed. See the OSGi specification (<code>org.osgi.service.application</code>), the Eclipse extension point 
 
-<table><tr><td>Note: *Product defines an application to be run. The default Eclipse installation runs `org.eclipse.ui.ide.workbench`. However, it can be changed. See the OSGi specification (`org.osgi.service.application`), the Eclipse extension point [`org.eclipse.core.runtime.applications`](http://help.eclipse.org/juno/topic/org.eclipse.platform.doc.isv/reference/extension-points/org_eclipse_core_runtime_applications.html) and the product definition.*</td></tr></table>
+<a href="http://help.eclipse.org/juno/topic/org.eclipse.platform.doc.isv/reference/extension-points/org_eclipse_core_runtime_applications.html"><code>org.eclipse.core.runtime.applications</code></a>
+
+and the product definition.</i></td></tr></table>
 
 
 ### Basic terminology of Eclipse workbench
