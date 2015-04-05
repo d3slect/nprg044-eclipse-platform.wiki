@@ -157,7 +157,7 @@ For example, definition of new views, editors, actions, jobs, early startup init
 
 ## Plug-in project from existing JAR: `cz.cuni.mff.d3s.nprg044.twitter.api`
 
-  ||Goal: *Create an Eclipse plug-in from an existing JAR file*||
+  <table><tr><td>Goal: <i>Create an Eclipse plug-in from an existing JAR file</i></td></tr></table>
 
 Why?
 If you need to bundle a 3rd party library as an OSGi/Eclipse bundle.
@@ -175,13 +175,13 @@ How?
    - tab: hide internal/implementation packages (**internal**)
      - *good practice* is to publish only API packages
  
-   ||Note: _If you change the project build-path or MANIFEST.MF, they can be resynchronized. In such a case, you can open the file MANIFEST.MF, and on the first tab click on 'Update build path...'||
+   <table><tr><td>Note: <i>If you change the project build-path or MANIFEST.MF, they can be resynchronized. In such a case, you can open the file MANIFEST.MF, and on the first tab click on 'Update build path...'</i></td></tr></table>
  
 -----
 
 ## Simple plug-in project: `cz.cuni.mff.d3s.nprg044.twitter.api.test`
 
-  ||Goal: *Create a simple plug-in with an activator and log some messages in the activator. Launch the plugin and try to debug it.*||
+  <table><tr><td>Goal: <i>Create a simple plug-in with an activator and log some messages in the activator. Launch the plugin and try to debug it.</i></td></tr></table>
 
  - Create a new plugin-project
   - menu *New > Project > Plug-in Project*:
