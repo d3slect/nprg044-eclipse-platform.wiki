@@ -1,7 +1,5 @@
 # Eclipse basics
 
-<wiki:toc max_depth="3" />
-
 * [Overall Plan](#overall-plan)
 * [Eclipse installation](#eclipse-installation)
 * [Basic concepts of Eclipse Workbench](#basic-concepts-of-eclipse-workbench)
@@ -87,9 +85,10 @@ Other useful arguments are (see also [Running Eclipse help page](http://help.ecl
   - `-consoleLog` : shows log messages from the Eclipse Java application
   - `-clean` : cleans cached data, bundles, services information
 
-  ||Note: *Sometimes it is recommended to increase the parameter XX:MaxPermSize.*||
 
-  ||Note: *Product defines an application to be run. The default Eclipse installation runs `org.eclipse.ui.ide.workbench`. However, it can be changed. See the OSGi specification (`org.osgi.service.application`), the Eclipse extension point [`org.eclipse.core.runtime.applications`](http://help.eclipse.org/juno/topic/org.eclipse.platform.doc.isv/reference/extension-points/org_eclipse_core_runtime_applications.html) and the product definition.*||
+<table><tr><td> Note: *Sometimes it is recommended to increase the parameter XX:MaxPermSize.* </td></tr></table>
+
+<table><tr><td>Note: *Product defines an application to be run. The default Eclipse installation runs `org.eclipse.ui.ide.workbench`. However, it can be changed. See the OSGi specification (`org.osgi.service.application`), the Eclipse extension point [`org.eclipse.core.runtime.applications`](http://help.eclipse.org/juno/topic/org.eclipse.platform.doc.isv/reference/extension-points/org_eclipse_core_runtime_applications.html) and the product definition.*</td></tr></table>
 
 
 ### Basic terminology of Eclipse workbench
