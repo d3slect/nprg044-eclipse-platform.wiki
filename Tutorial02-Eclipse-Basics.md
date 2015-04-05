@@ -373,7 +373,7 @@ public class ShowUserStatusHandler extends AbstractHandler {
     - define a new *key* (e.g., M1+6 means Ctrl+6)
    - add the extension `org.eclipse.ui.menus`
     - add new *menuContribution*
-      - set *locatioURI* to `menu:org.eclipse.ui.main.menu?after=additions`
+      - set *locationURI* to `menu:org.eclipse.ui.main.menu?after=additions`
       - add new *menu* subelement called *Twitter*
        - add new *command* subelement for the command `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus`
     - add another *menuContribution*
