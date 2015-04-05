@@ -52,9 +52,7 @@ Observations:
  - A new widget always requires its parent.
  - An object of the class `Widget` represents a handle to the OS resource. Needs to be disposed explicitly!
 
-<table>
-  <tr><td>Note: _SWT requires the user to explicitly free any OS resources which were allocated. In SWT, the `Widget.dispose()` method is used to free resources associated with a widget._</td></tr>
-</table>
+<table><tr><td>Note: SWT requires the user to explicitly free any OS resources which were allocated. In SWT, the <code>Widget.dispose()</code> method is used to free resources associated with a widget.</td></tr></table>
 
 There are several simple rules for disposing widgets:
   - If the user creates a widget using its constructor, he/she also has to dispose it.
@@ -147,7 +145,7 @@ public class Example01 {
 
   ||*Note: for more SWT code snippets please visit http://www.eclipse.org/swt/snippets/.*||
 
-### = Form layout example =
+### Form layout example
 
 See [swt.examples.Example02](http://code.google.com/a/eclipselabs.org/p/nprg044-eclipse-platform/source/browse/trunk/2013-14/03-ui-basics-views/swt.examples/src/swt/examples/Example02.java).
 
@@ -183,11 +181,9 @@ The shared implementation is provided by the `ContentViewer` class:
 
   ||Note: *Instances of the particular content and label providers are not intended to be shared across multiple viewers. Even if all your viewers use the same type of a content or label provider, each viewer should be initialized with its own instance of the provider class. The provider life cycle protocol is designed for a 1-to-1 relationship between a provider and its viewer.*||
  
-### = Table viewer example =
+### Table viewer example
 
-<table>
-  <tr><td>*Goal: create a simple application showing a list of followers for a given twitter user.*</td></tr>
-</table>
+<table><tr><td>Goal: <i>Create a simple application showing a list of followers for a given twitter user.</i></td></tr></table>
 
 See [jface.examples.Example01](http://code.google.com/a/eclipselabs.org/p/nprg044-eclipse-platform/source/browse/trunk/2013-14/03-ui-basics-views/jface.examples/src/jface/examples/Example01.java).
 
@@ -210,7 +206,7 @@ The class `IWorkbenchPart`:
  - method `Image getTitleImage()`
  - method `void setFocus()` - asks this part to take focus within the workbench. The part must assign focus to one of the controls contained in the part's parent composite. It is called by the workbench.
 
-  ||Note: *There are also interfaces `IWorkbenchPart2` and `IWorkbenchPart3`. They represent new versions of `IWorkbenchPart`. This is a common concept of introducing new version of interfaces in Eclipse.*||
+  <table><tr><td>Note: There are also interfaces <code>IWorkbenchPart2</code> and <code>IWorkbenchPart3</code>. They represent new versions of <code>IWorkbenchPart</code>. This is a common concept of introducing new version of interfaces in Eclipse.</td></tr></table>
 
 The class `IViewPart`:
  - `void init(IViewSite site)` - initializes this view with the given view site. It is called by the workbench automatically during initialization of the part.
@@ -231,7 +227,7 @@ Important points:
 
 ### Example: `cz.cuni.mff.d3s.nprg044.twitter.ui.view`
 
-  || Note: *Plug-in name follows the common Eclipse naming convention - plug-in contributes into the UI by providing new views hence its name contains the `ui.view` suffix.*||
+  <table><tr><td> Note: Plug-in name follows the common Eclipse naming convention - plug-in contributes into the UI by providing new views hence its name contains the <code>ui.view</code> suffix.*</td></tr></table>
 
   Goal: *Create a plugin that provides a view showing the message timeline for a given Twitter user.*
 
