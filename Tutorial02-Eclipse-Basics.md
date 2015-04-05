@@ -246,13 +246,13 @@ Launch configuration can be used in two modes:
         - only your plug-in and its dependencies will make a *target platform* of the new Eclipse
  - click on *Run*
 
- ||Hint #1: If your plug-in is not started then look at the status of the plug-in in the *Plug-in Registry* view. To start a stopped plug-in, it is necessary to enable advanced properties in the context menu of the view.||
+ <table><tr><td>Hint #1: If your plug-in is not started then look at the status of the plug-in in the <i>Plug-in Registry</i> view. To start a stopped plug-in, it is necessary to enable advanced properties in the context menu of the view.</td></tr></table> 
  
- ||Hint #2: If your plug-in is not started, look at *Error View* (*Window > Show View > Error Log*)|| 
+ <table><tr><td>Hint #2: If your plug-in is not started, look at <i>Error View</i> (<i>Window &gt; Show View &gt; Error Log</i>)</td></tr></table> 
  
- ||Hint #3: You can also use the OSGi console, to observe a state of the running Eclipse platform. See *Console View*, select *Open Console* icon, option *Host OSGi Console*.||
+ <table><tr><td>Hint #3: You can also use the OSGi console, to observe a state of the running Eclipse platform. See <i>Console View</i>, select <i>Open Console</i> icon, option <i>Host OSGi Console</i>.</td></tr></table> 
 
- ||Hint #4: For tracking plug-in dependencies, it is possible to use the views *Plug-ins* or *Target Platform State*.||
+ <table><tr><td>Hint #4: For tracking plug-in dependencies, it is possible to use the views <i>Plug-ins</i> or <i>Target Platform State</i>.</td></tr></table> 
      
 ### Debugging
 
@@ -274,7 +274,7 @@ A *command* represents an activity which can be launched from different places i
 It is handled by a *handler* according to a context (e.g., a selected object, active editor or a view).
 Furthermore, a command can have associated key-bindings which are also activated according to a context.
 
-  ||Note: *Commands and handlers represent new approach which should replace the old approach of actions. However actions are still used.*||
+  <table><tr><td>Note: <i>Commands and handlers represent new approach which should replace the old approach of actions. However actions are still used.</i></td></tr></table>
 
 Commands are defined via extension points:
   - `org.eclipse.ui.commands` - commands definition, commands category definition
@@ -295,7 +295,7 @@ Placement-modifiers represents a position in the given menu/toolbar/popup - for 
 
 ## Plug-in defining commands: `cz.cuni.mff.d3s.nprg044.twitter.commands`
 
-  ||Goal: *Define a plug-in which will provide an action showing the user status*||
+  <table><tr><td>Goal: <i>Define a plug-in which will provide an action showing the user status</i></td></tr></table>
 
   - create a new plug-in project `cz.cuni.mff.d3s.nprg044.twitter.commands`
   - tab *Dependencies*:
@@ -382,7 +382,7 @@ public class ShowUserStatusHandler extends AbstractHandler {
           - add new *command* subelement for command `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus`
             - define its icon and tool-tip
 
-  ||Note: *A good practice is to define elements' IDs hierarchically with meaningful parts, e.g., `cz.cuni.mff.d3s.nprg044.twitter.commands.AuthorizeUser`.*||
+  <table><tr><td>Note: <i>A good practice is to define elements' IDs hierarchically with meaningful parts, e.g., <code>cz.cuni.mff.d3s.nprg044.twitter.commands.AuthorizeUser</code>.</i></td></tr></table>
 
 See the reference documentation for the interface `org.eclipse.ui.ide.IIDEActionConstants` to find location URIs for the standard menus (File, Search, Window, etc).
 
