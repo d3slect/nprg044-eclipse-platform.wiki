@@ -250,6 +250,7 @@ Launch configuration can be used in two modes:
       - Select *Plug-ins selected below only*
       - Click on *Deselect all*
       - Select only `cz.cuni.mff.d3s.nprg044.twitter.api.test`
+        <table><tr><td>Unfortunately, in current version of Eclipse you have to also manually select `org.eclipse.pde.core` and `org.eclipse.ui.ide.application` plugins and check <i>Include optional dependencies when computing required plug-ins</i>.</td></tr></table>
       - Click on *Add required plug-ins only*
         - only your plug-in and its dependencies will make a *target platform* of the new Eclipse
  - click on *Run*
