@@ -158,7 +158,7 @@ simple-eclipse-plugin\
 
 It is a well-defined (via xsd) location in the Eclipse infrastructure which helps plug-ins to contribute into the UI or Eclipse platform.
 
-<table><tr><td>In Eclipse 4 the views, editors or actions are defined via _application model_ file (.e4xmi). Extension points are used less often.</td></tr></table>
+<table><tr><td>In Eclipse 4 the views, editors or actions are defined via <i>application model</i> file (.e4xmi). Extension points are used less often.</td></tr></table>
 
 -----
 
