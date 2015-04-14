@@ -157,7 +157,8 @@ simple-eclipse-plugin\
 ### Extension point
 
 It is a well-defined (via xsd) location in the Eclipse infrastructure which helps plug-ins to contribute into the UI or Eclipse platform.
-For example, definition of new views, editors, actions, jobs, early startup initializers.
+
+<table><tr><td>In Eclipse 4 the views, editors or actions are defined via _application model_ file (.e4xmi). Extension points are used less often.</td></tr></table>
 
 -----
 
