@@ -121,6 +121,9 @@ A view typically shows a structural information, properties, or additional infor
 
 An editor is used to edit, view, or browse a document (e.g., file, virtual node).
 
+<table><tr><td> Note: Views and Editors are both called <i>Parts</i> in eclipse terminology.</td></tr></table>
+
+
 ### Workspace
 
 It is a core working area (i.e., directory) where your instance of Eclipse is running. It can be changed. It contains a set of various projects.
