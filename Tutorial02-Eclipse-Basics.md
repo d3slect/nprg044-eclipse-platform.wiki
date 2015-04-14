@@ -223,6 +223,7 @@ protected void showUserStatus(String username) {
     }		
 }
 ```
+  - <table><tr><td>Hint: press <i>Ctrl+o<i> to add all required imports.</td></tr></table>
 
 ### Run the plug-in
 
