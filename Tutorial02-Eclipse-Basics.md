@@ -179,10 +179,10 @@ How?
     1. uncheck the option 'Unzip JAR archives into project'
  - the wizard will create a new project and setup its MANIFEST.MF
  - revisit MANIFEST.MF
-   - tab: hide internal/implementation packages (**internal**)
+   - tab _Runtime_: hide internal/implementation packages (**internal**)
      - *good practice* is to publish only API packages
  
-   <table><tr><td>Note: <i>If you change the project build-path or MANIFEST.MF, they can be resynchronized. In such a case, you can open the file MANIFEST.MF, and on the first tab click on 'Update build path...'</i></td></tr></table>
+   <table><tr><td>Note: <i>If you change the project build-path or MANIFEST.MF, they can be resynchronized. In such a case, you can open the file MANIFEST.MF, and on the first tab click on 'Update classpath settings'</i></td></tr></table>
  
 -----
 
