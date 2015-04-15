@@ -28,9 +28,11 @@ This text serves as an outline for the lectures.
 Go to http://www.eclipse.org/downloads/ and download *Eclipse for RCP and RAP developers*. 
 Unpack the downloaded archive and run the command `eclipse`.
 
+<!--
 In running eclipse select _Help_ - _Install New Software_. Into _Work with_ add location
 `http://download.eclipse.org/e4/downloads/drops/S-0.17-201501051100/repository/`, hit enter and from the list select _Eclipse 4 - Core Tools_. Select _Next_ and confirm the installation.
 If _Install Remediation Page_ appears leave the option _Keep my installation the same and modify the items being installed..._ selected and hit _Finish_.
+-->
 
 ## Basic concepts of Eclipse Workbench
 
@@ -158,7 +160,9 @@ simple-eclipse-plugin\
 
 It is a well-defined (via xsd) location in the Eclipse infrastructure which helps plug-ins to contribute into the UI or Eclipse platform.
 
+<!--
 <table><tr><td>In Eclipse 4 the views, editors or actions are defined via <i>application model</i> file (.e4xmi). Extension points are used less often.</td></tr></table>
+-->
 
 -----
 
