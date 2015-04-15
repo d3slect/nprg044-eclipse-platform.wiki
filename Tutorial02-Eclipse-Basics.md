@@ -383,7 +383,7 @@ public class ShowUserStatusHandler extends AbstractHandler {
 }
 ```
    - add the extension `org.eclipse.ui.bindings`
-    - define a new *key* (e.g., M1+6 means Ctrl+6)
+    - define a new *key* (e.g., M1+6 means Ctrl+6), set _schemeId_ to `org.eclipse.ui.defaultAcceleratorConfiguration`
    - add the extension `org.eclipse.ui.menus`
     - add new *menuContribution*
       - set *locationURI* to `menu:org.eclipse.ui.main.menu?after=additions`
