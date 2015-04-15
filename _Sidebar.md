@@ -1,7 +1,7 @@
 - [Introduction](Home)
 - Tutorial structure
   - [OSGi basics](Tutorial01 OSGi Basics)
-  - Eclipse basics
+  - [Eclipse basics](Tutorial02 Eclipse Basics)
   - UI basics and views
   - Advanced UI, perspectives, wizards, and jobs
   - Editors
