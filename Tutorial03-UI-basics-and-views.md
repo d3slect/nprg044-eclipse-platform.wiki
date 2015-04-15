@@ -12,7 +12,7 @@ It is event-driven. The events are handled by the UI thread (the thread which cr
 
 Applications that wish to call UI code from a non-UI thread must provide a `Runnable` that calls the UI code. 
 The methods `syncExec(Runnable)` and `asyncExec(Runnable)` in the Display class are used to execute these runnables in the UI thread during the event loop. 
-See http://help.eclipse.org/juno/topic/org.eclipse.platform.doc.isv/guide/swt_threading.htm. 
+See http://help.eclipse.org/luna/topic/org.eclipse.platform.doc.isv/guide/swt_threading.htm. 
 
   - Class `Display` - represents the connection between SWT and the underlying platform's GUI system. Displays are primarily used to manage the platform event loop and to control the communication between the UI thread and other threads. You must create a display before creating any windows, and you must dispose the display when your shell is closed. This is typically done by the Eclipse workbench.
 
@@ -65,7 +65,7 @@ There are three basic types of widgets - _Control, Layout, Event_.
 ### SWT Controls
 
 The package `org.eclipse.swt.widgets` provides the widgets: `Label`, `Tree`, `Table`, `Text`, `List`, `Button`, `Canvas`, and many others 
-- see [http://help.eclipse.org/juno/index.jsp?topic=/org.eclipse.platform.doc.isv/guide/swt.htm Eclipse Help SWT](]) for the full list.
+- see [http://help.eclipse.org/luna/index.jsp?topic=/org.eclipse.platform.doc.isv/guide/swt.htm Eclipse Help SWT](]) for the full list.
 You can fully control these widgets - in particular, you can configure fonts, colors, dimension, and borders.
 
 ### SWT Layouts
@@ -83,12 +83,12 @@ The package `org.eclipse.swt.layout` provides:
 
 ### SWT Events
 
-SWT is event driven. The package `org.eclipse.swt.events` provides various kinds of events - modified text, key pressed, mouse moved, drag, and so on (see http://help.eclipse.org/juno/index.jsp?topic=/org.eclipse.platform.doc.isv/guide/swt.htm). 
+SWT is event driven. The package `org.eclipse.swt.events` provides various kinds of events - modified text, key pressed, mouse moved, drag, and so on (see http://help.eclipse.org/luna/index.jsp?topic=/org.eclipse.platform.doc.isv/guide/swt.htm). 
 The `Control` class has methods for registering listeners to various kinds of events.
 
 ### SWT graphics
 
-Class `GC` (graphical context) can be used to draw customized widgets. See http://help.eclipse.org/juno/topic/org.eclipse.platform.doc.isv/guide/swt_graphics.htm.
+Class `GC` (graphical context) can be used to draw customized widgets. See http://help.eclipse.org/luna/topic/org.eclipse.platform.doc.isv/guide/swt_graphics.htm.
 
 ### Example of SWT
 
@@ -520,8 +520,8 @@ public class MessageTimelineLabelProvider extends LabelProvider implements ITabl
 
 # Links
 
- - Eclipse help: JFace - http://help.eclipse.org/juno/index.jsp?topic=/org.eclipse.platform.doc.isv/guide/jface.htm
- - Eclipse help: SWT - http://help.eclipse.org/juno/index.jsp?topic=/org.eclipse.platform.doc.isv/guide/swt.htm
+ - Eclipse help: JFace - http://help.eclipse.org/luna/index.jsp?topic=/org.eclipse.platform.doc.isv/guide/jface.htm
+ - Eclipse help: SWT - http://help.eclipse.org/luna/index.jsp?topic=/org.eclipse.platform.doc.isv/guide/swt.htm
  - SWT: Standard Widget Toolkit - http://www.eclipse.org/resources/resource.php?id=241
  - SWT code snippets - http://www.eclipse.org/swt/snippets/
  - JFace code snippets - http://wiki.eclipse.org/index.php/JFaceSnippets
