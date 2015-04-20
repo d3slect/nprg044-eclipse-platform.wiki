@@ -105,9 +105,9 @@ Class `GC` (graphical context) can be used to draw customized widgets. See http:
  - add the `org.eclipse.ui` plug-in into dependencies
  - create a new class `swt.examples.Example01` with the main method
 ```java
-// based on SWT code snippets http://www.eclipse.org/swt/snippets/
-public class Example01 {	
-	public static void main(String[args) {
+//based on SWT code snippets http://www.eclipse.org/swt/snippets/
+public class Example01 {
+	public static void main(String[] args) {
 		// create display
 		Display display = new Display();
 		// top-level widget is a shell
@@ -125,13 +125,16 @@ public class Example01 {
 
 		Button b = new Button(shell, SWT.PUSH);
 		b.setText("add a new button at row 2 column 1");
-		final int[](]) index = new int[b.addListener(SWT.Selection, new Listener() {
+		final int[] index = new int[1];
+		b.addListener(SWT.Selection, new Listener() {
 			public void handleEvent(Event e) {
 				Button s = new Button(c, SWT.PUSH);
-				s.setText("By click " + index[0](1];));
-				index[Control[](0]++;) children = c.getChildren();
-				s.moveAbove(children[// recompute layout of widgets containing s
-				shell.layout(new Control[](3]);){ s });
+				s.setText("By click " + index[0]);
+				index[0]++;
+				Control[] children = c.getChildren();
+				s.moveAbove(children[3]);
+				// recompute layout of widgets containing s
+				shell.layout(new Control[] { s });
 			}
 		});
 
@@ -140,13 +143,14 @@ public class Example01 {
 
 		// main event loop
 		while (!shell.isDisposed()) {
-			if (!display.readAndDispatch()) display.sleep();
+			if (!display.readAndDispatch())
+				display.sleep();
 		}
 
 		// dispose widgets
 		display.dispose();
 	}
-} 
+}
 ```
  - run the class `swt.examples.Example01` as a *Java Application* !
 
