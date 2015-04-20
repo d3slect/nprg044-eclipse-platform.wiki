@@ -67,8 +67,7 @@ There are three important classes - _Control, Layout, Event_.
 
 ### SWT Controls
 
-The package `org.eclipse.swt.widgets` provides the widgets: `Label`, `Tree`, `Table`, `Text`, `List`, `Button`, `Canvas`, and many others 
-- see [http://help.eclipse.org/luna/index.jsp?topic=/org.eclipse.platform.doc.isv/guide/swt.htm Eclipse Help SWT](]) for the full list.
+The package `org.eclipse.swt.widgets` provides the widgets: `Label`, `Tree`, `Table`, `Text`, `List`, `Button`, `Canvas`, and many others - see [Eclipse Help SWT](http://help.eclipse.org/luna/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fguide%2Fswt_widgets_controls.htm&cp=2_0_7_0_0) for the full list.
 You can fully control these widgets - in particular, you can configure fonts, colors, dimension, and borders.
 
 ### SWT Layouts
@@ -86,7 +85,7 @@ The package `org.eclipse.swt.layout` provides:
 
 ### SWT Events
 
-SWT is event driven. The package `org.eclipse.swt.events` provides various kinds of events - modified text, key pressed, mouse moved, drag, and so on (see http://help.eclipse.org/luna/index.jsp?topic=/org.eclipse.platform.doc.isv/guide/swt.htm). 
+SWT is event driven. The package `org.eclipse.swt.events` provides various kinds of events - modified text, key pressed, mouse moved, drag, and so on (see [Eclipse Help](http://help.eclipse.org/luna/index.jsp?topic=%2Forg.eclipse.platform.doc.isv%2Fguide%2Fswt_widgets_events.htm&cp=2_0_7_0_1)). 
 The `Control` class has methods for registering listeners to various kinds of events.
 
 ### SWT graphics
