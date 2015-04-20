@@ -160,7 +160,7 @@ public class Example01 {
 
 ### Form layout example
 
-See [swt.examples.Example02](../../blob/master/03-ui-basics-views/swt.examples/src/swt/examples/Example02.java).
+See [swt.examples.Example02](../blob/master/03-ui-basics-views/swt.examples/src/swt/examples/Example02.java).
 
 
 [[images/swt-form-layout-example.png]]
