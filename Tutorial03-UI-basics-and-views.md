@@ -18,7 +18,7 @@ See http://help.eclipse.org/luna/topic/org.eclipse.platform.doc.isv/guide/swt_th
 
   - Class `Shell` is a *window* managed by the OS platform window manager. Top level shells are those that are created as a child of the display. These windows are the windows that users can move, resize, minimize, and maximize while using the application. Secondary shells are those that are created as a child of another shell. These windows are typically used as dialog windows or other transient windows that only exist in the context of another window (so called *composite widgets*).
 
- - Class `SWT` - contains definition of style bits. E.g., SWT.YES, SWT.NO, SWT.VERTICAL, SWT.BORDER. Interpretation of the style bits depends on a particular widget (e.g., SWT.SINGLE - single selection, single line).
+ - Class `SWT` - contains definition of style bits. E.g., `SWT.YES`, `SWT.NO`, `SWT.VERTICAL`, `SWT.BORDER`. Interpretation of the style bits depends on a particular widget (e.g., `SWT.SINGLE` - single selection, single line).
 
 Typical structure of standalone SWT application implementation:
 ```java
@@ -56,10 +56,12 @@ Observations:
 <table><tr><td>Note: SWT requires the user to explicitly free any OS resources which were allocated. In SWT, the <code>Widget.dispose()</code> method is used to free resources associated with a widget.</td></tr></table>
 
 There are several simple rules for disposing widgets:
-  - If the user creates a widget using its constructor, he/she also has to dispose it.
+  - If the user creates a widget using its constructor, he/she also has to dispose it (make sure that `dispose` has been called).
   - When a `Composite` widget is disposed, also its children are recursively disposed.
   - If the user gets a widget without calling its constructor, he/she cannot dispose it.
   - If the user passes a reference to some widget, he/she cannot dispose it while the widget is still in use.
+
+Widgets themselves do not usually need to be disposed programmatically. A shell and its children are disposed when the user closes its window.
 
 There are three basic types of widgets - _Control, Layout, Event_.
 
