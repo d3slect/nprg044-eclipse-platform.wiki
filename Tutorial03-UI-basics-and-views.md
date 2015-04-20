@@ -160,8 +160,6 @@ public class Example01 {
 
 ### Form layout example
 
-See [swt.examples.Example02](http://code.google.com/a/eclipselabs.org/p/nprg044-eclipse-platform/source/browse/trunk/2013-14/03-ui-basics-views/swt.examples/src/swt/examples/Example02.java).
-
 See [swt.examples.Example02](../../tree/master/03-ui-basics-views/swt.examples/src/swt/examples/Example02.java).
 
 
