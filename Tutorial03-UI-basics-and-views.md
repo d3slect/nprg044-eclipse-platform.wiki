@@ -22,28 +22,29 @@ See http://help.eclipse.org/luna/topic/org.eclipse.platform.doc.isv/guide/swt_th
 
 Typical structure of standalone SWT application implementation:
 ```java
-  public static void main (String [args) {
-      // create the top-level window	  
-      Display display = new Display();
-      Shell shell = new Shell(display);
+public static void main(String[] args) {
+	// create the top-level window
+	Display display = new Display();
+	Shell shell = new Shell(display);
 
-      Label label = new Label(shell, SWT.CENTER);
-      label.setText("Hello_world");
+	Label label = new Label(shell, SWT.CENTER);
+	label.setText("Hello_world");
 
-      // cover the whole area of the shell
-      label.setBounds(shell.getClientArea());
+	// cover the whole area of the shell
+	label.setBounds(shell.getClientArea());
 
-      /* Your task: use more widgets here */
+	/* Your task: use more widgets here */
 
-      shell.open();
+	shell.open();
 
-      // main event loop	 
-      while (!shell.isDisposed()) {
-         if (!display.readAndDispatch()) display.sleep();
-      }
+	// main event loop
+	while (!shell.isDisposed()) {
+		if (!display.readAndDispatch())
+			display.sleep();
+	}
 
-      display.dispose();
-   }
+	display.dispose();
+}
 ```
 
 [[images/swt-example00.png]]
