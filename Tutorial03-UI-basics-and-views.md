@@ -1,6 +1,13 @@
 # Eclipse UI basics and views
 
-<wiki:toc max_depth="2" />
+*[SWT and JFace](#swt-and-jface)
+  *[SWT](#swt)
+  *[JFace](#jface)
+*[Workbench UI](#workbench-ui)
+  *[Views](#views)
+  *[Your tasks](#your-tasks)
+*[Links](#links)
+
 
 # SWT and JFace
 
