@@ -241,7 +241,7 @@ Important points:
 
 ### Example: `cz.cuni.mff.d3s.nprg044.twitter.ui.view`
 
-  <table><tr><td> Note: Plug-in name follows the common Eclipse naming convention - plug-in contributes into the UI by providing new views hence its name contains the <code>ui.view</code> suffix.*</td></tr></table>
+  <table><tr><td> Note: <i>Plug-in name follows the common Eclipse naming convention - plug-in contributes into the UI by providing new views hence its name contains the <code>ui.view</code> suffix.</i></td></tr></table>
 
   Goal: *Create a plugin that provides a view showing the message timeline for a given Twitter user.*
 
@@ -259,174 +259,187 @@ Important points:
             - allowMultiple = true (we will allow showing timelines of various users)
           - set the `class` attribute to `cz.cuni.mff.d3s.nprg044.twitter.ui.view.TwitterMessageTimelineView`
     - implements the class (inherits from the `ViewPart` class)
-      - method `createPartControl(Composite parent)
+      - method `createPartControl(Composite parent)`
         - create `GridLayout`, pass it to `parent.setLayout()`
-```java
-// grid with one column
-GridLayout layout = new GridLayout(1, true);
-parent.setLayout(layout);
-```
+
+          ```java
+          // grid with one column
+          GridLayout layout = new GridLayout(1, true);
+          parent.setLayout(layout);
+          ```
+
         - create a `Text` control `searchBox` with the flags `SWT.SINGLE | SWT.SEARCH | SWT.ICON_SEARCH`
-         - setup the layout data - `new GridData(GridData.FILL_HORIZONTAL)`
-```java
-// it allows single line and supports searching
-searchBox = new Text(parent, SWT.SINGLE | SWT.SEARCH | SWT.ICON_SEARCH);		
-// modify layout: fill the available horizontal space
-searchBox.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));		
-searchBox.setText("vtipy");
-```
+          - setup the layout data - `new GridData(GridData.FILL_HORIZONTAL)`
+
+            ```java
+            // it allows single line and supports searching
+            searchBox = new Text(parent, SWT.SINGLE | SWT.SEARCH | SWT.ICON_SEARCH);		
+            // modify layout: fill the available horizontal space
+            searchBox.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));		
+            searchBox.setText("vtipy");
+            ```
         - create a `TableViewer` control `viewer` with the flags `SWT.SINGLE | SWT.H_SCROLL | SWT.V_SCROLL | SWT.BORDER`
-         - setup the layout data `new GridData(GridData.FILL_BOTH)`
-           - you have to call `viewer.getControl()` to access the underlying SWT control (`TableViewer` is a JFace widget)
-```java
-// it has a border and scroll bars 
-viewer = new TableViewer(parent, SWT.SINGLE | SWT.H_SCROLL | SWT.V_SCROLL | SWT.BORDER);
-// fill the available horizontal and vertical space
-viewer.getControl().setLayoutData(new GridData(GridData.FILL_BOTH));
-```
+          - setup the layout data `new GridData(GridData.FILL_BOTH)`
+            - you have to call `viewer.getControl()` to access the underlying SWT control (`TableViewer` is a JFace widget)
+
+              ```java
+              // it has a border and scroll bars 
+              viewer = new TableViewer(parent, SWT.SINGLE | SWT.H_SCROLL | SWT.V_SCROLL | SWT.BORDER);
+              // fill the available horizontal and vertical space
+              viewer.getControl().setLayoutData(new GridData(GridData.FILL_BOTH));
+              ```
          - set the input to `viewer.setInput(getViewSite())`
       - if you need lazy content resolving then put `SWT.VIRTUAL` into the `viewer`'s flags. But, the content provider has to implement `ILazyContentProvider` instead of `IStructureContentProvider` in that case
-```java
-public class TwitterMessageTimelineView extends ViewPart {
-	private static final String[COLUMN_NAMES = {"#", "username", "message"};
-	private static final int[](]) COLUMN_WIDTHS = {30, 100, 200};
-	private Text searchBox;
-	private TableViewer viewer;
+        ```java
+        public class TwitterMessageTimelineView extends ViewPart {
+        	private static final String[] COLUMN_NAMES = { "#", "username", "message" };
+        	private static final int[] COLUMN_WIDTHS = { 30, 100, 200 };
+        	private Text searchBox;
+        	private TableViewer viewer;
+        	private ProgressBar progressBar;
+        
+        	public TwitterMessageTimelineView() {
+        	}
+        
+        	/**
+        	 * This method creates a graphical representation of this view. Any widgets
+        	 * (SWT) can be used here.
+        	 */
+        	@Override
+        	public void createPartControl(Composite parent) {
+        		// grid with one column
+        		GridLayout layout = new GridLayout(1, true);
+        		parent.setLayout(layout);
+        
+        		// create text control 'searchbox'
+        		// it allows single line and supports searching
+        		searchBox = new Text(parent, SWT.SINGLE | SWT.SEARCH | SWT.ICON_SEARCH);
+        		// modify layout: fill the available horizontal space
+        		searchBox.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
+        		searchBox.setText("vtipy");
+        
+        		// create a table viewer control (JFace)
+        		// it has a border and scroll bars
+        		viewer = new TableViewer(parent, SWT.SINGLE | SWT.H_SCROLL
+        				| SWT.V_SCROLL | SWT.BORDER);
+        
+        		// add columns into the table
+        		createColumns(viewer);
+        
+        		// set provider of data in the columns
+        		viewer.setContentProvider(new MessageTimelineContentProvider(
+        				progressBar));
+        
+        		// set provider of the column labels
+        		viewer.setLabelProvider(new MessageTimelineLabelProvider());
+        
+        		// set input of the content provider
+        		// viewer should generate the table based on the content of the search
+        		// box
+        		viewer.setInput(getViewSite());
+        
+        		// getControl() returns the underlying SWT widget
+        		// fill the available horizontal and vertical space
+        		viewer.getControl().setLayoutData(new GridData(GridData.FILL_BOTH));
+        
+        		// define style of the underlying table
+        		viewer.getTable().setLinesVisible(true);
+        		viewer.getTable().setHeaderVisible(true);
+        
+        		// make selection in the table available to other controls
+        		getSite().setSelectionProvider(viewer);
+        	}
+        
+        	private void createColumns(TableViewer tableViewer) {
+        		for (int i = 0; i < COLUMN_NAMES.length; i++) {
+        			TableViewerColumn tvColumn = new TableViewerColumn(tableViewer,
+        					SWT.NULL);
+        			TableColumn column = tvColumn.getColumn();
+        			column.setWidth(COLUMN_WIDTHS[i]);
+        			column.setText(COLUMN_NAMES[i]);
+        
+        			// NOTE
+        			// it is also possible to register separated cell providers
+        			// using the method TableViewerColumn.setLabelProvider
+        			// see CellLabelProvider or StyledCellLabelProvider
+        		}
+        	}
+        
+        	/**
+        	 * This part has the focus now (in the workbench). It must assign focus to
+        	 * one control inside it.
+        	 */
+        	@Override
+        	public void setFocus() {
+        		this.searchBox.setFocus();
+        	}
+        }
+        ```
 
-	public TwitterMessageTimelineView() {	
-	}
-
-	/**
-	 - This method creates a graphical representation of this view.
-	 - Any widgets (SWT) can be used here.
-	 */
-	@Override
-	public void createPartControl(Composite parent) {
-		// grid with one column
-		GridLayout layout = new GridLayout(1, true);
-		parent.setLayout(layout);
-		
-		// create text control 'searchbox'
-		// it allows single line and supports searching
-		searchBox = new Text(parent, SWT.SINGLE | SWT.SEARCH | SWT.ICON_SEARCH);		
-		// modify layout: fill the available horizontal space
-		searchBox.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));		
-		searchBox.setText("vtipy");
-		
-		// create a table viewer control (JFace)
-		// it has a border and scroll bars 
-		viewer = new TableViewer(parent, SWT.SINGLE | SWT.H_SCROLL | SWT.V_SCROLL | SWT.BORDER);
-	
-		// add columns into the table
-		createColumns(viewer);
-	
-		// set provider of data in the columns
-		viewer.setContentProvider(new MessageTimelineContentProvider(progressBar));
-		
-		// set provider of the column labels
-		viewer.setLabelProvider(new MessageTimelineLabelProvider());
-
-		// set input of the content provider
-		// viewer should generate the table based on the content of the search box
-		viewer.setInput(getViewSite());
-		
-		// getControl() returns the underlying SWT widget
-		// fill the available horizontal and vertical space
-		viewer.getControl().setLayoutData(new GridData(GridData.FILL_BOTH));
-	
-		// define style of the underlying table		
-		viewer.getTable().setLinesVisible(true);		
-		viewer.getTable().setHeaderVisible(true);
-
-		// make selection in the table available to other controls
-		getSite().setSelectionProvider(viewer);
-	}
-
-	private void createColumns(TableViewer tableViewer) {
-		for (int i = 0; i < COLUMN_NAMES.length; i++) {
-			TableViewerColumn tvColumn = new TableViewerColumn(tableViewer, SWT.NULL);
-			TableColumn column = tvColumn.getColumn();
-			column.setWidth(COLUMN_WIDTHS[column.setText(COLUMN_NAMES[i](i]);));
-			
-			// NOTE
-			// it is also possible to register separated cell providers 
-			// using the method TableViewerColumn.setLabelProvider
-			// see CellLabelProvider or StyledCellLabelProvider
-		}		
-	}
-
-	/**
-	 - This part has the focus now (in the workbench).
-	 - It must assign focus to one control inside it.
-	 */
-	@Override
-	public void setFocus() {
-		this.searchBox.setFocus();
-	}
-}
-}}}	
-
-    - implement a content provider `MessageTimelineContentProvider` inheriting from `IStructureContentProvider`
-       - implement the `inputChange` method
-         - register/deregister listeners to the input, refreshing of the viewer is not necessary because it is done by the underlying infrastructure
-```java
-/**
- - Notification that a different control is now the input for this provider.
- */
-public void inputChanged(Viewer viewer, Object oldInput, Object newInput) {
-	this.viewer = viewer;
-		
-	if (oldInput == newInput) return;
-		
-	// remove listener for the old input of a control type
-	if (oldInput instanceof Control) {
-		Control c = (Control) oldInput;
-		if (!c.isDisposed()) {
-			((Control) oldInput).removeKeyListener(keyListener);
-		}
-	}
-		
-	// we must now listen for keys on a different control/widget
-	// register listener for the new input of a control type
-	if (newInput instanceof Control) {
-		Control c = (Control) newInput;
-		if (!c.isDisposed()) {
-			((Control) newInput).addKeyListener(keyListener);
-		}
-	}
-}
-```
-       - add a key listener
-```java
+  - implement a content provider `MessageTimelineContentProvider` inheriting from `IStructureContentProvider`
+    - implement the `inputChange` method
+      - register/deregister listeners to the input, refreshing of the viewer is not necessary because it is done by the underlying infrastructure
+        ```java
+        /**
+         * Notification that a different control is now the input for this provider.
+         */
+        public void inputChanged(Viewer viewer, Object oldInput, Object newInput) {
+        	this.viewer = viewer;
+        
+        	if (oldInput == newInput)
+        		return;
+        
+        	// remove listener for the old input of a control type
+        	if (oldInput instanceof Control) {
+        		Control c = (Control) oldInput;
+        		if (!c.isDisposed()) {
+        			((Control) oldInput).removeKeyListener(keyListener);
+        		}
+        	}
+        
+        	// we must now listen for keys on a different control/widget
+        	// register listener for the new input of a control type
+        	if (newInput instanceof Control) {
+        		Control c = (Control) newInput;
+        		if (!c.isDisposed()) {
+        			((Control) newInput).addKeyListener(keyListener);
+        		}
+        	}
+        }
+        ```
+    - add a key listener
+      ```java
 private KeyListener keyListener = new KeyAdapter() {
-	private String username;
-		
-	public void keyReleased(KeyEvent e) {
-		// watch for "Enter" keys
-		if (e.keyCode == SWT.CR || e.keyCode == SWT.KEYPAD_CR) {
-			// but only for text input widgets (some other widgets can be there)
-			if (e.widget instanceof Text) {
-				String newUsername = ((Text) e.widget).getText();
-				if (!newUsername.equals(username)) {
-					username = newUsername;
-					// run in the UI thread
-					e.display.asyncExec(new Runnable() {
-						@Override
-						public void run() {
-							// it is necessary to check that the widget is not disposed
-							if (!viewer.getControl().isDisposed()) {
-								viewer.refresh();
-							}
-						}
-					});
-				}
-			}
-		}
-	};
-};
-```
-       - implement the `getElements` method
-        - parameter `inputElement` is an input element set by calling the `setInput` method of the viewer
+          private String username;
+          
+          public void keyReleased(KeyEvent e) {
+              // watch for "Enter" keys
+              if (e.keyCode == SWT.CR || e.keyCode == SWT.KEYPAD_CR) {
+                  // but only for text input widgets (some other widgets can be
+                  // there)
+                  if (e.widget instanceof Text) {
+                      String newUsername = ((Text) e.widget).getText();
+                      if (!newUsername.equals(username)) {
+                          username = newUsername;
+                          // run in the UI thread
+                          e.display.asyncExec(new Runnable() {
+                              @Override
+                              public void run() {
+                                  // it is necessary to check that the widget is
+                                  // not disposed
+                                  if (!viewer.getControl().isDisposed()) {
+                                      viewer.refresh();
+                                  }
+                              }
+                          });
+                      }
+                  }
+              }
+          };
+      };
+      ```
+    - implement the `getElements` method
+      - parameter `inputElement` is an input element set by calling the `setInput` method of the viewer
 ```java
 public Object[getElements(Object inputElement) {
 	String username = getUsername(inputElement);
