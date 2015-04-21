@@ -409,7 +409,7 @@ Important points:
         ```
     - add a key listener
       ```java
-private KeyListener keyListener = new KeyAdapter() {
+      private KeyListener keyListener = new KeyAdapter() {
           private String username;
           
           public void keyReleased(KeyEvent e) {
@@ -440,105 +440,107 @@ private KeyListener keyListener = new KeyAdapter() {
       ```
     - implement the `getElements` method
       - parameter `inputElement` is an input element set by calling the `setInput` method of the viewer
-```java
-public Object[getElements(Object inputElement) {
-	String username = getUsername(inputElement);
-	if (username == null || username.equals("")) {
-		return EMPTY_CONTENT;
-	}
-		
-	Twitter twitter = TwitterAuthUtil.getTwitterInstance();
-		
-	// create a list of user statuses to be displayed in the viewer (table)
-	try {
-		List<Status> statuses = new ArrayList<Status>();
-			
-		User user = twitter.showUser(username);
-		if (user != null) {
-			statuses.add(twitter.showStatus(user.getStatus().getId()));
-		}
-			
-		if (!statuses.isEmpty()) {
-			return statuses.toArray();
-		}
-		else {
-			return EMPTY_CONTENT;
-		}
-	}
-	catch (Exception e) {
-		return new String[](]) {e.getMessage()};
-	}
-}
+        ```java
+        public Object[] getElements(Object inputElement) {
+            String username = getUsername(inputElement);
+            if (username == null || username.equals("")) {
+                return EMPTY_CONTENT;
+            }
+    
+            Twitter twitter = TwitterAuthUtil.getTwitterInstance();
+    
+            // create a list of user statuses to be displayed in the viewer (table)
+            try {
+                List<Status> statuses = new ArrayList<Status>();
+    
+                User user = twitter.showUser(username);
+                if (user != null) {
+                    statuses.add(twitter.showStatus(user.getStatus().getId()));
+                }
+    
+                if (!statuses.isEmpty()) {
+                    return statuses.toArray();
+                } else {
+                    return EMPTY_CONTENT;
+                }
+            } catch (Exception e) {
+                return new String[] { e.getMessage() };
+            }
+        }
+    
+        private String getUsername(Object inputElement) {
+            if (inputElement instanceof Text) {
+                return ((Text) inputElement).getText();
+            }
+            return null;
+        }
+        ```
 
-private String getUsername(Object inputElement) {
-	if (inputElement instanceof Text) {
-		return ((Text) inputElement).getText();
-	}
-	return null;
-}
-```
-       - in the method `createPartControl` of the class `TwitterMessageTimelineView`, use the call `viewer.setInput(searchBox)` instead of the original variant
-         - searchBox will serve as an input for the content provider
-         - It can be changed. The change invokes the method `inputChanged` of the content provider.
-
-    - implement the `MessageTimelineLabelProvider` by extending the class `LabelProvider` (that implements `ILabelProvider`) and implementing `ITableLabelProvider`.
-     - it is neccessary to return the right text/image for each column
-       - there is also another way via the method `TableViewerColumn.setLabelProvider()` to configure separated label provider for each column
-     - for images you can use built-in images accessible via the call `PlatformUI.getWorkbench().getSharedImages().getImage(ISharedImages.IMG_OBJ_ELEMENT);`
-```java
-public class MessageTimelineLabelProvider extends LabelProvider implements ITableLabelProvider {
-
-	// return image (a part of the label) for the given column
-	@Override
-	public Image getColumnImage(Object element, int columnIndex) {
-		if (element instanceof Status) {
-			Status status = (Status) element;
-			
-			// we want to show image only in the first column
-			switch(columnIndex) {
-				case 0:
-					return getImage(status);
-				default:
-					return null;
-			}
-		}
-		
-		if (element instanceof String && columnIndex == 0) {
-			// get some built-in warning image
-			return PlatformUI.getWorkbench().getSharedImages().getImage(ISharedImages.IMG_OBJS_WARN_TSK);
-		}
-		
-		return null;
-	}
-
-	// return text part of the label for the given column
-	@Override
-	public String getColumnText(Object element, int columnIndex) {
-		if (element instanceof Status) {
-			Status status = (Status) element;
-			
-			// show user name in the second column and message text (status) in the third column
-			switch (columnIndex) {
-				case 0:
-					return null;
-				case 1:				
-					return '@' + status.getUser().getScreenName();
-				case 2:
-					return status.getText();
-				default:
-					return null;
-			}			
-		}
-	
-		return null;
-	}
-	
-	@Override
-	public Image getImage(Object element) {		
-		return PlatformUI.getWorkbench().getSharedImages().getImage(ISharedImages.IMG_OBJ_ELEMENT);
-	}
-}
-```
+    - in the method `createPartControl` of the class `TwitterMessageTimelineView`, use the call `viewer.setInput(searchBox)` instead of the original variant
+      - searchBox will serve as an input for the content provider
+      - It can be changed. The change invokes the method `inputChanged` of the content provider.
+  - implement the `MessageTimelineLabelProvider` by extending the class `LabelProvider` (that implements `ILabelProvider`) and implementing `ITableLabelProvider`.
+    - it is neccessary to return the right text/image for each column
+      - there is also another way via the method `TableViewerColumn.setLabelProvider()` to configure separated label provider for each column
+    - for images you can use built-in images accessible via the call `PlatformUI.getWorkbench().getSharedImages().getImage(ISharedImages.IMG_OBJ_ELEMENT);`
+      ```java
+            public class MessageTimelineLabelProvider extends LabelProvider implements
+              ITableLabelProvider {
+      
+          // return image (a part of the label) for the given column
+          @Override
+          public Image getColumnImage(Object element, int columnIndex) {
+              if (element instanceof Status) {
+                  Status status = (Status) element;
+      
+                  // we want to show image only in the first column
+                  switch (columnIndex) {
+                  case 0:
+                      return getImage(status);
+                  default:
+                      return null;
+                  }
+              }
+      
+              if (element instanceof String && columnIndex == 0) {
+                  // get some built-in warning image
+                  return PlatformUI.getWorkbench().getSharedImages()
+                          .getImage(ISharedImages.IMG_OBJS_WARN_TSK);
+              }
+      
+              return null;
+          }
+      
+          // return text part of the label for the given column
+          @Override
+          public String getColumnText(Object element, int columnIndex) {
+              if (element instanceof Status) {
+                  Status status = (Status) element;
+      
+                  // show user name in the second column and message text (status) in
+                  // the third column
+                  switch (columnIndex) {
+                  case 0:
+                      return null;
+                  case 1:
+                      return '@' + status.getUser().getScreenName();
+                  case 2:
+                      return status.getText();
+                  default:
+                      return null;
+                  }
+              }
+      
+              return null;
+          }
+      
+          @Override
+          public Image getImage(Object element) {
+              return PlatformUI.getWorkbench().getSharedImages()
+                      .getImage(ISharedImages.IMG_OBJ_ELEMENT);
+          }
+      }
+      ```
      
 ## Your tasks
 
