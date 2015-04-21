@@ -199,7 +199,7 @@ The shared implementation is provided by the `ContentViewer` class:
 
 <table><tr><td>Goal: <i>Create a simple application showing a list of followers for a given twitter user.</i></td></tr></table>
 
-See [jface.examples.Example01](http://code.google.com/a/eclipselabs.org/p/nprg044-eclipse-platform/source/browse/trunk/2013-14/03-ui-basics-views/jface.examples/src/jface/examples/Example01.java).
+See [jface.examples.Example01](../blob/master/03-ui-basics-views/jface.examples/src/jface/examples/Example01.java).
 
 [[images/jface-table-viewer-example.png]]
 
