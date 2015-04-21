@@ -484,7 +484,7 @@ Important points:
       - there is also another way via the method `TableViewerColumn.setLabelProvider()` to configure separated label provider for each column
     - for images you can use built-in images accessible via the call `PlatformUI.getWorkbench().getSharedImages().getImage(ISharedImages.IMG_OBJ_ELEMENT);`
       ```java
-            public class MessageTimelineLabelProvider extends LabelProvider implements
+      public class MessageTimelineLabelProvider extends LabelProvider implements
               ITableLabelProvider {
       
           // return image (a part of the label) for the given column
