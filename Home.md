@@ -6,7 +6,7 @@ This is a tutorial for the Eclipse-related part of the course [Netbeans and Ecli
 
  1. [OSGi basics](Tutorial01 OSGi Basics) ([slides](http://svn.codespot.com/a/eclipselabs.org/nprg044-eclipse-platform/slides/2014-15/01-osgi/01-osgi.pdf))
  1. [Eclipse basics](Tutorial02 Eclipse basics)
- 1. UI basics and views
+ 1. [UI basics and views](Tutorial03 UI basics and views)
  1. Advanced UI, perspectives, wizards, and jobs
  1. Editors
  1. Product branding and updating
