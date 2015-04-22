@@ -287,7 +287,7 @@ Important points:
               // fill the available horizontal and vertical space
               viewer.getControl().setLayoutData(new GridData(GridData.FILL_BOTH));
               ```
-         - set the input to `viewer.setInput(getViewSite())`
+           - set the input to `viewer.setInput(getViewSite())`
       - if you need lazy content resolving then put `SWT.VIRTUAL` into the `viewer`'s flags. But, the content provider has to implement `ILazyContentProvider` instead of `IStructureContentProvider` in that case
         ```java
         public class TwitterMessageTimelineView extends ViewPart {
