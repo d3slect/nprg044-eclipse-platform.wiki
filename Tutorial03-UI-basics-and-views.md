@@ -192,7 +192,6 @@ The shared implementation is provided by the `ContentViewer` class:
   - method `void setInput(Object o)` 
   - method `void setContentProvider(IContentProvider contentProvider)`
   - method `void setLabelProvider(IBaseLabelProvider labelProvider)`
-
   <table><tr><td>Note: <i>Instances of the particular content and label providers are not intended to be shared across multiple viewers. Even if all your viewers use the same type of a content or label provider, each viewer should be initialized with its own instance of the provider class. The provider life cycle protocol is designed for a 1-to-1 relationship between a provider and its viewer.</i></td></tr></table>
  
 ### Table viewer example
