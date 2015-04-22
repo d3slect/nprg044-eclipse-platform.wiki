@@ -2,7 +2,7 @@
 - Tutorial structure
   - [OSGi basics](Tutorial01 OSGi Basics)
   - [Eclipse basics](Tutorial02 Eclipse Basics)
-  - UI basics and views
+  - [UI basics and views](Tutorial03 UI basics and views)
   - Advanced UI, perspectives, wizards, and jobs
   - Editors
   - Product branding and updating
