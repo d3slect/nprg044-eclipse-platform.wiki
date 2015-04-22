@@ -25,7 +25,7 @@ See http://help.eclipse.org/luna/topic/org.eclipse.platform.doc.isv/guide/swt_th
 
   - Class `Shell` is a *window* managed by the OS platform window manager. Top level shells are those that are created as a child of the display. These windows are the windows that users can move, resize, minimize, and maximize while using the application. Secondary shells are those that are created as a child of another shell. These windows are typically used as dialog windows or other transient windows that only exist in the context of another window (so called *composite widgets*).
 
- - Class `SWT` - contains definition of style bits. E.g., `SWT.YES`, `SWT.NO`, `SWT.VERTICAL`, `SWT.BORDER`. Interpretation of the style bits depends on a particular widget (e.g., `SWT.SINGLE` - single selection, single line).
+  - Class `SWT` - contains definition of style bits. E.g., `SWT.YES`, `SWT.NO`, `SWT.VERTICAL`, `SWT.BORDER`. Interpretation of the style bits depends on a particular widget (e.g., `SWT.SINGLE` - single selection, single line).
 
 Typical structure of standalone SWT application implementation:
 ```java
