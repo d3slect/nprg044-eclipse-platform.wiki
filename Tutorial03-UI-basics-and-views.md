@@ -219,7 +219,7 @@ The class `IWorkbenchPart`:
  - method `Image getTitleImage()`
  - method `void setFocus()` - asks this part to take focus within the workbench. The part must assign focus to one of the controls contained in the part's parent composite. It is called by the workbench.
 
-  <table><tr><td>Note: There are also interfaces <code>IWorkbenchPart2</code> and <code>IWorkbenchPart3</code>. They represent new versions of <code>IWorkbenchPart</code>. This is a common concept of introducing new version of interfaces in Eclipse.</td></tr></table>
+<table><tr><td>Note: There are also interfaces <code>IWorkbenchPart2</code> and <code>IWorkbenchPart3</code>. They represent new versions of <code>IWorkbenchPart</code>. This is a common concept of introducing new version of interfaces in Eclipse.</td></tr></table>
 
 The class `IViewPart`:
  - `void init(IViewSite site)` - initializes this view with the given view site. It is called by the workbench automatically during initialization of the part.
