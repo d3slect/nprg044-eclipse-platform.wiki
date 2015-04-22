@@ -68,9 +68,9 @@ There are several simple rules for disposing widgets:
   - If the user gets a widget without calling its constructor, he/she cannot dispose it.
   - If the user passes a reference to some widget, he/she cannot dispose it while the widget is still in use.
 
-User usually don't need to call `dispose` explicitly. A shell and its children are disposed when the user closes its window.
+For widgets user usually don't need to call `dispose` explicitly. A shell and its children are disposed when the user closes its window.
 
-There are three important classes - _Control, Layout, Event_.
+There are three important categories - _Control, Layout, Event_.
 
 ### SWT Controls
 
