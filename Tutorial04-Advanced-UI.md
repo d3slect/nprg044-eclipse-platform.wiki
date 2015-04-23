@@ -156,7 +156,7 @@ Then we have to adapt `Status` to the `IPropertySource` type which provides deta
     }
     ```
    - this is a common solution if you can change the source code of the `Status` class. However, in our case it is provided by a third party library. But, there is another solution:
-2. register an adapter factory for the given type:
+ 2. register an adapter factory for the given type:
   - open `plugin.xml`
   - add a new extension `org.eclipse.core.runtime.adapters`
     - add a new factory:
@@ -165,89 +165,89 @@ Then we have to adapt `Status` to the `IPropertySource` type which provides deta
       - add a new sub-element `adapter` (what is a target of adaptation)
         - *type* = `org.eclipse.ui.views.properties.IPropertySource`
 
-3. implement the factory class `cz.cuni.mff.d3s.nprg044.twitter.ui.view.adapters.TwitterAdapterFactory`:
-```java
-public class TwitterAdapterFactory implements IAdapterFactory {
-
-    private static final Class[] SUPPORTED_ADAPTERS = { IPropertySource.class };
-
-    @Override
-    public Object getAdapter(Object adaptableObject, Class adapterType) {
-        if (IPropertySource.class.equals(adapterType)) {
-            return new TwitterStatusPropertySource((Status) adaptableObject);
+ 3. implement the factory class `cz.cuni.mff.d3s.nprg044.twitter.ui.view.adapters.TwitterAdapterFactory`:
+    ```java
+    public class TwitterAdapterFactory implements IAdapterFactory {
+    
+        private static final Class[] SUPPORTED_ADAPTERS = { IPropertySource.class };
+    
+        @Override
+        public Object getAdapter(Object adaptableObject, Class adapterType) {
+            if (IPropertySource.class.equals(adapterType)) {
+                return new TwitterStatusPropertySource((Status) adaptableObject);
+            }
+            return null;
         }
-        return null;
-    }
-
-    @Override
-    public Class[] getAdapterList() {
-        return SUPPORTED_ADAPTERS;
-    }
-}
-```
-
-4. and implement the class `TwitterStatusPropertySource`
-```java
-public class TwitterStatusPropertySource implements IPropertySource {
-    private static final String MSG_ID = "twitter.prop.msg";
-    private static final String RETWEET_COUNT_ID = "twitter.prop.retweet.count";
-
-    private Status status;
-    private IPropertyDescriptor[] propertyDescriptors;
-
-    public TwitterStatusPropertySource(Status status) {
-        this.status = status;
-    }
-
-    @Override
-    public Object getEditableValue() {
-        return null;
-    }
-
-    @Override
-    public IPropertyDescriptor[] getPropertyDescriptors() {
-        if (propertyDescriptors == null) {
-            // define supported properties
-            IPropertyDescriptor descMessage = new PropertyDescriptor(MSG_ID,
-                    "Message");
-            IPropertyDescriptor retweetCount = new PropertyDescriptor(
-                    RETWEET_COUNT_ID, "Retweet count");
-            propertyDescriptors = new IPropertyDescriptor[] { descMessage,
-                    retweetCount };
+    
+        @Override
+        public Class[] getAdapterList() {
+            return SUPPORTED_ADAPTERS;
         }
-
-        return propertyDescriptors;
     }
+    ```
 
-    @Override
-    public Object getPropertyValue(Object id) {
-        if (id.equals(MSG_ID)) {
-            return status.getText();
-        } else if (id.equals(RETWEET_COUNT_ID)) {
-            return status.getRetweetCount();
+ 4. and implement the class `TwitterStatusPropertySource`
+    ```java
+    public class TwitterStatusPropertySource implements IPropertySource {
+        private static final String MSG_ID = "twitter.prop.msg";
+        private static final String RETWEET_COUNT_ID = "twitter.prop.retweet.count";
+    
+        private Status status;
+        private IPropertyDescriptor[] propertyDescriptors;
+    
+        public TwitterStatusPropertySource(Status status) {
+            this.status = status;
         }
-
-        return null;
+    
+        @Override
+        public Object getEditableValue() {
+            return null;
+        }
+    
+        @Override
+        public IPropertyDescriptor[] getPropertyDescriptors() {
+            if (propertyDescriptors == null) {
+                // define supported properties
+                IPropertyDescriptor descMessage = new PropertyDescriptor(MSG_ID,
+                        "Message");
+                IPropertyDescriptor retweetCount = new PropertyDescriptor(
+                        RETWEET_COUNT_ID, "Retweet count");
+                propertyDescriptors = new IPropertyDescriptor[] { descMessage,
+                        retweetCount };
+            }
+    
+            return propertyDescriptors;
+        }
+    
+        @Override
+        public Object getPropertyValue(Object id) {
+            if (id.equals(MSG_ID)) {
+                return status.getText();
+            } else if (id.equals(RETWEET_COUNT_ID)) {
+                return status.getRetweetCount();
+            }
+    
+            return null;
+        }
+    
+        @Override
+        public boolean isPropertySet(Object id) {
+            return false;
+        }
+    
+        @Override
+        public void resetPropertyValue(Object id) {
+        }
+    
+        @Override
+        public void setPropertyValue(Object id, Object value) {
+        }
+    
     }
-
-    @Override
-    public boolean isPropertySet(Object id) {
-        return false;
-    }
-
-    @Override
-    public void resetPropertyValue(Object id) {
-    }
-
-    @Override
-    public void setPropertyValue(Object id, Object value) {
-    }
-
-}
-```
+    ```
 
 <table>
-  <tr><td>*The concept of adaptors is one of the most important concepts in the whole Eclipse platform. It allows to use one object in different contexts.*</td></tr>
+  <tr><td><i>The concept of adaptors is one of the most important concepts in the whole Eclipse platform. It allows to use one object in different contexts.</i></td></tr>
 </table>
 
 ## Selection service
@@ -265,59 +265,66 @@ To setup a new perspective it is necessary to define the extension `org.eclipse.
 The implementation creates the initial layout of the perspective (views, editor areas, menus) via `IPageLayout`.
 ```java
 public class TwitterPerspectiveFactory implements IPerspectiveFactory {
-	
-	/** The ID of this GUI element. */
-	public static final String PERSPECTIVE_ID = "cz.cuni.mff.d3s.nprg044.twitter.ui.perspective.TwitterPerspective";
 
-	@Override
-	public void createInitialLayout(IPageLayout layout) {
-		// define layout of the perspective
-		addViews(layout);
-		addActionSets(layout);
-		addNewWizardShortcuts(layout);
-		addPerspectiveShortcuts(layout);
-		addViewShortcuts(layout);
-	}
+    /** The ID of this GUI element. */
+    public static final String PERSPECTIVE_ID = "cz.cuni.mff.d3s.nprg044.twitter.ui.perspective.TwitterPerspective";
 
-	private void addViews(IPageLayout layout) {
-		// create the left panel view area programmatically
-		// its position is left with respect to editor area
-		// left panel will occupy 25% of the horizontal space originally given to the editor area
-		IFolderLayout left = layout.createFolder("left", IPageLayout.LEFT, 0.25f, layout.getEditorArea());
-		
-		// left panel contains the message timeline and properties view/sheet
-		left.addView(TwitterMessageTimelineView.ID);
-		left.addView(IPageLayout.ID_PROP_SHEET);
-		
-		// create the bottom panel view area
-		// bottom panel will occupy 25% of the vertical space originally given to the editor area
-		IFolderLayout bottom = layout.createFolder("bottom", IPageLayout.BOTTOM, 0.75f, layout.getEditorArea());
-		bottom.addView(IPageLayout.ID_PROP_SHEET);
-		bottom.addView(IPageLayout.ID_PROBLEM_VIEW);
-		bottom.addView("org.eclipse.pde.runtime.LogView");
-		
-		// create the right panel view area
-		// right panel will occupy 25% of the horizontal space originally given to the editor area
-		IFolderLayout right = layout.createFolder("right", IPageLayout.RIGHT, 0.75f, layout.getEditorArea());
-		right.addView(IPageLayout.ID_OUTLINE);
-	}
+    @Override
+    public void createInitialLayout(IPageLayout layout) {
+        // define layout of the perspective
+        addViews(layout);
+        addActionSets(layout);
+        addNewWizardShortcuts(layout);
+        addPerspectiveShortcuts(layout);
+        addViewShortcuts(layout);
+    }
 
-	private void addActionSets(IPageLayout layout) {
-	}	
+    private void addViews(IPageLayout layout) {
+        // create the left panel view area programmatically
+        // its position is left with respect to editor area
+        // left panel will occupy 25% of the horizontal space originally given
+        // to the editor area
+        IFolderLayout left = layout.createFolder("left", IPageLayout.LEFT,
+                0.25f, layout.getEditorArea());
 
-	private void addPerspectiveShortcuts(IPageLayout layout) {
-		// add button that will turn of this perspective into the top right corner
-		layout.addPerspectiveShortcut(PERSPECTIVE_ID);
-	}
+        // left panel contains the message timeline and properties view/sheet
+        left.addView(TwitterMessageTimelineView.ID);
+        left.addView(IPageLayout.ID_PROP_SHEET);
 
-	// wizards like those in "File -> New"
-	private void addNewWizardShortcuts(IPageLayout layout) {
-		//layout.addNewWizardShortcut(LoginWizard.ID);
-	}
+        // create the bottom panel view area
+        // bottom panel will occupy 25% of the vertical space originally given
+        // to the editor area
+        IFolderLayout bottom = layout.createFolder("bottom",
+                IPageLayout.BOTTOM, 0.75f, layout.getEditorArea());
+        bottom.addView(IPageLayout.ID_PROP_SHEET);
+        bottom.addView(IPageLayout.ID_PROBLEM_VIEW);
+        bottom.addView("org.eclipse.pde.runtime.LogView");
 
-	// shortcuts like those in "Window -> Show View"
-	private void addViewShortcuts(IPageLayout layout) {
-	}
+        // create the right panel view area
+        // right panel will occupy 25% of the horizontal space originally given
+        // to the editor area
+        IFolderLayout right = layout.createFolder("right", IPageLayout.RIGHT,
+                0.75f, layout.getEditorArea());
+        right.addView(IPageLayout.ID_OUTLINE);
+    }
+
+    private void addActionSets(IPageLayout layout) {
+    }
+
+    private void addPerspectiveShortcuts(IPageLayout layout) {
+        // add button that will turn of this perspective into the top right
+        // corner
+        layout.addPerspectiveShortcut(PERSPECTIVE_ID);
+    }
+
+    // wizards like those in "File -> New"
+    private void addNewWizardShortcuts(IPageLayout layout) {
+        // layout.addNewWizardShortcut(LoginWizard.ID);
+    }
+
+    // shortcuts like those in "Window -> Show View"
+    private void addViewShortcuts(IPageLayout layout) {
+    }
 }
 ```
 
