@@ -340,7 +340,7 @@ It is possible to modify existing perspectives via the extension point `org.ecli
    - hide items
 
 <table>
-  <tr><td>*To reflect the changes it is often necessary to reset the perspective.*</td></tr>
+  <tr><td><i>To reflect the changes it is often necessary to reset the perspective.</i></td></tr>
 </table>
 
 
