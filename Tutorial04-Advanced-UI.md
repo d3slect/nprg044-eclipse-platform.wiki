@@ -1,6 +1,17 @@
 # Advanced UI, perspectives, wizards
 
-<wiki:toc max_depth="2" />
+- [Workbench UI](#workbench-ui)
+  - [Actions in Views](#actions-in-views)
+  - [Property sheet](#property-sheet)
+  - [Selection service](#selection-service)
+  - [Your tasks](#your-tasks)
+- [Perspective](#perspective)
+  - [Perspective extension](#perspective-extension)
+- [Wizards](#wizards)
+- [Jobs](#jobs)
+  - [Periodic jobs](#periodic-jobs)
+  - [Reporting progress](#reporting-progress)
+- [Resources](#resources)
 
 # Workbench UI
 
@@ -29,28 +40,29 @@ Add a new handler for the global delete command (with the ID `org.eclipse.ui.edi
        - add a new `reference` sub-element and set it to `cz.cuni.mff.d3s.nprg044.twitter.ui.view.inTimelineView`
     - add the handler implementation:
       - look at the helper class `HandlerUtil`
-```
-public class CleanTimelineView extends AbstractHandler {
-
-	@Override
-	public Object execute(ExecutionEvent event) throws ExecutionException {
-		// get the active workbench part when the event occurred
-		IWorkbenchPart part = HandlerUtil.getActivePart(event);
-		// this handler for the delete command applies only to message timeline view
-		if (part instanceof TwitterMessageTimelineView) {
-			((TwitterMessageTimelineView) part).cleanTimeline();
-		}
-		return null;
-	}
-}
-```
+      ```java
+      public class CleanTimelineView extends AbstractHandler {
+      
+          @Override
+          public Object execute(ExecutionEvent event) throws ExecutionException {
+              // get the active workbench part when the event occurred
+              IWorkbenchPart part = HandlerUtil.getActivePart(event);
+              // this handler for the delete command applies only to message timeline
+              // view
+              if (part instanceof TwitterMessageTimelineView) {
+                  ((TwitterMessageTimelineView) part).cleanTimeline();
+              }
+              return null;
+          }
+      }
+      ```
   - add the new method `cleanTimeline` into the class `TwitterMessageTimelineView`:
-```
-public void cleanTimeline() {
-	searchBox.setText("");
-	viewer.refresh();
-}
-```
+    ```java
+    public void cleanTimeline() {
+        searchBox.setText("");
+        viewer.refresh();
+    }
+    ```
   - try to run the example and observe behavior of the delete command
  
 ### Toolbar
@@ -64,59 +76,64 @@ Let's put the delete command into a toolbar of the `TwitterMessageTimelineView` 
 
 ### Menu
 
- - as above, but the *locatioURI* is `menu:cz.cuni.mff.d3s.nprg044.twitter.ui.view.MessageTimelineView` (menu:<view ID>)
+- as above, but the *locatioURI* is `menu:cz.cuni.mff.d3s.nprg044.twitter.ui.view.MessageTimelineView` (menu:<view ID>)
 
 ### Context menu
 
 The context menu has to be registered first to allow contribution via the extension point 'org.eclipse.ui.menus'. The view can have multiple context menus registered. Default ID of the context menu is the part ID.
 
- - Add the new method `createContextMenu` into the class `TwitterMessageTimelineView`
-   - The method is called from the `createPartControl` method
-```
-private void createContextMenu() {
-	MenuManager menuManager = new MenuManager("#PopupMenu");
-	// remove old items from the menu every time just before it is
-	// displayed again (possibly for a different table element)
-	menuManager.setRemoveAllWhenShown(true);
-	menuManager.addMenuListener(new IMenuListener() {
-		@Override
-		public void menuAboutToShow(IMenuManager manager) {
-			// add separator just before other contributed items (set via extensions)
-			fillContextMenu(manager);
-		}
-	});
-	// create the actual context menu for the table viewer
-	Menu menu = menuManager.createContextMenu(viewer.getControl());
-	viewer.getControl().setMenu(menu);
-	getSite().registerContextMenu(menuManager, viewer);
-}
-```
- - add the method `fillContextMenu`
-   - it is necessary to add a separator for additions - it is the location where new actions will be placed.
-```
-private void fillContextMenu(IMenuManager manager) {
-	manager.add(new Separator(IWorkbenchActionConstants.MB_ADDITIONS));				
-}
-```
+- Add the new method `createContextMenu` into the class `TwitterMessageTimelineView`
+  - The method is called from the `createPartControl` method
 
- - add a *menuContribution* like in the cases above, but set the *locationURI* to `popup:cz.cuni.mff.d3s.nprg044.twitter.ui.view.MessageTimelineView` (for one context menu the locationURI has the form `popup:<view ID>`)
+    ```java
+    private void createContextMenu() {
+        MenuManager menuManager = new MenuManager("#PopupMenu");
+        // remove old items from the menu every time just before it is
+        // displayed again (possibly for a different table element)
+        menuManager.setRemoveAllWhenShown(true);
+        menuManager.addMenuListener(new IMenuListener() {
+            @Override
+            public void menuAboutToShow(IMenuManager manager) {
+                // add separator just before other contributed items (set via
+                // extensions)
+                fillContextMenu(manager);
+            }
+        });
+        // create the actual context menu for the table viewer
+        Menu menu = menuManager.createContextMenu(viewer.getControl());
+        viewer.getControl().setMenu(menu);
+        getSite().registerContextMenu(menuManager, viewer);
+    }
+    ```
+
+- add the method `fillContextMenu`
+   - it is necessary to add a separator for additions - it is the location where new actions will be placed.
+
+     ```java
+     private void fillContextMenu(IMenuManager manager) {
+         manager.add(new Separator(IWorkbenchActionConstants.MB_ADDITIONS));				
+     }
+     ```
+
+- add a *menuContribution* like in the cases above, but set the *locationURI* to `popup:cz.cuni.mff.d3s.nprg044.twitter.ui.view.MessageTimelineView` (for one context menu the locationURI has the form `popup:<view ID>`)
  
- - add a new *command* definition `cz.cuni.mff.d3s.nprg044.twitter.ui.view.showMessageDetails` with the default command handler which will show a *Property view*:
-```
-public class ShowMessageDetails extends AbstractHandler {
-	// response for a particular selection in the context menu
-	@Override
-	public Object execute(ExecutionEvent event) throws ExecutionException {
-		try {
-			// show the properties dialog
-			HandlerUtil.getActiveWorkbenchWindow(event).getActivePage().showView("org.eclipse.ui.views.PropertySheet");
-		} catch (PartInitException e) {
-			throw new ExecutionException(e.getMessage(), e);
-		}	
-		return null;
-	}
-}
-```
+- add a new *command* definition `cz.cuni.mff.d3s.nprg044.twitter.ui.view.showMessageDetails` with the default command handler which will show a *Property view*:
+  ```java
+  public class ShowMessageDetails extends AbstractHandler {
+      // response for a particular selection in the context menu
+      @Override
+      public Object execute(ExecutionEvent event) throws ExecutionException {
+          try {
+              // show the properties dialog
+              HandlerUtil.getActiveWorkbenchWindow(event).getActivePage()
+                      .showView("org.eclipse.ui.views.PropertySheet");
+          } catch (PartInitException e) {
+              throw new ExecutionException(e.getMessage(), e);
+          }
+          return null;
+      }
+  }
+  ```
   - add the command into the context menu
 
 
@@ -125,7 +142,7 @@ public class ShowMessageDetails extends AbstractHandler {
 We want to show the message details in a *Property View*. The message is represented by the object `Status`.
 
 At first we have to set the viewer to provide a current selection. It is necessary to have the line 
-```
+```java
 // make selection in the table available to other controls
 getSite().setSelectionProvider(viewer);
 ```
@@ -133,13 +150,13 @@ in the method `createPartControl(Composite parent)` of the class `TwitterMessage
 
 Then we have to adapt `Status` to the `IPropertySource` type which provides details about the status (plugin `org.eclipse.ui.views` has to be in the plug-in dependencies). There are two possible ways of adaptation:
  1. the `Status` object implements the `IAdaptable` interface:
-```
-public Object getAdapter(Class adapter) {
-  return IPropertySource.class.equals(adapter) ? return new TwitterStatusPropertySource(this) : null;
-}
-```
+    ```java
+    public Object getAdapter(Class adapter) {
+      return IPropertySource.class.equals(adapter) ? return new TwitterStatusPropertySource(this) : null;
+    }
+    ```
    - this is a common solution if you can change the source code of the `Status` class. However, in our case it is provided by a third party library. But, there is another solution:
- 1. register an adapter factory for the given type:
+2. register an adapter factory for the given type:
   - open `plugin.xml`
   - add a new extension `org.eclipse.core.runtime.adapters`
     - add a new factory:
@@ -148,80 +165,83 @@ public Object getAdapter(Class adapter) {
       - add a new sub-element `adapter` (what is a target of adaptation)
         - *type* = `org.eclipse.ui.views.properties.IPropertySource`
 
-  - implement the factory class `cz.cuni.mff.d3s.nprg044.twitter.ui.view.adapters.TwitterAdapterFactory`:
-```
+3. implement the factory class `cz.cuni.mff.d3s.nprg044.twitter.ui.view.adapters.TwitterAdapterFactory`:
+```java
 public class TwitterAdapterFactory implements IAdapterFactory {
 
-	private static final Class[SUPPORTED_ADAPTERS = { IPropertySource.class };
+    private static final Class[] SUPPORTED_ADAPTERS = { IPropertySource.class };
 
-	@Override
-	public Object getAdapter(Object adaptableObject, Class adapterType) {
-		if  (IPropertySource.class.equals(adapterType)) {
-			return new TwitterStatusPropertySource((Status) adaptableObject);
-		}
-		return null;
-	}
+    @Override
+    public Object getAdapter(Object adaptableObject, Class adapterType) {
+        if (IPropertySource.class.equals(adapterType)) {
+            return new TwitterStatusPropertySource((Status) adaptableObject);
+        }
+        return null;
+    }
 
-	@Override
-	public Class[](]) getAdapterList() {
-		return SUPPORTED_ADAPTERS;
-	}
+    @Override
+    public Class[] getAdapterList() {
+        return SUPPORTED_ADAPTERS;
+    }
 }
 ```
 
-   - and implement the class `TwitterStatusPropertySource`
-```
+4. and implement the class `TwitterStatusPropertySource`
+```java
 public class TwitterStatusPropertySource implements IPropertySource {
-	private static final String MSG_ID = "twitter.prop.msg";
-	private static final String RETWEET_COUNT_ID = "twitter.prop.retweet.count";
-	
-	private Status status;	
-	private IPropertyDescriptor[propertyDescriptors;
+    private static final String MSG_ID = "twitter.prop.msg";
+    private static final String RETWEET_COUNT_ID = "twitter.prop.retweet.count";
 
-	public TwitterStatusPropertySource(Status status) {
-		this.status = status;
-	}
+    private Status status;
+    private IPropertyDescriptor[] propertyDescriptors;
 
-	@Override
-	public Object getEditableValue() {
-		return null;
-	}
+    public TwitterStatusPropertySource(Status status) {
+        this.status = status;
+    }
 
-	@Override
-	public IPropertyDescriptor[](]) getPropertyDescriptors() {
-		if (propertyDescriptors == null) {
-			// define supported properties
-			IPropertyDescriptor descMessage = new PropertyDescriptor(MSG_ID, "Message");
-			IPropertyDescriptor retweetCount= new PropertyDescriptor(RETWEET_COUNT_ID, "Retweet count");
-			propertyDescriptors = new IPropertyDescriptor[] { descMessage, retweetCount };
-		}
-		
-		return propertyDescriptors;
-	}
+    @Override
+    public Object getEditableValue() {
+        return null;
+    }
 
-	@Override
-	public Object getPropertyValue(Object id) {
-		if (id.equals(MSG_ID)) {
-			return status.getText();
-		} else if (id.equals(RETWEET_COUNT_ID)) {
-			return status.getRetweetCount();
-		}
-		
-		return null;
-	}
+    @Override
+    public IPropertyDescriptor[] getPropertyDescriptors() {
+        if (propertyDescriptors == null) {
+            // define supported properties
+            IPropertyDescriptor descMessage = new PropertyDescriptor(MSG_ID,
+                    "Message");
+            IPropertyDescriptor retweetCount = new PropertyDescriptor(
+                    RETWEET_COUNT_ID, "Retweet count");
+            propertyDescriptors = new IPropertyDescriptor[] { descMessage,
+                    retweetCount };
+        }
 
-	@Override
-	public boolean isPropertySet(Object id) {
-		return false;
-	}
+        return propertyDescriptors;
+    }
 
-	@Override
-	public void resetPropertyValue(Object id) {
-	}
+    @Override
+    public Object getPropertyValue(Object id) {
+        if (id.equals(MSG_ID)) {
+            return status.getText();
+        } else if (id.equals(RETWEET_COUNT_ID)) {
+            return status.getRetweetCount();
+        }
 
-	@Override
-	public void setPropertyValue(Object id, Object value) {
-	}
+        return null;
+    }
+
+    @Override
+    public boolean isPropertySet(Object id) {
+        return false;
+    }
+
+    @Override
+    public void resetPropertyValue(Object id) {
+    }
+
+    @Override
+    public void setPropertyValue(Object id, Object value) {
+    }
 
 }
 ```
@@ -243,7 +263,7 @@ In the previous example, we saw that the viewer was registered as a selection pr
 
 To setup a new perspective it is necessary to define the extension `org.eclipse.ui.perspectives` and provide an implementation of the `IPerspectiveFactory` interface. 
 The implementation creates the initial layout of the perspective (views, editor areas, menus) via `IPageLayout`.
-```
+```java
 public class TwitterPerspectiveFactory implements IPerspectiveFactory {
 	
 	/** The ID of this GUI element. */
@@ -328,7 +348,7 @@ A wizard is a dialog implementing the `IWizard` interface. It can be defined via
    - define *finalPerspective* as *Twitter perspective*
    - implement the *class* attribute
      - the wizard has to implement the `IWizard` interface; however, it is beneficial to extend the `Wizard` class
-```
+```java
 public class NewMessageWizard extends Wizard implements INewWizard {
 	
 	private MessageWizardPage messagePage;
@@ -365,7 +385,7 @@ public class NewMessageWizard extends Wizard implements INewWizard {
    - the wizard has to setup pages in the method `addPages` and perform the finish action in the method `performFinish`
 
 The wizard page represents one page shown in the wizard. It has to setup its layout and validation of the user input. The wizard page is represented by the interface `IWizardPage`, but it is better to extend the class `WizardPage`.
-```
+```java
 public class MessageWizardPage extends WizardPage {
 
 	public static final int MAX_CHAR = 150;
@@ -457,7 +477,7 @@ The `Job` class allows execution of user code in a separate thread.
  - `join()` - wait for the job to finish
  - `cancel()` - cancel the job, only setup the flag published via the method `isCanceled()`
 
-```
+```java
 if (!job.cancel())
       job.join();
 ```
