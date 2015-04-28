@@ -232,7 +232,7 @@ The class `IEditorPart`:
 A view is class implementing the `IViewPart` interface. It shows data with the help of some viewer. It is beneficial to start with extending the `ViewPart` class that implements basic infrastructure.
  
 Important points:
- - method `createControlPart()` - it creates a graphical viewer shown by the view. For example, a table, a tree, or a hand-made graph visualizator. Any SWT code can be here.
+ - method `createPartControl()` - it creates a graphical viewer shown by the view. For example, a table, a tree, or a hand-made graph visualizator. Any SWT code can be here.
    - calling method `viewer.setInput()` - set the viewer input
    - calling method `viewer.setContentProvider()`
    - calling method `viewer.setLabelProvider()`
