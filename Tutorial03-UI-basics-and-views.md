@@ -288,7 +288,7 @@ Important points:
               viewer.getControl().setLayoutData(new GridData(GridData.FILL_BOTH));
               ```
            - set the input to `viewer.setInput(getViewSite())`
-      - if you need lazy content resolving then put `SWT.VIRTUAL` into the `viewer`'s flags. But, the content provider has to implement `ILazyContentProvider` instead of `IStructureContentProvider` in that case
+      - if you need lazy content resolving then put `SWT.VIRTUAL` into the `viewer`'s flags. But, the content provider has to implement `ILazyContentProvider` instead of `IStructuredContentProvider` in that case
         ```java
         public class TwitterMessageTimelineView extends ViewPart {
         	private static final String[] COLUMN_NAMES = { "#", "username", "message" };
@@ -375,7 +375,7 @@ Important points:
         }
         ```
 
-  - implement a content provider `MessageTimelineContentProvider` inheriting from `IStructureContentProvider`
+  - implement a content provider `MessageTimelineContentProvider` inheriting from `IStructuredContentProvider`
     - implement the `inputChange` method
       - register/deregister listeners to the input, refreshing of the viewer is not necessary because it is done by the underlying infrastructure
         ```java
