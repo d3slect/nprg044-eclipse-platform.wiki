@@ -40,8 +40,9 @@ Add a new handler for the global delete command (with the ID `org.eclipse.ui.edi
        - add a new `reference` sub-element and set it to `cz.cuni.mff.d3s.nprg044.twitter.ui.view.inTimelineView`
     - add the handler implementation:
       - look at the helper class `HandlerUtil`
-      ```java
-      public class CleanTimelineView extends AbstractHandler {
+
+        ```java
+        public class CleanTimelineView extends AbstractHandler {
       
           @Override
           public Object execute(ExecutionEvent event) throws ExecutionException {
@@ -54,9 +55,10 @@ Add a new handler for the global delete command (with the ID `org.eclipse.ui.edi
               }
               return null;
           }
-      }
-      ```
+        }
+        ```
   - add the new method `cleanTimeline` into the class `TwitterMessageTimelineView`:
+
     ```java
     public void cleanTimeline() {
         searchBox.setText("");
