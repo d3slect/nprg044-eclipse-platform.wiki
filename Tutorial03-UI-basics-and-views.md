@@ -229,7 +229,7 @@ The class `IEditorPart`:
 
 ## Views
 
-A view is class implementing the `IViewPart` interface. It shows data with the help of some viewer (Tutorial03UIbasics#Viewers). It is beneficial to start with extending the `ViewPart` class that implements basic infrastructure.
+A view is class implementing the `IViewPart` interface. It shows data with the help of some viewer. It is beneficial to start with extending the `ViewPart` class that implements basic infrastructure.
  
 Important points:
  - method `createControlPart()` - it creates a graphical viewer shown by the view. For example, a table, a tree, or a hand-made graph visualizator. Any SWT code can be here.
