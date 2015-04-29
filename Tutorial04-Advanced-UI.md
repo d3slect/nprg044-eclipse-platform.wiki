@@ -257,7 +257,7 @@ Then we have to adapt `Status` to the `IPropertySource` type which provides deta
 In the previous example, we saw that the viewer was registered as a selection provider (see the line `getSite().setSelectionProvider(viewer);` in the class `TwitterMessageTimelineView`). There is also a way to listen to selection events via registering an implementation of `ISelectionListener` with the help of a selection service (e.g., `getSite().getWorkbenchWindow().getSelectionService()`).
 
 <table>
-  <tr><td>Make sure that MANIFEST.MF contains line <code>Bundle-ActivationPolicy: lazy</code></td></tr>
+  <tr><td><i>NOTE: Make sure that MANIFEST.MF contains line <code>Bundle-ActivationPolicy: lazy</code></i> otherwise the property view will be empty.</td></tr>
 </table>
 
 ## Your tasks
