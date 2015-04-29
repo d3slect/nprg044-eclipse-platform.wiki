@@ -480,7 +480,7 @@ public class MessageWizardPage extends WizardPage {
 ```
 
 <table>
-  <tr><td>Note: <i>To launch the wizard programmatically, it is necessary to create an instance of the wizard and pass it to the instance of the `WizardDialog` class, which is responsible for presentation of the wizard.</i></td></tr>
+  <tr><td>Note: <i>To launch the wizard programmatically, it is necessary to create an instance of the wizard and pass it to the instance of the <code>WizardDialog</code> class, which is responsible for presentation of the wizard.</i></td></tr>
 </table>
 
 # Jobs
