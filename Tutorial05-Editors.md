@@ -3,6 +3,15 @@
 # Introduction
 
 <wiki:toc max_depth="3" />
+* [Introduction](#introduction)
+* [Eclipse Editors](#eclipse-editors)
+  * [Simple multi-page editor example](#simple-multi-page-editor-example)
+  * [Text Editor improvements](#text-editor-improvements)
+    * [Creating the editor](#creating-the-editor)
+    * [Document Provider](#document-provider)
+    * [Source Viewer Configuration](#source-viewer-configuration)
+    * [Outline view support](#outline-view-support)
+  * [Recommended Reading & Links](#recommended-reading--links)
 
 # Eclipse Editors
 
