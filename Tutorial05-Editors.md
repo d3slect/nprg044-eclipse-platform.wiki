@@ -312,15 +312,14 @@ The class `TextEditor` internally uses the `SourceViewer` JFace widget (see the 
 ```java
 public class MarkdownTextEditorConfiguration extends SourceViewerConfiguration {
 
-	@Override
-	public String[](3]) getConfiguredContentTypes(ISourceViewer sourceViewer) {
-		return new String[{ IDocument.DEFAULT_CONTENT_TYPE,
-				MarkdownTextPartitionScanner.MARKDOWN_H1,
-				MarkdownTextPartitionScanner.MARKDOWN_H2,
-				MarkdownTextPartitionScanner.MARKDOWN_BOLD,
-				MarkdownTextPartitionScanner.MARKDOWN_ITALICS 
-			};
-	}
+    @Override
+    public String[] getConfiguredContentTypes(ISourceViewer sourceViewer) {
+        return new String[] { IDocument.DEFAULT_CONTENT_TYPE,
+                MarkdownTextPartitionScanner.MARKDOWN_H1,
+                MarkdownTextPartitionScanner.MARKDOWN_H2,
+                MarkdownTextPartitionScanner.MARKDOWN_BOLD,
+                MarkdownTextPartitionScanner.MARKDOWN_ITALICS };
+    }
 }
 ```
 
