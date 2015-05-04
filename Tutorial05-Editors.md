@@ -312,6 +312,12 @@ The class `TextEditor` internally uses the `SourceViewer` JFace widget (see the 
 ```java
 public class MarkdownTextEditorConfiguration extends SourceViewerConfiguration {
 
+    private ColorManager colorManager;
+    
+    public MarkdownTextEditorConfiguration(ColorManager colorManager) {
+        this.colorManager = colorManager;
+    }
+
     @Override
     public String[] getConfiguredContentTypes(ISourceViewer sourceViewer) {
         return new String[] { IDocument.DEFAULT_CONTENT_TYPE,
