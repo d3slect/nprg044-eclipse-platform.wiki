@@ -2,7 +2,6 @@
 
 # Introduction
 
-<wiki:toc max_depth="3" />
 * [Introduction](#introduction)
 * [Eclipse Editors](#eclipse-editors)
   * [Simple multi-page editor example](#simple-multi-page-editor-example)
@@ -266,29 +265,30 @@ It is recommended to use the rule-based partitioning via `FastPartitioner` which
 In our case, we have four partitions that follow the markdown syntax rules (heading1, heading2, bold, italics):
 ```java
 public class MarkdownTextPartitionScanner extends RuleBasedPartitionScanner {
-	public static final String MARKDOWN_H1 = "__markdown_h1";
-	public static final String MARKDOWN_H2 = "__markdown_h2";
-	public static final String MARKDOWN_BOLD = "__markdown_bold";
-	public static final String MARKDOWN_ITALICS = "__markdown_italics";
-	
-	public static final String[LEGAL_CONTENT_TYPES = {MARKDOWN_H1, MARKDOWN_H2, MARKDOWN_BOLD, MARKDOWN_ITALICS};
-	
-	public static final int NUMBER_OF_RULES = 4;
-	
-	public MarkdownTextPartitionScanner() {
-		IToken heading1 = new Token(MARKDOWN_H1);
-		IToken heading2 = new Token(MARKDOWN_H2);
-		IToken bold = new Token(MARKDOWN_BOLD);
-		IToken italics = new Token(MARKDOWN_ITALICS);
-		
-		// the order of rules is very important !!
-		IPredicateRule[](]) rules = new IPredicateRule[rules[0](NUMBER_OF_RULES];) = new PatternRule("==", "==", heading2, (char) 0, false);
-		rules[= new PatternRule("=", "=", heading1, (char) 0, false);		
-		rules[2](1]) = new MultiLineRule("**", "**", bold);			
-		rules[= new MultiLineRule("_", "_", italics);
-		
-		setPredicateRules(rules);
-	}
+    public static final String MARKDOWN_H1 = "__markdown_h1";
+    public static final String MARKDOWN_H2 = "__markdown_h2";
+    public static final String MARKDOWN_BOLD = "__markdown_bold";
+    public static final String MARKDOWN_ITALICS = "__markdown_italics";
+    
+    public static final String[] LEGAL_CONTENT_TYPES = {MARKDOWN_H1, MARKDOWN_H2, MARKDOWN_BOLD, MARKDOWN_ITALICS};
+    
+    public static final int NUMBER_OF_RULES = 4;
+    
+    public MarkdownTextPartitionScanner() {
+            IToken heading1 = new Token(MARKDOWN_H1);
+            IToken heading2 = new Token(MARKDOWN_H2);
+            IToken bold = new Token(MARKDOWN_BOLD);
+            IToken italics = new Token(MARKDOWN_ITALICS);
+            
+            // the order of rules is very important !!
+            IPredicateRule[] rules = new IPredicateRule[NUMBER_OF_RULES];
+            rules[0] = new PatternRule("==", "==", heading2, (char) 0, false);
+            rules[1] = new PatternRule("=", "=", heading1, (char) 0, false);                
+            rules[2] = new MultiLineRule("*", "*", bold);                   
+            rules[3] = new MultiLineRule("_", "_", italics);
+            
+            setPredicateRules(rules);
+    }
 }
 ```
 
