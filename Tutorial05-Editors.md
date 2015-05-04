@@ -406,7 +406,7 @@ public ITextHover getTextHover(ISourceViewer sourceViewer, String contentType) {
 }
 
 /**
- - Instance of this class provide text to be shown in the hover popup windows.
+ * Instance of this class provide text to be shown in the hover popup windows.
  */
 public class MarkdownTextHover implements ITextHover, ITextHoverExtension2 {
 	// return information to be shown when the cursor is on the given region
