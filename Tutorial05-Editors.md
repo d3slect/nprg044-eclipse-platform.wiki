@@ -351,8 +351,7 @@ In our example we use `DefaultDamagerRepairer` which is based on a scanner that 
  * actions (typing, etc) and "repairs" it.
  */
 @Override
-public IPresentationReconciler getPresentationReconciler(
-        ISourceViewer sourceViewer) {
+public IPresentationReconciler getPresentationReconciler(ISourceViewer sourceViewer) {
     PresentationReconciler reconciler = new PresentationReconciler();
 
     DefaultDamagerRepairer dr = null;
