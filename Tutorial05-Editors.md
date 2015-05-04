@@ -308,7 +308,7 @@ The class `TextEditor` internally uses the `SourceViewer` JFace widget (see the 
   - create the class `MarkdownTextEditorConfiguration` extending `SourceViewerConfiguration`
   - register the supported content types
     - there are 4 content types from the partitioner
-    - the rest of the text is represented by IDocument.DEFAULT_CONTENT_TYPE (the default content type)
+    - the rest of the text is represented by `IDocument.DEFAULT_CONTENT_TYPE` (the default content type)
 ```java
 public class MarkdownTextEditorConfiguration extends SourceViewerConfiguration {
 
