@@ -213,10 +213,10 @@ The document provider implements the interface `IDocumentProvider` which provide
 
 The interface `IDocument` serves to maintain the text shown in the editor control - to access lines, characters, update the given position, replace the text, etc.
 
-Document provider can also provide information about hidden annotations (i.e., the *annotation model*). See http://help.eclipse.org/juno/topic/org.eclipse.platform.doc.isv/guide/editors_annotations.htm
+Document provider can also provide information about hidden annotations (i.e., the *annotation model*). See http://help.eclipse.org/luna/topic/org.eclipse.platform.doc.isv/guide/editors_annotations.htm
 
 <table>
-  <tr><td>*The document provider can be also registered via the extension point `org.eclipse.ui.editors.documentProviders`*</td></tr>
+  <tr><td>The document provider can be also registered via the extension point <code>org.eclipse.ui.editors.documentProviders</code></td></tr>
 </table>
 
 Implement the class `MarkdownTextDocumentProvider`:
