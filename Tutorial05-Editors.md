@@ -32,6 +32,7 @@ The class `IEditorInput` represents the input which will be managed by the edito
 
   - create a new plug-in `cz.cuni.mff.d3s.nprg044.twitter.editor`
   - add the following plug-ins into *Dependencies*:
+    - `org.eclipse.core.runtime`
     - `org.eclipse.ui`
     - `org.eclipse.ui.ide`
     - `org.eclipse.ui.editors`
