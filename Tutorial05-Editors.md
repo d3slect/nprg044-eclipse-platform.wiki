@@ -257,7 +257,7 @@ public class MarkdownTextDocumentProvider extends FileDocumentProvider {
 }
 ```
 
-### = Partitions =
+#### Partitions
 
 The partitioner (`IDocumentPartitioner`) is responsible for dividing the document into non-overlapping regions called partitions. Partitions (represented by `ITypedRegion`) are useful for treating different sections of the document differently with respect to features like syntax highlighting or formatting. Each region has an associated *content type*.
 Multiple partitioning strategies can be registered (see interface `IDocumentExtension3`).
