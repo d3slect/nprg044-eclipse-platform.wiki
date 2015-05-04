@@ -297,7 +297,9 @@ public class MarkdownTextPartitionScanner extends RuleBasedPartitionScanner {
   - In this example the rule order is very important, because the scanner returns the first successful match. Hence, the rule for `==` has to registered before the rule for recognizing `=`.
    - Try to change the order.
    
-||_Open question is if the partitions can be nested or recursively defined. It seems that they cannot be nested._||
+<table>
+  <tr><td>Open question is if the partitions can be nested or recursively defined. It seems that they cannot be nested.</td></tr>
+</table>
 
 ### Source Viewer Configuration
 
