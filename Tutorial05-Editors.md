@@ -329,7 +329,7 @@ public class MarkdownTextEditorConfiguration extends SourceViewerConfiguration {
 }
 ```
 
-### = Syntax coloring =
+#### Syntax coloring
 
 It is necessary to define scanners which return tokens containing text attributes - see the class `TextAttribute`.
 The coloring itself is based on the reconciler (`PresentationReconciler`) which detects damaged text (`IPresentationDamager`) and repairs it (`IPresentationRepairer`). 
