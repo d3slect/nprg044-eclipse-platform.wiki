@@ -202,7 +202,7 @@ public class MarkdownTextEditor extends TextEditor {
 ```
 
 <table>
-  <tr><td>Re-use the <code>ColorManager</code> class and the <code>IMarkdownTextColorConstants<code> interface from the given source code. The <code>ColorManager<code> manages creation of instances of the <code>Color<code> class according to a given RGB value.</td></tr>
+  <tr><td>Re-use the <code>ColorManager</code> class and the <code>IMarkdownTextColorConstants</code> interface from the given source code. The <code>ColorManager</code> manages creation of instances of the <code>Color</code> class according to a given RGB value.</td></tr>
 </table>
 
 There are two important calls - `setDocumentProvider` and `setSourceViewerConfiguration`.
