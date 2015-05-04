@@ -396,7 +396,7 @@ private ITokenScanner getMarkdownH1Scanner() {
 }
 ```
 
-### = Hover support =
+#### Hover support
 
 To support hovers in the text, add the following method to the implementation of `MarkdownTextEditorConfiguration`:
 ```java
@@ -439,7 +439,7 @@ public class MarkdownTextHover implements ITextHover, ITextHoverExtension2 {
 }
 ```
 
-### = Content assist support
+#### Content assist support
 
 Different content assistants (e.g., for code completion) can be registered for each partition content-type:
 ```java
