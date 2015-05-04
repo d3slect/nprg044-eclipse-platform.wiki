@@ -342,52 +342,58 @@ In our example we use `DefaultDamagerRepairer` which is based on a scanner that 
 ```java
 
 /**
- - Returns the PresentationReconciler object that is responsible for the proper
- - style attributes (presentation) of each document partition.
- - It manages the process of defining correct style attributes (color, etc) for
- - text partitions that are changed by the user, i.e. correct style for updated
- - partitions of the document content ("model").
- - It identifies the "damaged text" (without the proper style) in the document based
- - on user's actions (typing, etc) and "repairs" it.
+ * Returns the PresentationReconciler object that is responsible for the
+ * proper style attributes (presentation) of each document partition. It
+ * manages the process of defining correct style attributes (color, etc) for
+ * text partitions that are changed by the user, i.e. correct style for
+ * updated partitions of the document content ("model"). It identifies the
+ * "damaged text" (without the proper style) in the document based on user's
+ * actions (typing, etc) and "repairs" it.
  */
 @Override
-public IPresentationReconciler getPresentationReconciler (ISourceViewer sourceViewer) {
-	PresentationReconciler reconciler = new PresentationReconciler();
-		
-	DefaultDamagerRepairer dr = null;
-		
-	// creates the damager-repairer for the H1 content type (mark)
-		// the scanner must define the correct style attributes for every possible token
-		// that can appear inside text with the given content type
-	dr = new DefaultDamagerRepairer(getMarkdownH1Scanner());		
-	reconciler.setDamager(dr, MarkdownTextPartitionScanner.MARKDOWN_H1);
-	reconciler.setRepairer(dr, MarkdownTextPartitionScanner.MARKDOWN_H1);
+public IPresentationReconciler getPresentationReconciler(
+        ISourceViewer sourceViewer) {
+    PresentationReconciler reconciler = new PresentationReconciler();
 
-	/* ... */
-	return reconciler;
+    DefaultDamagerRepairer dr = null;
+
+    // creates the damager-repairer for the H1 content type (mark)
+    // the scanner must define the correct style attributes for every
+    // possible token
+    // that can appear inside text with the given content type
+    dr = new DefaultDamagerRepairer(getMarkdownH1Scanner());
+    reconciler.setDamager(dr, MarkdownTextPartitionScanner.MARKDOWN_H1);
+    reconciler.setRepairer(dr, MarkdownTextPartitionScanner.MARKDOWN_H1);
+
+    /* ... */
+    return reconciler;
 }
 
 private RuleBasedScanner markdownH1Scanner;
 
 /**
- - A scanner that returns tokens that have proper text attributes for H1 content type.
- - The scanner says what style attributes (color, font) the tokens should have.
- - 
- - Here we define the same style for all possible text with the content type H1.
+ * A scanner that returns tokens that have proper text attributes for H1
+ * content type. The scanner says what style attributes (color, font) the
+ * tokens should have.
+ * 
+ * Here we define the same style for all possible text with the content type
+ * H1.
  */
 private ITokenScanner getMarkdownH1Scanner() {
-	if (markdownH1Scanner == null) {			
-		markdownH1Scanner = new RuleBasedScanner() {
-				{
-					setDefaultReturnToken(new Token(new TextAttribute(
-							colorManager.getColor(IMarkdownTextColorConstants.H1),
-							colorManager.getColor(IMarkdownTextColorConstants.H1_BG),
-							TextAttribute.UNDERLINE
-						)));
-				}
-			};
-	}
-	return markdownH1Scanner;
+    if (markdownH1Scanner == null) {
+        markdownH1Scanner = new RuleBasedScanner() {
+            {
+                setDefaultReturnToken(new Token(
+                        new TextAttribute(
+                                colorManager.getColor(IMarkdownTextColorConstants.H1),
+                                colorManager.getColor(IMarkdownTextColorConstants.H1_BG),
+                                TextAttribute.UNDERLINE
+                        )
+                ));
+            }
+        };
+    }
+    return markdownH1Scanner;
 }
 ```
 
