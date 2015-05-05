@@ -772,6 +772,7 @@ A typical way of providing the implementation is via the `IAdaptable` interface:
 If a node in the content outline is selected then the cursor should move to the corresponding section in the text editor.
 
  - in the `MarkdownTextEditor.getAdapter` method, register a listener for selection of elements in the content outline page:
+
    ```java
    // register a listener for selection of elements in the content outline page
    outlinePage.addSelectionChangedListener(new ISelectionChangedListener() {
