@@ -558,7 +558,7 @@ Now it is necessary to associate the command with the key-binding:
      - context: we want to activate the key-binding only inside `TextEditor`
 
 <table>
-  <tr><td>*Interfaces `IDocumentProvider`, `IDocument`, `ISourceViewer` and other interfaces evolve during the development of Eclipse. Hence, there are often several extensions of the base interface, e.g., `IDocumentProviderExtension2`. All of them are typically implemented by a common base class (e.g., `SourceViewer` in case of the interface `ISourceViewer`)*</td></tr>
+  <tr><td>Interfaces <code>IDocumentProvider</code>, <code>IDocument</code>, <code>ISourceViewer</code> and other interfaces evolve during the development of Eclipse. Hence, there are often several extensions of the base interface, e.g., <code>IDocumentProviderExtension2</code>. All of them are typically implemented by a common base class (e.g., <code>SourceViewer</code> in case of the interface <code>ISourceViewer</code>)</td></tr>
 </table>
 
 ### Outline view support
