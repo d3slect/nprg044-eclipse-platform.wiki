@@ -568,76 +568,76 @@ A typical way of providing the implementation is via the `IAdaptable` interface:
 
  - text editor `MarkdownTextEditor` implements an adapter for the `IContentOutlinePage` interface
    - override the `getAdapter` method:
-```java
-	// page that will show the text structure (headings)
-	private MarkdownTextOutlinePage outlinePage;
-	
-	/**
-	 - Returns an object of the IContentOutlinePage class that is associated with this editor.
-	 - The page is displayed inside the outline window.
-	 */
-	@Override
-	public Object getAdapter(@SuppressWarnings("rawtypes") Class adapter) {		
-		if (IContentOutlinePage.class.equals(adapter)) {
-			if (outlinePage == null) {
-				outlinePage = new MarkdownTextOutlinePage();
-				outlinePage.setInput(getDocumentProvider().getDocument(getEditorInput()));
-			}	
-			
-			return outlinePage;
-		} 
-		
-		return super.getAdapter(adapter);
-	}
-```
+     ```java
+     // page that will show the text structure (headings)
+     private MarkdownTextOutlinePage outlinePage;
+     
+     /**
+      * Returns an object of the IContentOutlinePage class that is associated
+      * with this editor. The page is displayed inside the outline window.
+      */
+     @Override
+     public Object getAdapter(@SuppressWarnings("rawtypes") Class adapter) {
+         if (IContentOutlinePage.class.equals(adapter)) {
+             if (outlinePage == null) {
+                 outlinePage = new MarkdownTextOutlinePage();
+                 outlinePage.setInput(getDocumentProvider().getDocument(getEditorInput()));
+             }
+     
+             return outlinePage;
+         }
+     
+         return super.getAdapter(adapter);
+     }
+     ```
  - the class `MarkdownTextOutlinePage` implements the interface `IContentOutlinePage` via extending the support class `ContentOutlinePage`
    - override the method `createControl` and provide appropriate content provider and label provider
-```java
-public class MarkdownTextOutlinePage extends ContentOutlinePage  {
-
-	private IDocument input;
-	
-	private class SimpleLabelProvider extends LabelProvider {
-		@Override
-		public String getText(Object element) {			
-			if (element instanceof ITypedRegion) {
-				ITypedRegion region = (ITypedRegion) element;
-				
-				try {
-					return input.get(region.getOffset(), region.getLength());
-				} 
-				catch (BadLocationException e) {					
-				}
-			}
-			return super.getText(element);			
-		}
-	}
-	
-	@Override
-	public void createControl(Composite parent) {
-		super.createControl(parent);
-		
-		// get tree viewer of this page
-		TreeViewer treeViewer = getTreeViewer();
-		
-		treeViewer.setContentProvider(new MarkdownSyntaxContentProvider());
-		treeViewer.setLabelProvider(new SimpleLabelProvider());
-		
-		treeViewer.setInput(this.input);
-		
-		// we must look for selections in the tree viewer so that we can show properties
-		// of the selected node
-		getSite().setSelectionProvider(treeViewer);
-	}
-	
-	public void setInput(IDocument element) {
-		this.input = element;
-		if (getTreeViewer()!=null) {
-			getTreeViewer().setInput(element);		
-		}
-	}
-}
-```
+     ```java
+     public class MarkdownTextOutlinePage extends ContentOutlinePage {
+     
+         private IDocument input;
+     
+         private class SimpleLabelProvider extends LabelProvider {
+             @Override
+             public String getText(Object element) {
+                 if (element instanceof ITypedRegion) {
+                     ITypedRegion region = (ITypedRegion) element;
+     
+                     try {
+                         return input.get(region.getOffset(), region.getLength());
+                     } catch (BadLocationException e) {
+                     }
+                 }
+                 return super.getText(element);
+             }
+         }
+     
+         @Override
+         public void createControl(Composite parent) {
+             super.createControl(parent);
+     
+             // get tree viewer of this page
+             TreeViewer treeViewer = getTreeViewer();
+     
+             treeViewer.setContentProvider(new MarkdownSyntaxContentProvider());
+             treeViewer.setLabelProvider(new SimpleLabelProvider());
+     
+             treeViewer.setInput(this.input);
+     
+             // we must look for selections in the tree viewer so that we can show
+             // properties
+             // of the selected node
+             getSite().setSelectionProvider(treeViewer);
+         }
+     
+         public void setInput(IDocument element) {
+             this.input = element;
+             if (getTreeViewer() != null) {
+                 getTreeViewer().setInput(element);
+             }
+         }
+     }
+     ```
  
  - it extends the `ContentOutlinePage` class and overrides the method `createControl`
    - calls the super-method to create `TreeViewer`
