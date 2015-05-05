@@ -789,7 +789,7 @@ If a node in the content outline is selected then the cursor should move to the 
    });
    ```
 
-### = Editor position in content outline =
+#### Editor position in content outline
 
 We want to show the appropriate content outline node highlighted if the editor cursor is placed on the location of some heading.
 The solution is to implement `CaretListener` (SWT listener) in `MarkdownTextOutlinePage`:
