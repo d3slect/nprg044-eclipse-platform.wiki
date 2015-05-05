@@ -771,22 +771,22 @@ A typical way of providing the implementation is via the `IAdaptable` interface:
 
 If a node in the content outline is selected then the cursor should move to the corresponding section in the text editor.
 
- - in the `getAdapter` method, register a listener for selection of elements in the content outline page:
-```java
-// register a listener for selection of elements in the content outline page
-outlinePage.addSelectionChangedListener(new ISelectionChangedListener() {
-	@Override
-	public void selectionChanged(SelectionChangedEvent event) {
-		IStructuredSelection selection = (IStructuredSelection) event.getSelection();
-		if (!selection.isEmpty()) {
-			// show and highlight the selected text region
-			ITypedRegion region = (ITypedRegion) selection.getFirstElement();
-			selectAndReveal(region.getOffset(), region.getLength());
-			setHighlightRange(region.getOffset(), region.getLength(), true);
-		}						
-	}
-});
-```
+ - in the `MarkdownTextEditor.getAdapter` method, register a listener for selection of elements in the content outline page:
+   ```java
+   // register a listener for selection of elements in the content outline page
+   outlinePage.addSelectionChangedListener(new ISelectionChangedListener() {
+       @Override
+       public void selectionChanged(SelectionChangedEvent event) {
+           IStructuredSelection selection = (IStructuredSelection) event.getSelection();
+           if (!selection.isEmpty()) {
+               // show and highlight the selected text region
+               ITypedRegion region = (ITypedRegion) selection.getFirstElement();
+               selectAndReveal(region.getOffset(), region.getLength());
+               setHighlightRange(region.getOffset(), region.getLength(), true);
+           }
+       }
+   });
+   ```
 
 ### = Editor position in content outline =
 
