@@ -511,7 +511,7 @@ public class MarkdownContentAssistProcessor implements IContentAssistProcessor {
 }
 ```
 
-### = Text manipulation =
+#### Text manipulation
 
 We want to support the *Ctrl+B* shortcut to mark bold text in the editor:
 
