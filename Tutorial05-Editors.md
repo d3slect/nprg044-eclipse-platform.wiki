@@ -792,36 +792,51 @@ If a node in the content outline is selected then the cursor should move to the 
 #### Editor position in content outline
 
 We want to show the appropriate content outline node highlighted if the editor cursor is placed on the location of some heading.
-The solution is to implement `CaretListener` (SWT listener) in `MarkdownTextOutlinePage`:
+The solution is to add `MarkdownTextOutlinePage.select` method which will update the content outline view and call it from `selectionChanged` listener:
 ```java
-@Override
-public void caretMoved(CaretEvent event) {
-	try {
-		// if the current position of the cursor in the editor is at some heading
-		// then highlight the corresponding outline node
-		ITypedRegion region = input.getPartition(event.caretOffset);
-			
-		if (getTreeViewer() != null) {
-			getTreeViewer().setSelection(new StructuredSelection(region));
-			getTreeViewer().reveal(region);
-			getTreeViewer().expandToLevel(region, TreeViewer.ALL_LEVELS);
-		}
-			
-	}
-	catch (BadLocationException e) {		
-		e.printStackTrace();
-	}		
+public void select(ITextSelection textSelection) {
+    Viewer viewer = getTreeViewer();
+
+    if (viewer != null) {
+        ISelection s = viewer.getSelection();
+        if (s instanceof IStructuredSelection) {
+            IStructuredSelection ss = (IStructuredSelection) s;
+            List<?> elements = ss.toList();
+
+            try {
+                ITypedRegion region = input.getPartition(textSelection.getOffset());
+
+                if (!elements.contains(region)) {
+                    s = (region == null ? StructuredSelection.EMPTY : new StructuredSelection(region));
+                    viewer.setSelection(s, true);
+                }
+            } catch (BadLocationException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
 }
 ```
 
-The listener has to be registered during creation of `MarkdownTextOutlinePage`:
+The listener has to be registered during creation of `MarkdownTextOutlinePage` (in `getAdapter` method). Listener is added to _PostSelectionChangedListeners_ because these are notified about caret movements (normal _SelectionChangedListeners_ are notified only about range selection changes).
+
 ```java
 // outline page will be notified about changes of the caret position
-getSourceViewer().getTextWidget().addCaretListener(outlinePage);
+IPostSelectionProvider provider = (IPostSelectionProvider)getSelectionProvider();
+provider.addPostSelectionChangedListener(new ISelectionChangedListener(){
+
+    @Override
+    public void selectionChanged(SelectionChangedEvent event) {
+        ITextSelection textSelection = (ITextSelection) event.getSelection();
+        outlinePage.select(textSelection);
+    }
+    
+});
 ```
 
 <table>
-  <tr><td>_Implementing only _ISelectionListener_ in `MarkdownTextOutlinePage` is not enough!_</td></tr>
+  <tr><td>Implementing only <code>ISelectionListener</code> in <code>MarkdownTextOutlinePage</code> is not enough!</td></tr>
 </table>
 
 
