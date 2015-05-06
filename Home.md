@@ -9,7 +9,7 @@ This is a tutorial for the Eclipse-related part of the course [Netbeans and Ecli
  3. [UI basics and views](Tutorial03 UI basics and views)
  4. [Advanced UI, perspectives, wizards, and jobs](Tutorial04 Advanced UI)
  5. [Editors](Tutorial05 Editors)
- 6. [Product branding and updating](Example Twitter Client Design)
+ 6. Product branding and updating
 
 ## Source code
 
