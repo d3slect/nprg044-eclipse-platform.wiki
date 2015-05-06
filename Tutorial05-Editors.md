@@ -835,12 +835,7 @@ provider.addPostSelectionChangedListener(new ISelectionChangedListener(){
 });
 ```
 
-<table>
-  <tr><td>Implementing only <code>ISelectionListener</code> in <code>MarkdownTextOutlinePage</code> is not enough!</td></tr>
-</table>
-
-
-### = Property sheet =
+#### Property sheet
 
 To show information about the current selection, the `Property View` is provided. If we want to show a property of the node (`ITypedRegion`) selected in the content provider, the selection of the underlying tree viewer has to be propagated. 
 It means that the selection provider has to be configured in the method `createControl` of the content outline page (it registers the tree viewer as a selection producer in `ISelectionService`):
@@ -849,7 +844,7 @@ getSite().setSelectionProvider(treeViewer);
 ```
 
 The _Property view_ shows an object implementing the _IPropertySource_ interface (provider information - key-value pairs - about the selected object).
-Similarly to previous examples, the selected node (of the type `ITypedRegion) has to be adapted to `IPropertySource`.
+Similarly to previous examples, the selected node (of the type `ITypedRegion`) has to be adapted to `IPropertySource`.
 
 There are two ways:
   1. changing implementation of `ITypedRegion` so that it implements the `IAdaptable` interface.
@@ -869,34 +864,33 @@ Implement the factory:
 ```java
 public class EditorsAdapterFactory implements IAdapterFactory {
 
-	private static final Class[](]) SUPPORTED_ADAPTERS = { IPropertySource.class };
+    private static final Class[] SUPPORTED_ADAPTERS = { IPropertySource.class };
 
-	// return adaptation of a TypedRegion object to the IPropertySource interface
-	@Override
-	public Object getAdapter(Object adaptableObject, Class adapterType) {
-		if  (IPropertySource.class.equals(adapterType)) {
-			return new TypedRegionPropertySource((ITypedRegion) adaptableObject);
-		}
-		return null;
-	}
+    // return adaptation of a TypedRegion object to the IPropertySource interface
+    @Override
+    public Object getAdapter(Object adaptableObject, Class adapterType) {
+        if (IPropertySource.class.equals(adapterType)) {
+            return new TypedRegionPropertySource((ITypedRegion) adaptableObject);
+        }
+        return null;
+    }
 
-	@Override
-	public Class[getAdapterList() {
-		return SUPPORTED_ADAPTERS;
-	}
+    @Override
+    public Class[] getAdapterList() {
+        return SUPPORTED_ADAPTERS;
+    }
 }
 ```
 
 and the associated implementation of the `IPropertySource` interface:
 ```java
 public class TypedRegionPropertySource implements IPropertySource {
-
 	private static final String TYPED_REGION_VALUE_ID = "typedregion.value";
 	private static final String TYPED_REGION_OFFSET_ID = "typed.region.offset";
 	private static final String TYPED_REGION_LENGTH_ID = "typed.region.length";
     
 	private ITypedRegion typedRegion;
-	private IPropertyDescriptor[](]) propertyDescriptors;
+	private IPropertyDescriptor[] propertyDescriptors;
 	
 	public TypedRegionPropertySource(ITypedRegion adaptableObject) {
 		this.typedRegion = adaptableObject;
@@ -908,19 +902,19 @@ public class TypedRegionPropertySource implements IPropertySource {
 	}
 
 	@Override
-	public IPropertyDescriptor[getPropertyDescriptors() {
+	public IPropertyDescriptor[] getPropertyDescriptors() {
 		if (propertyDescriptors == null) {
 			// define supported properties
 			IPropertyDescriptor value = new PropertyDescriptor(TYPED_REGION_VALUE_ID, "Region value");
 			IPropertyDescriptor offset = new PropertyDescriptor(TYPED_REGION_OFFSET_ID, "Region offset");
 			IPropertyDescriptor length = new PropertyDescriptor(TYPED_REGION_LENGTH_ID, "Region length");
 			
-			propertyDescriptors = new IPropertyDescriptor[](]) {value, offset, length};
+			propertyDescriptors = new IPropertyDescriptor[] {value, offset, length};
 		}
 		
 		return propertyDescriptors;
 	}
-
+	
 	@Override
 	public Object getPropertyValue(Object id) {
 		if (TYPED_REGION_VALUE_ID.equals(id)) {
@@ -945,8 +939,8 @@ public class TypedRegionPropertySource implements IPropertySource {
 	}
 
 	@Override
-	public void setPropertyValue(Object id, Object value) {
-	}
+    public void setPropertyValue(Object id, Object value) {
+    }
 }
 ```
 
