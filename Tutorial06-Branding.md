@@ -2,7 +2,13 @@
 
 # Introduction
 
-<wiki:toc max_depth="3" />
+* [Help](#help)
+  * [Help TOC](#help-toc)
+* [Feature](#feature)
+* [Product](#product)
+  * [Splash screen](#splash-screen)
+* [Update site](#update-site)
+* [Resources](#resources)
 
 # Help
 
@@ -82,7 +88,7 @@ An Eclipse based *product* is a stand-alone program built with the Eclipse platf
     - change launcher name on the *Launch* tab
 
 <table>
-  <tr><td>The location, size, and color of the progress bar and progress message shown in the splash screen during startup can be configured using the properties `startupProgressRect`, `startupMessageRect`, and `startupForegroundColor`. See `IProductConstants` for more information about these properties. Note that by default, no progress will be reported at startup. To enable startup progress reporting, set the following preference to true in the preference customization file: `IWorkbenchPreferenceConstants.SHOW_PROGRESS_ON_STARTUP`</td></tr>
+  <tr><td>The location, size, and color of the progress bar and progress message shown in the splash screen during startup can be configured using the properties <code>startupProgressRect</code>, <code>startupMessageRect</code>, and <code>startupForegroundColor</code>. See <code>IProductConstants</code> for more information about these properties. Note that by default, no progress will be reported at startup. To enable startup progress reporting, set the following preference to true in the preference customization file: <code>IWorkbenchPreferenceConstants.SHOW_PROGRESS_ON_STARTUP</code></td></tr>
 </table>
 
 A product has to be associated with an *application*. It represents the default entry point for the product when it is running.
