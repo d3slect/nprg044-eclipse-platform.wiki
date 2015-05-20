@@ -856,7 +856,7 @@ Hence, it is necessary to register an adapter factory for the given type:
  - add a new extension org.eclipse.core.runtime.adapters
    - add a new factory:
      - _adaptableType_ = `ITypedRegion` (what is adapted)
-     - _class_ = `cz.cuni.mff.d3s.nprg044.twitter.editor.adapters.EditorsAdapterFactory.java` (adaptation factory)
+     - _class_ = `cz.cuni.mff.d3s.nprg044.twitter.editor.adapters.EditorsAdapterFactory` (adaptation factory)
      - add a new sub-element adapter (what is a target of adaptation)
       - _type_ = `org.eclipse.ui.views.properties.IPropertySource`
   
