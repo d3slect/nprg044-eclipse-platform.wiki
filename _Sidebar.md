@@ -5,6 +5,6 @@
   - [UI basics and views](Tutorial03 UI basics and views)
   - [Advanced UI, perspectives, wizards, and jobs](Tutorial04 Advanced UI)
   - [Editors](Tutorial05 Editors)
-  - Product branding and updating
+  - [Product branding and updating](Tutorial06 Branding)
 - Examples
   - [Twitter Client](Example Twitter Client Design)
