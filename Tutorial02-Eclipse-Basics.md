@@ -65,9 +65,9 @@ Eclipse can be started using a binary launcher which detects the available Java 
 Parameters of the Eclipse Java application are stored in the file `eclipse.ini`.
 ```
 -startup
-plugins/org.eclipse.equinox.launcher_1.3.0.v20140415-2008.jar
+plugins/org.eclipse.equinox.launcher_1.3.100.v20150511-1540.jar
 --launcher.library
-plugins/org.eclipse.equinox.launcher.gtk.linux.x86_64_1.1.200.v20150204-1316
+plugins/org.eclipse.equinox.launcher.gtk.linux.x86_64_1.1.300.v20150602-1417
 -product
 org.eclipse.epp.package.rcp.product
 --launcher.defaultAction
@@ -82,8 +82,8 @@ openFile
 -vmargs
 -Dosgi.requiredJavaVersion=1.7
 -XX:MaxPermSize=256m
--Xms40m
--Xmx512m
+-Xms256m
+-Xmx1024m
 ```
 
 Other useful arguments are (see also [Running Eclipse help page](http://help.eclipse.org/juno/index.jsp?topic=/org.eclipse.platform.doc.user/tasks/running_eclipse.htm)):
