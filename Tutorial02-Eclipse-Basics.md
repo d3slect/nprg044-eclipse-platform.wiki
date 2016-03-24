@@ -424,6 +424,7 @@ Useful views:
 
 ## Recommended reading & links
 
+  - Lars Vogel: *Extending the Eclipse IDE - Plug-in development - Tutorial*, http://www.vogella.com/tutorials/EclipsePlugIn/article.html
   - Lars Vogel: *Eclipse IDE  Tutorial*, http://www.vogella.de/articles/Eclipse/article.html
   - Lars Vogel: *Eclipse Shortcuts*, http://www.vogella.de/articles/EclipseShortcuts/article.html
   - Eclipse Wiki: Menu contributions (location URI), http://wiki.eclipse.org/Menu_Contributions
