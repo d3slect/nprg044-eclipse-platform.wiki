@@ -21,7 +21,7 @@
 The overall plan of the lectures about Eclipse is to show basics of the Eclipse RCP development on a simple example of [[Twitter client|Example Twitter Client Design]]. 
 The tutorial and source code are published at https://github.com/d3slect/nprg044-eclipse-platform/. 
 
-This text serves as an outline for the lectures.
+This text serves as an outline for the lectures..
  
 ## Eclipse installation
 
