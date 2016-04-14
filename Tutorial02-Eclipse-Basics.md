@@ -207,7 +207,7 @@ How?
           - it is possible to specify an exception using the `exclude/include` directive in `MANIFEST.MF`
             - see [Bundle Activation](http://wiki.eclipse.org/Lazy_Start_Bundles)
  - Edit MANIFEST.MF and add the plug-ins `cz.cuni.mff.d3s.nprg044.twitter.api` and `cz.cuni.mff.d3s.nprg044.twitter.auth` to Dependencies
-   - Download the bundle `cz.cuni.mff.d3s.nprg044.twitter.auth` from the git repository and change the authentication credentials based on `twitter4j.properties`
+   - Download the bundle `cz.cuni.mff.d3s.nprg044.twitter.auth` from the git repository and add `twitter4j.properties` (the file contains user credentials) to the root of the bundle.
  - Edit the code of `TwitterTestActivator` and put `System.out.println` calls into the constructor, start and stop methods.
    - <table><tr><td>Hint: start typing <code>sys</code> and then press <i>Ctrl+space</i>, the template dialog will be shown and you can select the required option (e.g., <code>System.out.println</code>)</td></tr></table>
  - Append the method `showUserStatus()`
