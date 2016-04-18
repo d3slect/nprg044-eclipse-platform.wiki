@@ -44,8 +44,8 @@ _Image taken from [[http://www.vogella.com/tutorials/EclipseRCP/article.html#arc
 
   - *Platform runtime* - Defines the extension points and plug-in model. It dynamically discovers plug-ins and maintains information about the plug-ins and their extension points in a platform registry. Plug-ins are started when required according to the user operation of the platform. The runtime is implemented using the OSGi framework. The runtime kernel is constituted by the plugins `org.eclipse.core.runtime` and `org.eclipse.osgi`.
     - *Plugin* - an extended OSGi bundle. Defines `MANIFEST.MF` (bundle metadata) and `plugin.xml` (plugin metadata).
-  - *Workbench UI* - View of the platform. Defines extension points to inject new views and editors. Based on SWT + JFace.
-  - 
+  - *Workbench* - View of the platform. Responsible for displaying GUI components.
+  - Eclipse 3.x API is reimplemented using 4.x API to be able to run 3.x plugins on the new platform without modifications.
 
 ### Eclipse installation
 
