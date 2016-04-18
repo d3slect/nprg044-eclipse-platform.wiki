@@ -40,7 +40,7 @@ If _Install Remediation Page_ appears leave the option _Keep my installation the
 
 Eclipse IDE is a Java application running on top of the extended OSGi Equinox runtime. It is composed of OSGi bundles called Eclipse plugins.
 [[images/eclipse4-architecture.png]]
-_Image taken from [[http://www.vogella.com/tutorials/EclipseRCP]]_
+_Image taken from [[http://www.vogella.com/tutorials/EclipseRCP/article.html#architecture]]_
 
   - *Platform runtime* - Defines the extension points and plug-in model. It dynamically discovers plug-ins and maintains information about the plug-ins and their extension points in a platform registry. Plug-ins are started when required according to the user operation of the platform. The runtime is implemented using the OSGi framework. The runtime kernel is constituted by the plugins `org.eclipse.core.runtime` and `org.eclipse.osgi`.
     - *Plugin* - an extended OSGi bundle. Defines `MANIFEST.MF` (bundle metadata) and `plugin.xml` (plugin metadata).
