@@ -39,11 +39,13 @@ If _Install Remediation Page_ appears leave the option _Keep my installation the
 ### Eclipse platform design
 
 Eclipse IDE is a Java application running on top of the extended OSGi Equinox runtime. It is composed of OSGi bundles called Eclipse plugins.
-[[images/swt-example01.png]]
+[[images/eclipse4-architecture.png]]
+_Image taken from [[http://www.vogella.com/tutorials/EclipseRCP/article.html#architecture]]_
 
   - *Platform runtime* - Defines the extension points and plug-in model. It dynamically discovers plug-ins and maintains information about the plug-ins and their extension points in a platform registry. Plug-ins are started when required according to the user operation of the platform. The runtime is implemented using the OSGi framework. The runtime kernel is constituted by the plugins `org.eclipse.core.runtime` and `org.eclipse.osgi`.
     - *Plugin* - an extended OSGi bundle. Defines `MANIFEST.MF` (bundle metadata) and `plugin.xml` (plugin metadata).
-  - *Workbench UI* - View of the platform. Defines extension points to inject new views and editors.
+  - *Workbench* - View of the platform. Responsible for displaying GUI components.
+  - Eclipse 3.x API is reimplemented using 4.x API to be able to run 3.x plugins on the new platform without modifications.
 
 ### Eclipse installation
 
@@ -103,7 +105,7 @@ and the product definition.</i></td></tr></table>
 
 ### Workbench
 
-The active Eclipse window. It is also referred to as the *desktop development environment*. It contains a *workbench page* composed of views and editors.
+Represents whole development UI. Displayed usually in a one _Workench window_. It is also referred to as the *desktop development environment*. It contains a *workbench pages* composed of views and editors.
 
 ### Perspective
 
@@ -289,67 +291,63 @@ Furthermore, a command can have associated key-bindings which are also activated
 
   <table><tr><td>Note: <i>Newest approach in Eclipse 4 is to declare the commands and handlers in `.e4xmi` model file and define the implementation of the commands in POJO classes. Older approach in Eclipse 3.X was to declare them in `org.eclipse.ui.commands` and `org.eclipse.ui.handlers` extension points and define implementation in class inheriting from `AbstractHandler`. Even older approach was based on `actions`.</i></td></tr></table>
 
-Commands are defined via extension points:
-  - `org.eclipse.ui.commands` - commands definition, commands category definition
-  - `org.eclipse.ui.handlers` - definition of a handler for a given command. The handler has to implement the `IHandler` interface. It is recommended to inherit from the `AbstractHandler` class.
-  - `org.eclipse.ui.bindings` - associate a given key shorcut with a command.
-  - `org.eclipse.ui.menus` - define a location in the Eclipse UI where the command is shown.
+Commands are defined in model fragment definition file (`.e4xmi`) via model fragments with feature names:
+  - `commands` - commands definition
+  - `categories` - commands category definition
+  - `handlers` - definition of a handler for a given command. The handler  has a method annotated with `Execute` annotation.
+  - `bindings` - associate a given key shorcut with a command.
+  - `menuContributions` - define a location in the Eclipse UI where the command is shown.
+
+Each feature has field `Extended Element ID` that has to be set to `org.eclipse.e4.legacy.ide.application`.
+
+Fragment file has to be specified as an extension in the `plugin.xml` file. Make sure that the `plugin.xml` in tab `Extensions` contains extension with ID `cz.cuni.mff.d3s.nprg044.twitter.commands.fragment` and child node with uri `fragment.e4xmi` (model fragment file).
 
 ### Commands contribution
 
-The extension point `org.eclipse.ui.menus` defines a place where the command contributes. 
-The location is defined via locationURI which have the structure `<scheme>:<menu-id>[?<placement-modifier>]`
-The `scheme` can be:
-  - menu: valid root of a menu, the constant `menu:org.eclipse.ui.main.menu` constant is defined for the main menu
-  - toolbar: main toolbar has the constant `toolbar:org.eclipse.ui.main.toolbar`
-  - popup: to contribute to a context pop-up menu (right-click). For contribution to all pop-up menus the constant `popup:org.eclipse.ui.popup.any` can be used
+The model fragment `menuContribution` defines a place where the command contributes. 
+The location is defined via Parent-ID and Position.
+The `Parent-ID` can be:
+  - menu: valid root of a menu, the constant `org.eclipse.ui.main.menu` constant is defined for the main menu
+  - popup: to contribute to a context pop-up menu (right-click). For contribution to all pop-up menus the constant `popup=` can be used
 
-Placement-modifiers represents a position in the given menu/toolbar/popup - for example, `after=additions`, `before=window`.
+To add commands to toolbar, use model fragment `trimContributions`.
+  - main toolbar has the constant `org.eclipse.ui.main.toolbar`
+
+Placement-modifiers are used for field Position and represent a position in the given menu/toolbar/popup - for example, `after=additions`, `before=window`.
 
 ## Plug-in defining commands: `cz.cuni.mff.d3s.nprg044.twitter.commands`
 
   <table><tr><td>Goal: <i>Define a plug-in which will provide an action showing the user status</i></td></tr></table>
 
   - create a new plug-in project `cz.cuni.mff.d3s.nprg044.twitter.commands`
+  - add New Model Fragment into the project (leave the file name `fragment.e4xmi`) 
+  - make sure that that the `plugin.xml` file contains extension with point `org.eclipse.e4.workbench.model`
   - tab *Dependencies*:
-    - add the bundles `org.eclipse.core.commands` and `org.eclipse.ui`
-  - tab *Extensions*:
-   - add the extension `org.eclipse.ui.commands`
-     - define a category `Twitter commands`
-     - define a command `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus` with the name *Show user status*
-       - setup the right category
-   - add the extension `org.eclipse.ui.handlers`
+    - add the packages `cz.cuni.mff.d3s.nprg044.twitter.auth`, `org.eclipse.e4.core.di.annotations`, `org.eclipse.jface.dialogs`, `org.eclipse.jface.window`, `org.eclipse.swt.widgets`, `twitter4j` and `twitter4j.api`
+  - in `fragment.e4xmi`:
+   - add the model fragment with Feature Name `categories` and Extended Element ID `org.eclipse.e4.legacy.ide.application` (if not mentioned otherwise, Extended Element ID will always use this value)
+     - make sure that ID is filled, add name `Twitter commands` and description
+   - add the model fragment with Feature Name `commands`
+     - define a command `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus` with the name *Show user status*, fill the name and description and select the right category.
+   - add the model fragment `handlers`
      - define a new handler for the given command `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus`
-     - implement the handler class (click on the link *class*):
+     - implement the handler class (click on the link *Class URI*):
 ```java
-public class ShowUserStatusHandler extends AbstractHandler {
+public class ShowUserStatusHandler {
 
-	public ShowUserStatusHandler() {
-	}
-
-	/**
-	 - the command has been executed, so we can extract the needed information
-	 - from the application context.
-	 */
-	@Override
-	public Object execute(ExecutionEvent event) throws ExecutionException {
-		// get the active workbench window
-		IWorkbenchWindow window = HandlerUtil.getActiveWorkbenchWindowChecked(event);
-		
-		// get window shell ("window managed by the OS window manager")
-		Shell shell = window.getShell();
-		
+	@Execute
+	public void execute(Shell shell) {
 		// create simple input dialog
 		InputDialog inDialog = new InputDialog(shell, "Twitter status", "Write Twitter username:", "vtipy", null);
-		
+
 		// open the window and check result
 		if (inDialog.open() == Dialog.OK) {
 			// get the string written by the user
 			String username = inDialog.getValue();
-		
+
 			// get twitter status of the user
 			String status = getUserStatus(username);
-		
+
 			// show message to the user
 			MessageDialog.openInformation(shell, "Twitter Status", status);
 		}
@@ -359,14 +357,14 @@ public class ShowUserStatusHandler extends AbstractHandler {
 
 	protected String getUserStatus(String username) {
 		String result = null;
-		
+
 		try {
 			// initialize twitter library and get the main handle
 			Twitter twitter = TwitterAuthUtil.getTwitterInstance();
-			
+
 			// get information about the user
 			User user = twitter.showUser(username);
-			
+
 			if (user.getStatus() != null) {
 				// print user's status
 				result = "@" + user.getScreenName() + " - " + user.getStatus().getText();
@@ -377,27 +375,32 @@ public class ShowUserStatusHandler extends AbstractHandler {
 		} catch (TwitterException te) {
 			te.printStackTrace();
 		}
-		
+
 		return result;
 	}
 }
 ```
-   - add the extension `org.eclipse.ui.bindings`
-    - define a new *key* (e.g., M1+6 means Ctrl+6), set _schemeId_ to `org.eclipse.ui.defaultAcceleratorConfiguration`
-   - add the extension `org.eclipse.ui.menus`
-    - add new *menuContribution*
-      - set *locationURI* to `menu:org.eclipse.ui.main.menu?after=additions`
-      - add new *menu* subelement called *Twitter*
-       - add new *command* subelement for the command `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus`
-    - add another *menuContribution*
-      - set *locationURI* to `toolbar:org.eclipse.ui.main.toolbar?after=additions`
-        - add new *toolbar* subelement
-          - add new *command* subelement for command `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus`
+   - add the model fragment `bindings`
+    - define a new *KeyBinding*, add sequence (e.g., M1+6 means Ctrl+6), select previously defined command
+   - add the model fragment `menuContribution`
+    - add new *Menu Contribution*
+      - set *Parent-ID* to `org.eclipse.ui.main.menu` and *Position* to `after=additions`
+      - add new *Menu* subelement called *Twitter*
+       - add new *Handled Menu Item* and select *Command* `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus`
+    - add the model fragment *trimContributions*
+      - add *Trim Contribution*, set *Parent-ID* to `org.eclipse.ui.main.toolbar` and *Position* to `after=additions`
+        - add new *Toolbar* subelement
+          - add new *Handled Tool Item* subelement for command `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus`
             - define its icon and tool-tip
+
+  <table><tr><td>Note: <i>If the model editor shows gray area on the right side, try resizing the area (this is a bug of the current editor).</i></td></tr></table>
+
 
   <table><tr><td>Note: <i>A good practice is to define elements' IDs hierarchically with meaningful parts, e.g., <code>cz.cuni.mff.d3s.nprg044.twitter.commands.AuthorizeUser</code>.</i></td></tr></table>
 
+<!--
 See the reference documentation for the interface `org.eclipse.ui.ide.IIDEActionConstants` to find location URIs for the standard menus (File, Search, Window, etc).
+-->
 
 ### Your tasks (exercise)
 
@@ -424,7 +427,6 @@ Useful views:
 
 ## Recommended reading & links
 
-  - Lars Vogel: *Extending the Eclipse IDE - Plug-in development - Tutorial*, http://www.vogella.com/tutorials/EclipsePlugIn/article.html
   - Lars Vogel: *Eclipse IDE  Tutorial*, http://www.vogella.de/articles/Eclipse/article.html
   - Lars Vogel: *Eclipse Shortcuts*, http://www.vogella.de/articles/EclipseShortcuts/article.html
   - Eclipse Wiki: Menu contributions (location URI), http://wiki.eclipse.org/Menu_Contributions
