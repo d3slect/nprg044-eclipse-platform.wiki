@@ -379,21 +379,26 @@ public class ShowUserStatusHandler {
 }
 ```
    - add the model fragment `bindings`
-    - define a new *key* (e.g., M1+6 means Ctrl+6), set _schemeId_ to `org.eclipse.ui.defaultAcceleratorConfiguration`
-   - add the extension `org.eclipse.ui.menus`
-    - add new *menuContribution*
-      - set *locationURI* to `menu:org.eclipse.ui.main.menu?after=additions`
-      - add new *menu* subelement called *Twitter*
-       - add new *command* subelement for the command `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus`
-    - add another *menuContribution*
-      - set *locationURI* to `toolbar:org.eclipse.ui.main.toolbar?after=additions`
-        - add new *toolbar* subelement
-          - add new *command* subelement for command `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus`
+    - define a new *KeyBinding*, add sequence (e.g., M1+6 means Ctrl+6), select previously defined command
+   - add the model fragment `menuContribution`
+    - add new *Menu Contribution*
+      - set *Parent-ID* to `org.eclipse.ui.main.menu` and *Position* to `after=additions`
+      - add new *Menu* subelement called *Twitter*
+       - add new *Handled Menu Item* and select *Command* `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus`
+    - add the model fragment *trimContributions*
+      - add *Trim Contribution*, set *Parent-ID* to `org.eclipse.ui.main.toolbar` and *Position* to `after=additions`
+        - add new *Toolbar* subelement
+          - add new *Handled Tool Item* subelement for command `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus`
             - define its icon and tool-tip
+
+  <table><tr><td>Note: <i>If the model editor shows gray area on the right side, try resizing the area (this is a bug of the current editor).</i></td></tr></table>
+
 
   <table><tr><td>Note: <i>A good practice is to define elements' IDs hierarchically with meaningful parts, e.g., <code>cz.cuni.mff.d3s.nprg044.twitter.commands.AuthorizeUser</code>.</i></td></tr></table>
 
+<!--
 See the reference documentation for the interface `org.eclipse.ui.ide.IIDEActionConstants` to find location URIs for the standard menus (File, Search, Window, etc).
+-->
 
 ### Your tasks (exercise)
 
