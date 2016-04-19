@@ -105,7 +105,7 @@ and the product definition.</i></td></tr></table>
 
 ### Workbench
 
-The active Eclipse window. It is also referred to as the *desktop development environment*. It contains a *workbench page* composed of views and editors.
+Represents whole development UI. Displayed usually in a one _Workench window_. It is also referred to as the *desktop development environment*. It contains a *workbench pages* composed of views and editors.
 
 ### Perspective
 
@@ -289,8 +289,7 @@ A *command* represents an activity which can be launched from different places i
 It is handled by a *handler* according to a context (e.g., a selected object, active editor or a view).
 Furthermore, a command can have associated key-bindings which are also activated according to a context.
 
-  <table><tr><td>Note: <i>Commands and handlers represent new approach which should replace the old approach of actions. However actions are still used.</i></td></tr></table>
-
+  <table><tr><td>Note: <i>Newest approach in Eclipse 4 is to declare the commands and handlers in `.e4xmi` model file and define the implementation of the commands in POJO classes. Older approach in Eclipse 3.X was to declare them in `org.eclipse.ui.commands` and `org.eclipse.ui.handlers` extension points and define implementation in class inheriting from `AbstractHandler`. Even older approach was based on `actions`.</i></td></tr></table>
 Commands are defined via extension points:
   - `org.eclipse.ui.commands` - commands definition, commands category definition
   - `org.eclipse.ui.handlers` - definition of a handler for a given command. The handler has to implement the `IHandler` interface. It is recommended to inherit from the `AbstractHandler` class.
