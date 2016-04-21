@@ -102,7 +102,7 @@ Class `GC` (graphical context) can be used to draw customized widgets. See http:
 ### Example of SWT
 
  - create a new plug-in project `swt.examples`
- - add the `org.eclipse.ui` plug-in into dependencies
+ - add the `org.eclipse.swt`, `org.eclipse.swt.events`, `org.eclipse.swt.graphics`, `org.eclipse.swt.layout` and `org.eclipse.swt.widgets` into imported packages
  - create a new class `swt.examples.Example01` with the main method
 ```java
 //based on SWT code snippets http://www.eclipse.org/swt/snippets/
