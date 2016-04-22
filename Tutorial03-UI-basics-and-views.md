@@ -198,7 +198,8 @@ The shared implementation is provided by the `ContentViewer` class:
 
 <table><tr><td>Goal: <i>Create a simple application showing a list of followers for a given twitter user.</i></td></tr></table>
 
-See [jface.examples.Example01](../blob/master/03-ui-basics-views/jface.examples/src/jface/examples/Example01.java).
+See [jface.examples.Example01](../blob/master/03-ui-basics-views/jface.examples/src/jface/examples/Example01.java). 
+Copy file `twitter4j.properties` into `src` folder before running.
 
 [[images/jface-table-viewer-example.png]]
 
