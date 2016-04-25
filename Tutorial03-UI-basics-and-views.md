@@ -498,7 +498,7 @@ Important points:
                 List<Status> statuses = new ArrayList<Status>();
     
                 User user = twitter.showUser(username);
-                if (user != null) {
+                if (user != null && user.getStatus() != null) {
                     statuses.add(twitter.showStatus(user.getStatus().getId()));
                 }
     
@@ -520,9 +520,8 @@ Important points:
         }
         ```
 
-    - in the method `createPartControl` of the class `TwitterMessageTimelineView`, use the call `viewer.setInput(searchBox)` instead of the original variant
-      - searchBox will serve as an input for the content provider
-      - It can be changed. The change invokes the method `inputChanged` of the content provider.
+    - method `createPartControl` of the class `TwitterMessageTimelineView` uses the call `viewer.setInput(searchBox)` to set the searchBox as an input for the content provider
+      - The source (widget) can be changed. The change invokes the method `inputChanged` of the content provider.
   - implement the `MessageTimelineLabelProvider` by extending the class `LabelProvider` (that implements `ILabelProvider`) and implementing `ITableLabelProvider`.
     - it is neccessary to return the right text/image for each column
       - there is also another way via the method `TableViewerColumn.setLabelProvider()` to configure separated label provider for each column
