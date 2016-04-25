@@ -561,4 +561,5 @@ Important points:
  - Lars Vogel: JFace tutorial - http://www.vogella.de/articles/EclipseJFaceTable/article.html
  - Eclipse tutorial: Creating Your Own Widgets using SWT - http://www.eclipse.org/articles/Article-Writing%20Your%20Own%20Widget/Writing%20Your%20Own%20Widget.htm
  - Eclipse tutorial: Understanding Layouts in SWT - http://www.eclipse.org/articles/article.php?file=Article-Understanding-Layouts/index.html
+ - Eclipse tutorial: Extending the Eclipse IDE - http://www.vogella.com/tutorials/EclipsePlugIn/article.html
  - Eclipse help: Core expressions - http://wiki.eclipse.org/Command_Core_Expressions
