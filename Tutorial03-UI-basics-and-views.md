@@ -209,39 +209,22 @@ Copy file `twitter4j.properties` into `src` folder before running.
 
 - download Eclipse Neon 4.6 M6 from http://www.eclipse.org/downloads/packages/eclipse-rcp-and-rap-developers/neonm6
 
-Eclipse workbench provides a GUI model which is not connected to JFace. It provides workbench parts represented by *views* and *editors*.
-```
-IAdaptable
- |- IWorkbenchPart
-   |- IViewPart 
-   |- IEditorPart
-```
-
-The class `IWorkbenchPart`:
- - method `void createPartControl(Composite parent)`
- - method `IWorkbenchPartSite getSite()` - *site* is a primary interface between a workbench part and the workbench. For example, it is used for registering menus and global actions.
- - method `String getTitle()`
- - method `Image getTitleImage()`
- - method `void setFocus()` - asks this part to take focus within the workbench. The part must assign focus to one of the controls contained in the part's parent composite. It is called by the workbench.
-
-<table><tr><td>Note: There are also interfaces <code>IWorkbenchPart2</code> and <code>IWorkbenchPart3</code>. They represent new versions of <code>IWorkbenchPart</code>. This is a common concept of introducing new version of interfaces in Eclipse.</td></tr></table>
-
-The class `IViewPart`:
- - `void init(IViewSite site)` - initializes this view with the given view site. It is called by the workbench automatically during initialization of the part.
-
-The class `IEditorPart`:
- - `void init(IEditorSite site, IEditorInput input)` - initializes this editor with the given editor site and editor input (e.g., a file or a URI). It is automatically called by the workbench.
+Eclipse *parts* (*views* and *editors*) are in e4 declared in *application model* and their implementation is defined in annotated POJO classes.
+ - create controls in method annotated with `@PostConstruct`, add `Composite parent` as a parameter (and additional service parameters if needed).
+ - use `@Inject` for fields or methods that should be injected by dependency injection framework.
+   - to inject currently selected object, use `@Optional @Named(IServiceConstants.ACTIVE_SELECTION)` annotations on method parameter, only objects with right type (given by parameter type) will be injected
+ - method annotated with `@Focus` - invoked when part is granted focus.
 
 ## Views
 
-A view is class implementing the `IViewPart` interface. It shows data with the help of some viewer. It is beneficial to start with extending the `ViewPart` class that implements basic infrastructure.
+A view is class which shows data with the help of some viewer.
  
 Important points:
- - method `createPartControl()` - it creates a graphical viewer shown by the view. For example, a table, a tree, or a hand-made graph visualizator. Any SWT code can be here.
+ - method annotated with `@PostConstruct` (`createPartControl()`) - it creates a graphical viewer shown by the view. For example, a table, a tree, or a hand-made graph visualizator. Any SWT code can be here.
    - calling method `viewer.setInput()` - set the viewer input
    - calling method `viewer.setContentProvider()`
    - calling method `viewer.setLabelProvider()`
-   - registering action hooks/menus - e.g., via calling `getSite().registerContextMenu(menuMgr, viewer);`
+   - registering menus - e.g., via calling `menuService.registerContextMenu();` (menuService passed as parameter)
 
 ### Example: `cz.cuni.mff.d3s.nprg044.twitter.ui.view`
 
