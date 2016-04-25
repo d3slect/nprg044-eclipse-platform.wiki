@@ -102,7 +102,7 @@ Class `GC` (graphical context) can be used to draw customized widgets. See http:
 ### Example of SWT
 
  - create a new plug-in project `swt.examples`
- - add the `org.eclipse.ui` plug-in into dependencies
+ - add the `org.eclipse.swt` plugin-in into dependencies
  - create a new class `swt.examples.Example01` with the main method
 ```java
 //based on SWT code snippets http://www.eclipse.org/swt/snippets/
@@ -198,45 +198,33 @@ The shared implementation is provided by the `ContentViewer` class:
 
 <table><tr><td>Goal: <i>Create a simple application showing a list of followers for a given twitter user.</i></td></tr></table>
 
-See [jface.examples.Example01](../blob/master/03-ui-basics-views/jface.examples/src/jface/examples/Example01.java).
+See [jface.examples.Example01](../blob/master/03-ui-basics-views/jface.examples/src/jface/examples/Example01.java). 
+Copy file `twitter4j.properties` into `src` folder before running.
 
 [[images/jface-table-viewer-example.png]]
 
 # Workbench UI
 
-Eclipse workbench provides a GUI model which is not connected to JFace. It provides workbench parts represented by *views* and *editors*.
-```
-IAdaptable
- |- IWorkbenchPart
-   |- IViewPart 
-   |- IEditorPart
-```
+<table><tr><td>Note: In the following example we will mix Eclipse 4.x and 3.x API, because current 4.x implementation doesn't support adaptation for Properties view. Eclipse 3.x and 4.x use different mechanism for selection listening which can be used together only in the Eclipse Neon (4.6 M6 or newer) version (see https://bugs.eclipse.org/bugs/show_bug.cgi?id=403930).</td></tr></table>
 
-The class `IWorkbenchPart`:
- - method `void createPartControl(Composite parent)`
- - method `IWorkbenchPartSite getSite()` - *site* is a primary interface between a workbench part and the workbench. For example, it is used for registering menus and global actions.
- - method `String getTitle()`
- - method `Image getTitleImage()`
- - method `void setFocus()` - asks this part to take focus within the workbench. The part must assign focus to one of the controls contained in the part's parent composite. It is called by the workbench.
+- download Eclipse Neon 4.6 M6 from http://www.eclipse.org/downloads/packages/eclipse-rcp-and-rap-developers/neonm6
 
-<table><tr><td>Note: There are also interfaces <code>IWorkbenchPart2</code> and <code>IWorkbenchPart3</code>. They represent new versions of <code>IWorkbenchPart</code>. This is a common concept of introducing new version of interfaces in Eclipse.</td></tr></table>
-
-The class `IViewPart`:
- - `void init(IViewSite site)` - initializes this view with the given view site. It is called by the workbench automatically during initialization of the part.
-
-The class `IEditorPart`:
- - `void init(IEditorSite site, IEditorInput input)` - initializes this editor with the given editor site and editor input (e.g., a file or a URI). It is automatically called by the workbench.
+Eclipse *parts* (*views* and *editors*) are in e4 declared in *application model* and their implementation is defined in annotated POJO classes.
+ - create controls in method annotated with `@PostConstruct`, add `Composite parent` as a parameter (and additional service parameters if needed).
+ - use `@Inject` for fields or methods that should be injected by dependency injection framework.
+   - to inject currently selected object, use `@Optional @Named(IServiceConstants.ACTIVE_SELECTION)` annotations on method parameter, only objects with right type (given by parameter type) will be injected
+ - method annotated with `@Focus` - invoked when part is granted focus.
 
 ## Views
 
-A view is class implementing the `IViewPart` interface. It shows data with the help of some viewer. It is beneficial to start with extending the `ViewPart` class that implements basic infrastructure.
+A view is class which shows data with the help of some viewer.
  
 Important points:
- - method `createPartControl()` - it creates a graphical viewer shown by the view. For example, a table, a tree, or a hand-made graph visualizator. Any SWT code can be here.
+ - method annotated with `@PostConstruct` (`createPartControl()`) - it creates a graphical viewer shown by the view. For example, a table, a tree, or a hand-made graph visualizator. Any SWT code can be here.
    - calling method `viewer.setInput()` - set the viewer input
    - calling method `viewer.setContentProvider()`
    - calling method `viewer.setLabelProvider()`
-   - registering action hooks/menus - e.g., via calling `getSite().registerContextMenu(menuMgr, viewer);`
+   - registering menus - e.g., via calling `menuService.registerContextMenu();` (menuService passed as parameter)
 
 ### Example: `cz.cuni.mff.d3s.nprg044.twitter.ui.view`
 
@@ -248,17 +236,14 @@ Important points:
   - configure `plugin.xml`:
     - add a dependency on the plug-in `cz.cuni.mff.d3s.nprg044.twitter.api`
     - add dependencies on the plug-ins `org.eclipse.ui` and `org.eclipse.core.runtime`
-    - define extension points:
-      - `org.eclipse.ui.views`:
-        - add a new category *Twitter Category*
-          - category will be shown in the menu *Window > Show Views > Others...*
-        - add a new view
-          - define ID, name, category (set to Twitter category), icon
-            - fastViewWidthRatio = 0.3 (one third of the workbench width)
-            - allowMultiple = true (we will allow showing timelines of various users)
-          - set the `class` attribute to `cz.cuni.mff.d3s.nprg044.twitter.ui.view.TwitterMessageTimelineView`
-    - implements the class (inherits from the `ViewPart` class)
-      - method `createPartControl(Composite parent)`
+    - add model fragment (*right click on project > New > New Model Fragment*)
+    - in `fragment.e4xmi` add Model Fragment with *Extended Element ID* `org.eclipse.e4.legacy.ide.application` and *Feature Name* `descriptors`:
+      - in model fragment `descriptors` add *PartDescriptor*
+        - set *Label* to `Twitter timeline`, *Category* to `Twitter`
+        - set *Class URI* - create new class `TwitterMessageTimelineView` for view implementation
+        - on *Supplementary* tab add in *Tags* New Value `View`
+    - add implementation to `TwitterMessageTimelineView` class
+      - method `@PostConstruct public void createPartControl(Composite parent, ESelectionService selectionService, EMenuService menuService)`
         - create `GridLayout`, pass it to `parent.setLayout()`
 
           ```java
@@ -287,25 +272,26 @@ Important points:
               // fill the available horizontal and vertical space
               viewer.getControl().setLayoutData(new GridData(GridData.FILL_BOTH));
               ```
-           - set the input to `viewer.setInput(getViewSite())`
+           - set the input to `viewer.setInput(searchBox)`
       - if you need lazy content resolving then put `SWT.VIRTUAL` into the `viewer`'s flags. But, the content provider has to implement `ILazyContentProvider` instead of `IStructuredContentProvider` in that case
         ```java
-        public class TwitterMessageTimelineView extends ViewPart {
+        public class TwitterMessageTimelineView {
+        
         	private static final String[] COLUMN_NAMES = { "#", "username", "message" };
-        	private static final int[] COLUMN_WIDTHS = { 30, 100, 200 };
+        	private static final int[] COLUMN_WIDTHS = { 70, 100, 150 };
+        
+        	private static final String POPUP_MENU_ID = "cz.cuni.mff.d3s.nprg044.twitter.ui.view.popupmenu.tablemenu";
+        	
         	private Text searchBox;
         	private TableViewer viewer;
         	private ProgressBar progressBar;
-        
-        	public TwitterMessageTimelineView() {
-        	}
         
         	/**
         	 * This method creates a graphical representation of this view. Any widgets
         	 * (SWT) can be used here.
         	 */
-        	@Override
-        	public void createPartControl(Composite parent) {
+        	@PostConstruct
+        	public void createPartControl(Composite parent, ESelectionService selectionService, EMenuService menuService) {
         		// grid with one column
         		GridLayout layout = new GridLayout(1, true);
         		parent.setLayout(layout);
@@ -317,17 +303,30 @@ Important points:
         		searchBox.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
         		searchBox.setText("vtipy");
         
+        		// listener notified when the search box gains focus
+        		searchBox.addFocusListener(new FocusAdapter() {
+        			@Override
+        			public void focusGained(FocusEvent e) {
+        				if (viewer.getInput() != searchBox) {
+        					// update input for the viewer
+        					viewer.setInput(searchBox);
+        				}
+        			}
+        		});
+        
+        		// horizontal progress bar
+        		progressBar = new ProgressBar(parent, SWT.HORIZONTAL);
+        		progressBar.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
+        
         		// create a table viewer control (JFace)
         		// it has a border and scroll bars
-        		viewer = new TableViewer(parent, SWT.SINGLE | SWT.H_SCROLL
-        				| SWT.V_SCROLL | SWT.BORDER);
+        		viewer = new TableViewer(parent, SWT.SINGLE | SWT.H_SCROLL | SWT.V_SCROLL | SWT.BORDER);
         
         		// add columns into the table
         		createColumns(viewer);
         
         		// set provider of data in the columns
-        		viewer.setContentProvider(new MessageTimelineContentProvider(
-        				progressBar));
+        		viewer.setContentProvider(new MessageTimelineContentProvider(progressBar));
         
         		// set provider of the column labels
         		viewer.setLabelProvider(new MessageTimelineLabelProvider());
@@ -335,7 +334,7 @@ Important points:
         		// set input of the content provider
         		// viewer should generate the table based on the content of the search
         		// box
-        		viewer.setInput(getViewSite());
+        		viewer.setInput(searchBox);
         
         		// getControl() returns the underlying SWT widget
         		// fill the available horizontal and vertical space
@@ -346,13 +345,26 @@ Important points:
         		viewer.getTable().setHeaderVisible(true);
         
         		// make selection in the table available to other controls
-        		getSite().setSelectionProvider(viewer);
+        		viewer.addSelectionChangedListener(new ISelectionChangedListener() {
+        			
+        			@Override
+        			public void selectionChanged(SelectionChangedEvent event) {
+        				IStructuredSelection selection = (IStructuredSelection) event.getSelection();
+        				Object selectionForService = selection.size() == 1 ? selection.getFirstElement() : selection.toArray();
+        				// set the selection to the service
+        				// NOTE: calling Post selection to notify Properties view via adapter 
+        				selectionService.setPostSelection(selectionForService);
+        		    }
+        		});
+        		
+        		// we need to register the context menu first to allow contributions via
+        		// extension points
+        		menuService.registerContextMenu(viewer.getControl(), POPUP_MENU_ID);
         	}
         
         	private void createColumns(TableViewer tableViewer) {
         		for (int i = 0; i < COLUMN_NAMES.length; i++) {
-        			TableViewerColumn tvColumn = new TableViewerColumn(tableViewer,
-        					SWT.NULL);
+        			TableViewerColumn tvColumn = new TableViewerColumn(tableViewer, SWT.NULL);
         			TableColumn column = tvColumn.getColumn();
         			column.setWidth(COLUMN_WIDTHS[i]);
         			column.setText(COLUMN_NAMES[i]);
@@ -368,9 +380,25 @@ Important points:
         	 * This part has the focus now (in the workbench). It must assign focus to
         	 * one control inside it.
         	 */
-        	@Override
+        	@Focus
         	public void setFocus() {
         		this.searchBox.setFocus();
+        	}
+        
+        	@Inject
+        	public void setTodo(@Optional @Named(IServiceConstants.ACTIVE_SELECTION) UserNode userNode) {
+        		// method may be called before the UI is created - check "viewer != null" is needed
+        		if (viewer != null && userNode != null) {
+        			viewer.setInput(userNode);
+        			if (!searchBox.isDisposed()) {
+        				searchBox.setText(userNode.getScreenName());
+        			}
+        		}		
+        	}
+        
+        	public void cleanTimeline() {
+        		searchBox.setText("");
+        		viewer.refresh();
         	}
         }
         ```
@@ -453,7 +481,7 @@ Important points:
                 List<Status> statuses = new ArrayList<Status>();
     
                 User user = twitter.showUser(username);
-                if (user != null) {
+                if (user != null && user.getStatus() != null) {
                     statuses.add(twitter.showStatus(user.getStatus().getId()));
                 }
     
@@ -475,9 +503,8 @@ Important points:
         }
         ```
 
-    - in the method `createPartControl` of the class `TwitterMessageTimelineView`, use the call `viewer.setInput(searchBox)` instead of the original variant
-      - searchBox will serve as an input for the content provider
-      - It can be changed. The change invokes the method `inputChanged` of the content provider.
+    - method `createPartControl` of the class `TwitterMessageTimelineView` uses the call `viewer.setInput(searchBox)` to set the searchBox as an input for the content provider
+      - The source (widget) can be changed. The change invokes the method `inputChanged` of the content provider.
   - implement the `MessageTimelineLabelProvider` by extending the class `LabelProvider` (that implements `ILabelProvider`) and implementing `ITableLabelProvider`.
     - it is neccessary to return the right text/image for each column
       - there is also another way via the method `TableViewerColumn.setLabelProvider()` to configure separated label provider for each column
@@ -556,4 +583,5 @@ Important points:
  - Lars Vogel: JFace tutorial - http://www.vogella.de/articles/EclipseJFaceTable/article.html
  - Eclipse tutorial: Creating Your Own Widgets using SWT - http://www.eclipse.org/articles/Article-Writing%20Your%20Own%20Widget/Writing%20Your%20Own%20Widget.htm
  - Eclipse tutorial: Understanding Layouts in SWT - http://www.eclipse.org/articles/article.php?file=Article-Understanding-Layouts/index.html
+ - Eclipse tutorial: Extending the Eclipse IDE - http://www.vogella.com/tutorials/EclipsePlugIn/article.html
  - Eclipse help: Core expressions - http://wiki.eclipse.org/Command_Core_Expressions
