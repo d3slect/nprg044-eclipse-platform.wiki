@@ -253,17 +253,14 @@ Important points:
   - configure `plugin.xml`:
     - add a dependency on the plug-in `cz.cuni.mff.d3s.nprg044.twitter.api`
     - add dependencies on the plug-ins `org.eclipse.ui` and `org.eclipse.core.runtime`
-    - define extension points:
-      - `org.eclipse.ui.views`:
-        - add a new category *Twitter Category*
-          - category will be shown in the menu *Window > Show Views > Others...*
-        - add a new view
-          - define ID, name, category (set to Twitter category), icon
-            - fastViewWidthRatio = 0.3 (one third of the workbench width)
-            - allowMultiple = true (we will allow showing timelines of various users)
-          - set the `class` attribute to `cz.cuni.mff.d3s.nprg044.twitter.ui.view.TwitterMessageTimelineView`
-    - implements the class (inherits from the `ViewPart` class)
-      - method `createPartControl(Composite parent)`
+    - add model fragment (*right click on project > New > New Model Fragment*)
+    - in `fragment.e4xmi` add Model Fragment with *Extended Element ID* `org.eclipse.e4.legacy.ide.application` and *Feature Name* `descriptors`:
+      - in model fragment `descriptors` add *PartDescriptor*
+        - set *Label* to `Twitter timeline`, *Category* to `Twitter`
+        - set *Class URI* - create new class `TwitterMessageTimelineView` for view implementation
+        - on *Supplementary* tab add in *Tags* New Value `View`
+    - add implementation to `TwitterMessageTimelineView` class
+      - method `@PostConstruct public void createPartControl(Composite parent, ESelectionService selectionService, EMenuService menuService)`
         - create `GridLayout`, pass it to `parent.setLayout()`
 
           ```java
@@ -292,25 +289,26 @@ Important points:
               // fill the available horizontal and vertical space
               viewer.getControl().setLayoutData(new GridData(GridData.FILL_BOTH));
               ```
-           - set the input to `viewer.setInput(getViewSite())`
+           - set the input to `viewer.setInput(searchBox)`
       - if you need lazy content resolving then put `SWT.VIRTUAL` into the `viewer`'s flags. But, the content provider has to implement `ILazyContentProvider` instead of `IStructuredContentProvider` in that case
         ```java
-        public class TwitterMessageTimelineView extends ViewPart {
+        public class TwitterMessageTimelineView {
+        
         	private static final String[] COLUMN_NAMES = { "#", "username", "message" };
-        	private static final int[] COLUMN_WIDTHS = { 30, 100, 200 };
+        	private static final int[] COLUMN_WIDTHS = { 70, 100, 150 };
+        
+        	private static final String POPUP_MENU_ID = "cz.cuni.mff.d3s.nprg044.twitter.ui.view.popupmenu.tablemenu";
+        	
         	private Text searchBox;
         	private TableViewer viewer;
         	private ProgressBar progressBar;
-        
-        	public TwitterMessageTimelineView() {
-        	}
         
         	/**
         	 * This method creates a graphical representation of this view. Any widgets
         	 * (SWT) can be used here.
         	 */
-        	@Override
-        	public void createPartControl(Composite parent) {
+        	@PostConstruct
+        	public void createPartControl(Composite parent, ESelectionService selectionService, EMenuService menuService) {
         		// grid with one column
         		GridLayout layout = new GridLayout(1, true);
         		parent.setLayout(layout);
@@ -322,17 +320,30 @@ Important points:
         		searchBox.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
         		searchBox.setText("vtipy");
         
+        		// listener notified when the search box gains focus
+        		searchBox.addFocusListener(new FocusAdapter() {
+        			@Override
+        			public void focusGained(FocusEvent e) {
+        				if (viewer.getInput() != searchBox) {
+        					// update input for the viewer
+        					viewer.setInput(searchBox);
+        				}
+        			}
+        		});
+        
+        		// horizontal progress bar
+        		progressBar = new ProgressBar(parent, SWT.HORIZONTAL);
+        		progressBar.setLayoutData(new GridData(GridData.FILL_HORIZONTAL));
+        
         		// create a table viewer control (JFace)
         		// it has a border and scroll bars
-        		viewer = new TableViewer(parent, SWT.SINGLE | SWT.H_SCROLL
-        				| SWT.V_SCROLL | SWT.BORDER);
+        		viewer = new TableViewer(parent, SWT.SINGLE | SWT.H_SCROLL | SWT.V_SCROLL | SWT.BORDER);
         
         		// add columns into the table
         		createColumns(viewer);
         
         		// set provider of data in the columns
-        		viewer.setContentProvider(new MessageTimelineContentProvider(
-        				progressBar));
+        		viewer.setContentProvider(new MessageTimelineContentProvider(progressBar));
         
         		// set provider of the column labels
         		viewer.setLabelProvider(new MessageTimelineLabelProvider());
@@ -340,7 +351,7 @@ Important points:
         		// set input of the content provider
         		// viewer should generate the table based on the content of the search
         		// box
-        		viewer.setInput(getViewSite());
+        		viewer.setInput(searchBox);
         
         		// getControl() returns the underlying SWT widget
         		// fill the available horizontal and vertical space
@@ -351,13 +362,26 @@ Important points:
         		viewer.getTable().setHeaderVisible(true);
         
         		// make selection in the table available to other controls
-        		getSite().setSelectionProvider(viewer);
+        		viewer.addSelectionChangedListener(new ISelectionChangedListener() {
+        			
+        			@Override
+        			public void selectionChanged(SelectionChangedEvent event) {
+        				IStructuredSelection selection = (IStructuredSelection) event.getSelection();
+        				Object selectionForService = selection.size() == 1 ? selection.getFirstElement() : selection.toArray();
+        				// set the selection to the service
+        				// NOTE: calling Post selection to notify Properties view via adapter 
+        				selectionService.setPostSelection(selectionForService);
+        		    }
+        		});
+        		
+        		// we need to register the context menu first to allow contributions via
+        		// extension points
+        		menuService.registerContextMenu(viewer.getControl(), POPUP_MENU_ID);
         	}
         
         	private void createColumns(TableViewer tableViewer) {
         		for (int i = 0; i < COLUMN_NAMES.length; i++) {
-        			TableViewerColumn tvColumn = new TableViewerColumn(tableViewer,
-        					SWT.NULL);
+        			TableViewerColumn tvColumn = new TableViewerColumn(tableViewer, SWT.NULL);
         			TableColumn column = tvColumn.getColumn();
         			column.setWidth(COLUMN_WIDTHS[i]);
         			column.setText(COLUMN_NAMES[i]);
@@ -373,9 +397,25 @@ Important points:
         	 * This part has the focus now (in the workbench). It must assign focus to
         	 * one control inside it.
         	 */
-        	@Override
+        	@Focus
         	public void setFocus() {
         		this.searchBox.setFocus();
+        	}
+        
+        	@Inject
+        	public void setTodo(@Optional @Named(IServiceConstants.ACTIVE_SELECTION) UserNode userNode) {
+        		// method may be called before the UI is created - check "viewer != null" is needed
+        		if (viewer != null && userNode != null) {
+        			viewer.setInput(userNode);
+        			if (!searchBox.isDisposed()) {
+        				searchBox.setText(userNode.getScreenName());
+        			}
+        		}		
+        	}
+        
+        	public void cleanTimeline() {
+        		searchBox.setText("");
+        		viewer.refresh();
         	}
         }
         ```
