@@ -393,7 +393,7 @@ public class ShowUserStatusHandler {
           - add new *Handled Tool Item* subelement for command `cz.cuni.mff.d3s.nprg044.twitter.commands.command.showUserStatus`
             - define its icon and tool-tip
 
-  <table><tr><td>Note: <i>If the model editor shows gray area on the right side, try resizing the area (this is a bug of the current editor https://bugs.eclipse.org/bugs/show_bug.cgi?id=481851)</i></td></tr></table>
+  <table><tr><td>Note: <i>If the model editor shows gray area on the right side, try resizing the area (this is a bug of the current editor https://bugs.eclipse.org/bugs/show_bug.cgi?id=481851 ).</i></td></tr></table>
 
 
   <table><tr><td>Note: <i>A good practice is to define elements' IDs hierarchically with meaningful parts, e.g., <code>cz.cuni.mff.d3s.nprg044.twitter.commands.AuthorizeUser</code>.</i></td></tr></table>
