@@ -63,74 +63,24 @@ Try to run the example and observe behavior of the delete command in main menu.
 ### Toolbar
 
 Let's put the delete command into a toolbar of the `TwitterMessageTimelineView` view:
-  - open `plugin.xml`
-  - add the extension `org.eclipse.ui.menus`
-   - add a new *menuContribution*
-     - set *locationURI* to `toolbar:cz.cuni.mff.d3s.nprg044.twitter.ui.view.MessageTimelineView` (toolbar:<view ID>)
-     - add a sub-element *command* referring to the `org.eclipse.ui.edit.delete` command
-
-### Menu
-
-- as above, but the *locatioURI* is `menu:cz.cuni.mff.d3s.nprg044.twitter.ui.view.MessageTimelineView` (menu:<view ID>)
+  - navigate to *Twitter timeline* part descriptor and check *ToolBar* checkbox
+  - add *Handled ToolItem* with *Label* `Delete` and *Command* `Delete - org.eclipse.ui.edit.delete`
+  - add *icon URI* `platform:/plugin/org.eclipse.ui/icons/full/obj16/delete_obj.png`
 
 ### Context menu
 
-The context menu has to be registered first to allow contribution via the extension point 'org.eclipse.ui.menus'. The view can have multiple context menus registered. Default ID of the context menu is the part ID.
+The context menu has to be registered first to allow contribution via *Popup Menu* element in application model:
+- add constant `TwitterMessageTimelineView.POPUP_MENU_ID` into `TwitterMessageTimelineView` class
+- add the parameter `EMenuService menuService` into `TwitterMessageTimelineView.createPartControl` method
+- register context menu in `createPartControl` - call `menuService.registerContextMenu(viewer.getControl(), POPUP_MENU_ID);`
 
-- Add the new method `createContextMenu` into the class `TwitterMessageTimelineView`
-  - The method is called from the `createPartControl` method
-
-    ```java
-    private void createContextMenu() {
-        MenuManager menuManager = new MenuManager("#PopupMenu");
-        // remove old items from the menu every time just before it is
-        // displayed again (possibly for a different table element)
-        menuManager.setRemoveAllWhenShown(true);
-        menuManager.addMenuListener(new IMenuListener() {
-            @Override
-            public void menuAboutToShow(IMenuManager manager) {
-                // add separator just before other contributed items (set via
-                // extensions)
-                fillContextMenu(manager);
-            }
-        });
-        // create the actual context menu for the table viewer
-        Menu menu = menuManager.createContextMenu(viewer.getControl());
-        viewer.getControl().setMenu(menu);
-        getSite().registerContextMenu(menuManager, viewer);
-    }
-    ```
-
-- add the method `fillContextMenu`
-   - it is necessary to add a separator for additions - it is the location where new actions will be placed.
-
-     ```java
-     private void fillContextMenu(IMenuManager manager) {
-         manager.add(new Separator(IWorkbenchActionConstants.MB_ADDITIONS));				
-     }
-     ```
-
-- add a *menuContribution* like in the cases above, but set the *locationURI* to `popup:cz.cuni.mff.d3s.nprg044.twitter.ui.view.MessageTimelineView` (for one context menu the locationURI has the form `popup:<view ID>`)
- 
-- add a new *command* definition `cz.cuni.mff.d3s.nprg044.twitter.ui.view.showMessageDetails` with the default command handler which will show a *Property view*:
-  ```java
-  public class ShowMessageDetails extends AbstractHandler {
-      // response for a particular selection in the context menu
-      @Override
-      public Object execute(ExecutionEvent event) throws ExecutionException {
-          try {
-              // show the properties dialog
-              HandlerUtil.getActiveWorkbenchWindow(event).getActivePage()
-                      .showView("org.eclipse.ui.views.PropertySheet");
-          } catch (PartInitException e) {
-              throw new ExecutionException(e.getMessage(), e);
-          }
-          return null;
-      }
-  }
-  ```
-  - add the command into the context menu
-
+Second step is to add popup menu and handled menu items into application model:
+- navigate to *Twitter timeline* part descriptor and *Menus* subentry
+- add *Popup Menu*
+  - set *ID* to `cz.cuni.mff.d3s.nprg044.twitter.ui.view.popupmenu.tablemenu` (same as constant above) and *Label* to `Table Menu`
+- add *Handled Menu Item*
+  - set *Label* to `Delete`
+  - set *Command* to `Delete - org.eclipse.ui.edit.delete` (use *Find* button)
 
 ## Property sheet
 
