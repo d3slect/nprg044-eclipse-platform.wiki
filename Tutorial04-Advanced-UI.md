@@ -23,40 +23,26 @@ Additional concepts supported by the Eclipse workbench GUI include the following
 
 We want to add the delete command that will clear the timeline view.
 
-First we have to define the context in which the delete command will be applied. For this purpose, expressions can be used. Each expression defines a condition which has to be satisfied. The expression can be re-used in other definitions.
-  - open `plugin.xml`
-    - add a new dependency `org.eclipse.core.expressions`
-  - add a new extension `org.eclipse.core.expressions.definitions`
-   - define ID `cz.cuni.mff.d3s.nprg044.twitter.ui.view.inTimelineView`
-     - add `with` sub-element with the value `activePartId` (for more variables see [Core Expressions Help](http://wiki.eclipse.org/Command_Core_Expressions))
-       - add `equals` sub-element with the value `cz.cuni.mff.d3s.nprg044.twitter.ui.view.MessageTimelineView` (it is the ID of the previously defined MessageTimelineView)
+First add the global delete command:
+  - add *Model Fragment* with *Extended Element ID* `org.eclipse.e4.legacy.ide.application` and *Feature Name* `commands`
+  - add *Command* with *ID* `org.eclipse.ui.edit.delete` and *Name* `Delete`
 
-Add a new handler for the global delete command (with the ID `org.eclipse.ui.edit.delete`) that will be active if and only if the timeline view has the focus.
-  - open `plugin.xml`
-  - add a new extension `org.eclipse.ui.handlers`
-    - add a new handler:
-     - setup *commandId* to `org.eclipse.ui.edit.delete`
-     - add a new sub-element `activeWhen`
-       - add a new `reference` sub-element and set it to `cz.cuni.mff.d3s.nprg044.twitter.ui.view.inTimelineView`
-    - add the handler implementation:
-      - look at the helper class `HandlerUtil`
-
-        ```java
-        public class CleanTimelineView extends AbstractHandler {
-      
-          @Override
-          public Object execute(ExecutionEvent event) throws ExecutionException {
-              // get the active workbench part when the event occurred
-              IWorkbenchPart part = HandlerUtil.getActivePart(event);
-              // this handler for the delete command applies only to message timeline
-              // view
-              if (part instanceof TwitterMessageTimelineView) {
-                  ((TwitterMessageTimelineView) part).cleanTimeline();
-              }
-              return null;
-          }
-        }
-        ```
+Add a new handler implementation:
+  - use `MPart activePart` as a parameter to the handler method and annotate it with `@Named(IServiceConstants.ACTIVE_PART)` to receive currently active part
+  - add method returning `boolean` annotated with `@CanExecute` to determine when the bound command should be active
+```java
+public class CleanTimelineView {
+	@CanExecute
+	public boolean canExecute(@Named(IServiceConstants.ACTIVE_PART) MPart activePart) {
+		return activePart.getObject() instanceof TwitterMessageTimelineView;
+	}
+	
+	@Execute
+	public void execute(@Named(IServiceConstants.ACTIVE_PART) MPart activePart) {
+		((TwitterMessageTimelineView) activePart.getObject()).cleanTimeline();
+	}
+}
+```
   - add the new method `cleanTimeline` into the class `TwitterMessageTimelineView`:
 
     ```java
@@ -65,7 +51,14 @@ Add a new handler for the global delete command (with the ID `org.eclipse.ui.edi
         viewer.refresh();
     }
     ```
-  - try to run the example and observe behavior of the delete command
+
+Add handler definition into application model:
+  - navigate to *Twitter timeline* part descriptor and selet *Handlers*
+  - add *Handler*, use *Find* button and select *Delete* command
+  - add *Class URI* (use *Find* button ) and choose the `CleanTimelineView` class
+
+Try to run the example and observe behavior of the delete command in main menu.
+
  
 ### Toolbar
 
