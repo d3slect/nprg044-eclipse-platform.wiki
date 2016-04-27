@@ -225,11 +225,11 @@ public void setTodo(@Optional @Named(IServiceConstants.ACTIVE_SELECTION) UserNod
 - it is necessary to add `viewer != null` check as the method may be called before the UI is created
 - `@Optional` annotation is needed - otherwise DI injection fails during instantiation as it may not have any selected element (of the type `UserNode`) available.
 
+<!--
 <table>
   <tr><td>NOTE: Make sure that MANIFEST.MF contains line <code>Bundle-ActivationPolicy: lazy</code> otherwise the property view will be empty.</td></tr>
 </table>
 
-<!--
 ## Your tasks
 
  - register a listener to the new view via the *Selection service*
