@@ -86,12 +86,21 @@ Second step is to add popup menu and handled menu items into application model:
 
 We want to show the message details in a *Property View*. The message is represented by the object `Status`.
 
-At first we have to set the viewer to provide a current selection. It is necessary to have the line 
+At first we have to set the viewer to provide a current selection. It is necessary add this code:
 ```java
 // make selection in the table available to other controls
-getSite().setSelectionProvider(viewer);
+viewer.addSelectionChangedListener(new ISelectionChangedListener() {	
+	@Override
+	public void selectionChanged(SelectionChangedEvent event) {
+		IStructuredSelection selection = (IStructuredSelection) event.getSelection();
+		Object selectionForService = selection.size() == 1 ? selection.getFirstElement() : selection.toArray();
+		// set the selection to the service
+		// NOTE: calling Post selection to notify Properties view via adapter 
+		selectionService.setPostSelection(selectionForService);
+	}
+});
 ```
-in the method `createPartControl(Composite parent)` of the class `TwitterMessageTimelineView`.
+in the method `TwitterMessageTimelineView.createPartControl`
 
 Then we have to adapt `Status` to the `IPropertySource` type which provides details about the status (plugin `org.eclipse.ui.views` has to be in the plug-in dependencies). There are two possible ways of adaptation:
  1. the `Status` object implements the `IAdaptable` interface:
