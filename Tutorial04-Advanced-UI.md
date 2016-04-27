@@ -204,18 +204,37 @@ Then we have to adapt `Status` to the `IPropertySource` type which provides deta
   <tr><td><i>The concept of adaptors is one of the most important concepts in the whole Eclipse platform. It allows to use one object in different contexts.</i></td></tr>
 </table>
 
-## Selection service
+## Selection listening
 
-In the previous example, we saw that the viewer was registered as a selection provider (see the line `getSite().setSelectionProvider(viewer);` in the class `TwitterMessageTimelineView`). There is also a way to listen to selection events via registering an implementation of `ISelectionListener` with the help of a selection service (e.g., `getSite().getWorkbenchWindow().getSelectionService()`).
+In the previous example, we saw that the viewer was registered as a selection provider (in the class `TwitterMessageTimelineView`). 
+There is also a way to listen to selection events using dependency injection.
+Add following code into `TwitterMessageTimelineView`:
+```java
+@Inject
+public void setTodo(@Optional @Named(IServiceConstants.ACTIVE_SELECTION) UserNode userNode) {
+	// method may be called before the UI is created - check "viewer != null" is needed
+	if (viewer != null && userNode != null) {
+		viewer.setInput(userNode);
+		if (!searchBox.isDisposed()) {
+			searchBox.setText(userNode.getScreenName());
+		}
+	}		
+}
+```
+
+- it is necessary to add `viewer != null` check as the method may be called before the UI is created
+- `@Optional` annotation is needed - otherwise DI injection fails during instantiation as it may not have any selected element (of the type `UserNode`) available.
 
 <table>
   <tr><td>NOTE: Make sure that MANIFEST.MF contains line <code>Bundle-ActivationPolicy: lazy</code> otherwise the property view will be empty.</td></tr>
 </table>
 
+<!--
 ## Your tasks
 
  - register a listener to the new view via the *Selection service*
    - listener has to look at the current selection and repaint the viewer
+-->
 
 # Perspective
 
