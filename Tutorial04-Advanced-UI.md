@@ -366,82 +366,79 @@ A wizard is a dialog implementing the `IWizard` interface. It can be defined via
 The wizard page represents one page shown in the wizard. It has to setup its layout and validation of the user input. The wizard page is represented by the interface `IWizardPage`, but it is better to extend the class `WizardPage`.
 ```java
 public class MessageWizardPage extends WizardPage {
+	
+	public static final int MAX_CHAR = 150;
+	
+	private TextViewer messageEditor;
+	private Label characterCount;
 
-    public static final int MAX_CHAR = 150;
+	protected MessageWizardPage(String pageName) {
+		super(pageName);
+		
+		setTitle("Post a new message");
+		
+		setDescription("Post twitter message. It should not contain more than 150 characters!");
+		
+		setPageComplete(false);
+	}
 
-    private TextViewer messageEditor;
-    private Label characterCount;
+	// create layout of the wizard page
+	@Override
+	public void createControl(Composite parent) {
+		final Composite composite = new Composite(parent, SWT.NONE);
+		GridLayout layout = new GridLayout(1, false);
+		composite.setLayout(layout);
+		setControl(composite);
+		
+		messageEditor = new TextViewer(composite, SWT.BORDER | SWT.MULTI);
+		messageEditor.getControl().setLayoutData(new GridData(SWT.FILL, SWT.FILL, true, true));		
+		messageEditor.getTextWidget().addModifyListener(new ModifyListener() {
+			// check the number of characters after each modification
+			@Override
+			public void modifyText(ModifyEvent e) {
+				updateCharactersCount(messageEditor.getTextWidget().getText().length());				
+			}
+		});
+		
+		characterCount = new Label(composite, SWT.NONE);
+		characterCount.setText(MAX_CHAR + " characters");				
+		characterCount.setLayoutData(new GridData(SWT.RIGHT, SWT.BEGINNING, false, false));		
+	}
 
-    protected MessageWizardPage(String pageName) {
-        super(pageName);
+	protected void updateCharactersCount(int length) {		
+		characterCount.setText((MAX_CHAR-length) + " characters");
+		
+		if (validatePage()) {
+			setPageComplete(true);				
+		} 
+		else {
+			setPageComplete(false);
+		}
+	}
+	
+	// validates the user input
+	protected boolean validatePage() {
+		int length = getMessageText() != null ? getMessageText().length() : 0;
+	
+		if (length > 0 && length <= MAX_CHAR) {
+			setErrorMessage(null);
+			return true;
+		} 
+		else {
+			setErrorMessage("Character count has to be in range (0..150>" );
+			return false;
+		}
+	}
+	
+	// returns true if this page is complete and we can move to the next one
+	@Override
+	public boolean canFlipToNextPage() {		
+		return validatePage();
+	}
 
-        setTitle("Post a new message");
-
-        setDescription("Post twitter message. It should not contain more than 150 characters!");
-
-        setPageComplete(false);
-    }
-
-    // create layout of the wizard page
-    @Override
-    public void createControl(Composite parent) {
-        final Composite composite = new Composite(parent, SWT.NONE);
-        GridLayout layout = new GridLayout(1, false);
-        composite.setLayout(layout);
-        setControl(composite);
-
-        messageEditor = new TextViewer(composite, SWT.BORDER | SWT.MULTI);
-        messageEditor.getControl().setLayoutData(
-                new GridData(SWT.FILL, SWT.FILL, true, true));
-        messageEditor.getTextWidget().addModifyListener(new ModifyListener() {
-            // check the number of characters after each modification
-            @Override
-            public void modifyText(ModifyEvent e) {
-                updateCharactersCount(messageEditor.getTextWidget().getText()
-                        .length());
-            }
-        });
-
-        characterCount = new Label(composite, SWT.NONE);
-        characterCount.setText(MAX_CHAR + " characters");
-        characterCount.setLayoutData(new GridData(SWT.RIGHT, SWT.BEGINNING,
-                false, false));
-    }
-
-    protected void updateCharactersCount(int length) {
-        characterCount.setText((MAX_CHAR - length) + " characters");
-
-        if (validatePage()) {
-            setPageComplete(true);
-        } else {
-            setPageComplete(false);
-        }
-    }
-
-    // validates the user input
-    protected boolean validatePage() {
-        int length = messageEditor.getTextWidget().getText() != null ? messageEditor
-                .getTextWidget().getText().length()
-                : 0;
-
-        if (length > 0 && length <= MAX_CHAR) {
-            setErrorMessage(null);
-            return true;
-        } else {
-            setErrorMessage("Character count has to be in range (0..150>");
-            return false;
-        }
-    }
-
-    // returns true if this page is complete and we can move to the next one
-    @Override
-    public boolean canFlipToNextPage() {
-        return validatePage();
-    }
-
-    public String getMessageText() {
-        return messageEditor.getDocument().get();
-    }
+	public String getMessageText() {		
+		return messageEditor.getTextWidget().getText();
+	}
 }
 ```
 
