@@ -1,7 +1,7 @@
 # Advanced UI, perspectives, wizards
 
 - [Workbench UI](#workbench-ui)
-  - [Actions in Views](#actions-in-views)
+  - [Commands in Views](#commands-in-views)
   - [Property sheet](#property-sheet)
   - [Selection service](#selection-service)
   - [Your tasks](#your-tasks)
@@ -17,9 +17,9 @@
 
 Additional concepts supported by the Eclipse workbench GUI include the following: actions, menus, toolbars, property sheets.
 
-## Actions in Views
+## Commands in Views
 
-### Context and Expressions
+### @CanExecute annotation
 
 We want to add the delete command that will clear the timeline view.
 
@@ -53,7 +53,7 @@ public class CleanTimelineView {
     ```
 
 Add handler definition into application model:
-  - navigate to *Twitter timeline* part descriptor and selet *Handlers*
+  - navigate to *Twitter timeline* part descriptor and select *Handlers*
   - add *Handler*, use *Find* button and select *Delete* command
   - add *Class URI* (use *Find* button ) and choose the `CleanTimelineView` class
 
