@@ -4,7 +4,7 @@
   - [Commands in Views](#commands-in-views)
   - [Property sheet](#property-sheet)
   - [Selection service](#selection-service)
-  - [Your tasks](#your-tasks)
+<!--  - [Your tasks](#your-tasks) -->
 - [Perspective](#perspective)
   - [Perspective extension](#perspective-extension)
 - [Wizards](#wizards)
