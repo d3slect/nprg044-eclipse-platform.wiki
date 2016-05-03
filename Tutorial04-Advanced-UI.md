@@ -455,12 +455,12 @@ The `Job` class allows execution of user code in a separate thread.
  - `join()` - wait for the job to finish
  - `cancel()` - cancel the job, only setup the flag published via the method `isCanceled()`
 
-<!--
+
 ```java
 if (!job.cancel())
       job.join();
 ```
--->
+
 
 Job result signaled via `IStatus` (`IStatus.OK`, `IStatus.ERROR`)
 
