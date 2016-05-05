@@ -37,7 +37,7 @@ Similarly to views, the class `IEditorSite` serves as a communication channel be
 The class `IEditorInput` represents the input which will be managed by the editor. It can be a file (`IFileEditorInput`), URI (`IURIEditorInput`), Eclipse path (`IPathEditorInput`), or a user defined input element.
 
 <table>
-  <tr><td>It is not yet possible to use Eclipse 4.X style to add editor to the model fragment (as in case of views), therefore we will use 3.X API. There exists a workaround (bridge between 3.X and 4.X API), where wrapper class is registered as an extension in plugin.xml file and wrapped class is a POJO and may use dependency injection. Wrapper classes are located in plugin <code>org.eclipse.e4.tools.compat</code> See https://tomsondev.bestsolution.at/2011/06/10/how-to-apply-the-e4-programming-model-to-3-x/ for more information.</td></tr>
+  <tr><td>It is not yet possible to use Eclipse 4.X style to add editor to the model fragment (as in case of views), therefore we will use 3.X API. There exists a workaround (bridge between 3.X and 4.X API), where wrapper class is registered as an extension in plugin.xml file and wrapped class is a POJO and may use dependency injection. Wrapper classes are located in plugin <code>org.eclipse.e4.tools.compat</code>. See https://tomsondev.bestsolution.at/2011/06/10/how-to-apply-the-e4-programming-model-to-3-x/ for more information.</td></tr>
 </table>
 
 
