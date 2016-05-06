@@ -66,48 +66,6 @@ The class `IEditorInput` represents the input which will be managed by the edito
 private TextEditor textEditor;
 private ListViewer listViewer;
 
-// this method creates visual representation of all pages from various SWT widgets and controls
-@Override
-protected void createPages() {
-	createPage0();
-	createPage1();
-}
-
-// this page contains a standard text editor
-private void createPage0() {	
-	try {
-		textEditor = new TextEditor();
-			
-		// add new page to the multi-page editor
-		int index = addPage(textEditor, getEditorInput());
-			
-		// set the page label
-		setPageText(index, "Editor");
-	} 
-	catch (PartInitException e) {
-		e.printStackTrace();
-	}
-}
-
-// this page shows a list of lines
-private void createPage1() {
-	// there will be just the list viewer in the page so layout does not really matter 
-	Composite composite = new Composite(getContainer(), SWT.NONE);
-	FillLayout layout = new FillLayout();
-	composite.setLayout(layout);
-		
-	listViewer = new ListViewer(composite);
-		
-	int index = addPage(composite);		
-	setPageText(index, "Preview");		
-}
-```
-
-   - implement save methods by delegating them on the `textEditor` widget
-```java
-private TextEditor textEditor;
-private ListViewer listViewer;
-
 // this method creates visual representation of all pages from various SWT
 // widgets and controls.
 @Override
@@ -143,6 +101,49 @@ private void createPage1() {
 
     int index = addPage(composite);
     setPageText(index, "Preview");
+}
+```
+
+   - implement save methods by delegating them on the `textEditor` widget
+```java
+@Override
+public void doSave(IProgressMonitor monitor) {
+    // tell editor to save its content
+    textEditor.doSave(monitor);
+}
+
+@Override
+public void doSaveAs() {
+    textEditor.doSaveAs();
+}
+
+@Override
+public boolean isSaveAsAllowed() {
+    return true;
+}
+
+// notification that some page (tab) has been activated (displayed)
+@Override
+protected void pageChange(int newPageIndex) {
+    super.pageChange(newPageIndex);
+
+    if (newPageIndex == 1) {
+        // our list has been activated -> fill it with current data
+
+        // get the whole content of the text editor
+        String editorText = textEditor.getDocumentProvider().getDocument(getEditorInput()).get();
+
+        StringTokenizer tokenizer = new StringTokenizer(editorText, "\t\n\r\f");
+
+        // remove old content
+        listViewer.getList().removeAll();
+
+        int i = 0;
+        while (tokenizer.hasMoreTokens()) {
+            listViewer.add(i + ": " + tokenizer.nextToken());
+            i++;
+        }
+    }
 }
 ```
 
