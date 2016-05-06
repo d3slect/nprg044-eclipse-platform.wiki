@@ -105,6 +105,7 @@ private void createPage1() {
 ```
 
    - implement save methods by delegating them on the `textEditor` widget
+
 ```java
 @Override
 public void doSave(IProgressMonitor monitor) {
