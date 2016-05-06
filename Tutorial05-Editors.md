@@ -188,28 +188,34 @@ The class `TextEditor` is highly configurable and supports:
   - implement the class `cz.cuni.mff.d3s.nprg044.twitter.editor.text.MarkdownTextEditor` extending the class `TextEditor`
 ```java
 public class MarkdownTextEditor extends TextEditor {
-	
-	private ColorManager colorManager;
-	
-	@Override
-	protected void initializeEditor() {
-		super.initializeEditor();
-		
-		colorManager = new ColorManager();
-		
-		// setup configuration of some graphical presentation aspects of the editor's raw content
-		setSourceViewerConfiguration(new MarkdownTextEditorConfiguration(colorManager));
-		
-		// setup document provider
-		setDocumentProvider(new MarkdownTextDocumentProvider());
-	}	
-		
-	@Override
-	public void dispose() {
-		colorManager.dispose();
-		
-		super.dispose();
-	}
+
+    public static final String ID = "cz.cuni.mff.d3s.nprg044.twitter.editor.MarkdownTextEditor";
+
+    private ColorManager colorManager;
+
+    // page that will show the text structure (headings)
+    private MarkdownTextOutlinePage outlinePage;
+
+    @Override
+    protected void initializeEditor() {
+        super.initializeEditor();
+
+        colorManager = new ColorManager();
+
+        // setup configuration of some graphical presentation aspects of the
+        // editor's raw content
+        setSourceViewerConfiguration(new MarkdownTextEditorConfiguration(colorManager));
+
+        // setup document provider
+        setDocumentProvider(new MarkdownTextDocumentProvider());
+    }
+
+    @Override
+    public void dispose() {
+        colorManager.dispose();
+
+        super.dispose();
+    }
 }
 ```
 
@@ -234,29 +240,29 @@ Document provider can also provide information about hidden annotations (i.e., t
 Implement the class `MarkdownTextDocumentProvider`:
 ```java
 public class MarkdownTextDocumentProvider extends FileDocumentProvider {
-	/**
-	 * Return an IDocument object that allows to work with the actual text representation
-	 * of the document shown in the editor widget (control) - to access lines, chars,
-	 * update the current position, replace text fragments, and so on.
-	 */
-	@Override
-	protected IDocument createDocument(Object element) throws CoreException {		
-		IDocument document = super.createDocument(element);
-		
-		// register the document partitioner
-		if (document != null) {
-			IDocumentPartitioner partitioner = new FastPartitioner(
-					new MarkdownTextPartitionScanner(), 
-					MarkdownTextPartitionScanner.LEGAL_CONTENT_TYPES
-				);
-			
-			// connect the partitioner with the document
-			partitioner.connect(document);
-			document.setDocumentPartitioner(partitioner);
-		}
-				
-		return document;
-	}
+
+    /**
+     * Return an IDocument object that allows to work with the actual text
+     * representation of the document shown in the editor widget (control) - to
+     * access lines, chars, update the current position, replace text fragments,
+     * and so on.
+     */
+    @Override
+    protected IDocument createDocument(Object element) throws CoreException {
+        IDocument document = super.createDocument(element);
+
+        // register the document partitioner
+        if (document != null) {
+            IDocumentPartitioner partitioner = new FastPartitioner(new MarkdownTextPartitionScanner(),
+                    MarkdownTextPartitionScanner.LEGAL_CONTENT_TYPES);
+
+            // connect the partitioner with the document
+            partitioner.connect(document);
+            document.setDocumentPartitioner(partitioner);
+        }
+
+        return document;
+    }
 }
 ```
 
@@ -273,25 +279,25 @@ public class MarkdownTextPartitionScanner extends RuleBasedPartitionScanner {
     public static final String MARKDOWN_H2 = "__markdown_h2";
     public static final String MARKDOWN_BOLD = "__markdown_bold";
     public static final String MARKDOWN_ITALICS = "__markdown_italics";
-    
-    public static final String[] LEGAL_CONTENT_TYPES = {MARKDOWN_H1, MARKDOWN_H2, MARKDOWN_BOLD, MARKDOWN_ITALICS};
-    
+
+    public static final String[] LEGAL_CONTENT_TYPES = { MARKDOWN_H1, MARKDOWN_H2, MARKDOWN_BOLD, MARKDOWN_ITALICS };
+
     public static final int NUMBER_OF_RULES = 4;
-    
+
     public MarkdownTextPartitionScanner() {
-            IToken heading1 = new Token(MARKDOWN_H1);
-            IToken heading2 = new Token(MARKDOWN_H2);
-            IToken bold = new Token(MARKDOWN_BOLD);
-            IToken italics = new Token(MARKDOWN_ITALICS);
-            
-            // the order of rules is very important !!
-            IPredicateRule[] rules = new IPredicateRule[NUMBER_OF_RULES];
-            rules[0] = new PatternRule("==", "==", heading2, (char) 0, false);
-            rules[1] = new PatternRule("=", "=", heading1, (char) 0, false);                
-            rules[2] = new MultiLineRule("*", "*", bold);                   
-            rules[3] = new MultiLineRule("_", "_", italics);
-            
-            setPredicateRules(rules);
+        IToken heading1 = new Token(MARKDOWN_H1);
+        IToken heading2 = new Token(MARKDOWN_H2);
+        IToken bold = new Token(MARKDOWN_BOLD);
+        IToken italics = new Token(MARKDOWN_ITALICS);
+
+        // the order of rules is very important !!
+        IPredicateRule[] rules = new IPredicateRule[NUMBER_OF_RULES];
+        rules[0] = new PatternRule("==", "==", heading2, (char) 0, false);
+        rules[1] = new PatternRule("=", "=", heading1, (char) 0, false);
+        rules[2] = new MultiLineRule("*", "*", bold);
+        rules[3] = new MultiLineRule("_", "_", italics);
+
+        setPredicateRules(rules);
     }
 }
 ```
@@ -315,18 +321,22 @@ The class `TextEditor` internally uses the `SourceViewer` JFace widget (see the 
     - the rest of the text is represented by `IDocument.DEFAULT_CONTENT_TYPE` (the default content type)
 ```java
 public class MarkdownTextEditorConfiguration extends SourceViewerConfiguration {
-
-    private ColorManager colorManager;
     
+    private ColorManager colorManager;
+
     public MarkdownTextEditorConfiguration(ColorManager colorManager) {
         this.colorManager = colorManager;
     }
 
+    /**
+     * Register supported content types of the document partitions. We have four
+     * custom types and the default one.
+     */
     @Override
     public String[] getConfiguredContentTypes(ISourceViewer sourceViewer) {
-        return new String[] { IDocument.DEFAULT_CONTENT_TYPE,
+        return new String[] { IDocument.DEFAULT_CONTENT_TYPE, 
                 MarkdownTextPartitionScanner.MARKDOWN_H1,
-                MarkdownTextPartitionScanner.MARKDOWN_H2,
+                MarkdownTextPartitionScanner.MARKDOWN_H2, 
                 MarkdownTextPartitionScanner.MARKDOWN_BOLD,
                 MarkdownTextPartitionScanner.MARKDOWN_ITALICS };
     }
@@ -413,33 +423,33 @@ public ITextHover getTextHover(ISourceViewer sourceViewer, String contentType) {
  * Instance of this class provide text to be shown in the hover popup windows.
  */
 public class MarkdownTextHover implements ITextHover, ITextHoverExtension2 {
-	// return information to be shown when the cursor is on the given region
-	@Override
-	public Object getHoverInfo2(ITextViewer textViewer, IRegion hoverRegion) {
-		try {
-			return textViewer.getDocument().getPartition(hoverRegion.getOffset()).toString();
-		} 
-		catch (BadLocationException e) {
-			return "No info because of " + e.getMessage();			
-		}
-	}
+    // return information to be shown when the cursor is on the given region
+    @Override
+    public Object getHoverInfo2(ITextViewer textViewer, IRegion hoverRegion) {
+        try {
+            return textViewer.getDocument().getPartition(hoverRegion.getOffset()).toString();
+        } catch (BadLocationException e) {
+            return "No info because of " + e.getMessage();
+        }
+    }
 
-	// just an old version of the API method that returns only strings
-	@Override
-	public String getHoverInfo(ITextViewer textViewer, IRegion hoverRegion) {		
-		return getHoverInfo2(textViewer, hoverRegion).toString();
-	}
+    // just an old version of the API method that returns only strings
+    @Override
+    public String getHoverInfo(ITextViewer textViewer, IRegion hoverRegion) {
+        return getHoverInfo2(textViewer, hoverRegion).toString();
+    }
 
-	// returns the region object for a given position in the text editor
-	@Override
-	public IRegion getHoverRegion(ITextViewer textViewer, int offset) {
-		Point selection = textViewer.getSelectedRange();
-		if (selection.x <= offset && offset < selection.x + selection.y) {
-			return new Region(selection.x, selection.y);
-		}
-		// if no text is selected then we return a region of the size 0 (a single character)
-		return new Region(offset, 0);
-	}
+    // returns the region object for a given position in the text editor
+    @Override
+    public IRegion getHoverRegion(ITextViewer textViewer, int offset) {
+        Point selection = textViewer.getSelectedRange();
+        if (selection.x <= offset && offset < selection.x + selection.y) {
+            return new Region(selection.x, selection.y);
+        }
+        // if no text is selected then we return a region of the size 0 (a
+        // single character)
+        return new Region(offset, 0);
+    }
 }
 ```
 
@@ -449,21 +459,22 @@ Different content assistants (e.g., for code completion) can be registered for e
 ```java
 @Override
 public IContentAssistant getContentAssistant(ISourceViewer sourceViewer) {
-	ContentAssistant assistant = new ContentAssistant();
-	IContentAssistProcessor sharedProcessor = new MarkdownContentAssistProcessor();
-		
-	// define assist processor for each content type -> we use the same for all types here
-	assistant.setContentAssistProcessor(sharedProcessor, IDocument.DEFAULT_CONTENT_TYPE);
-	assistant.setContentAssistProcessor(sharedProcessor, MarkdownTextPartitionScanner.MARKDOWN_H1);
-	assistant.setContentAssistProcessor(sharedProcessor, MarkdownTextPartitionScanner.MARKDOWN_H2);
-	assistant.setContentAssistProcessor(sharedProcessor, MarkdownTextPartitionScanner.MARKDOWN_BOLD);
-	assistant.setContentAssistProcessor(sharedProcessor, MarkdownTextPartitionScanner.MARKDOWN_ITALICS);		
-		
-	assistant.setEmptyMessage("Sorry, no hint for you :-/");
-	assistant.enableAutoActivation(true);
-	assistant.setAutoActivationDelay(500);
-	
-	return assistant;
+    ContentAssistant assistant = new ContentAssistant();
+    IContentAssistProcessor sharedProcessor = new MarkdownContentAssistProcessor();
+
+    // define assist processor for each content type -> we use the same for
+    // all types here
+    assistant.setContentAssistProcessor(sharedProcessor, IDocument.DEFAULT_CONTENT_TYPE);
+    assistant.setContentAssistProcessor(sharedProcessor, MarkdownTextPartitionScanner.MARKDOWN_H1);
+    assistant.setContentAssistProcessor(sharedProcessor, MarkdownTextPartitionScanner.MARKDOWN_H2);
+    assistant.setContentAssistProcessor(sharedProcessor, MarkdownTextPartitionScanner.MARKDOWN_BOLD);
+    assistant.setContentAssistProcessor(sharedProcessor, MarkdownTextPartitionScanner.MARKDOWN_ITALICS);
+
+    assistant.setEmptyMessage("Sorry, no hint for you :-/");
+    assistant.enableAutoActivation(true);
+    assistant.setAutoActivationDelay(500);
+
+    return assistant;
 }
 ```
 
@@ -528,33 +539,33 @@ We want to support the *Ctrl+B* shortcut to mark bold text in the editor:
 ```java
 public class MarkBoldHandler {
 
-	@Execute
-	public void exec(ESelectionService selectionService, @Named(IServiceConstants.ACTIVE_PART) MPart part) {
-		Object partObject = part.getObject();
+    @Execute
+    public void exec(ESelectionService selectionService, @Named(IServiceConstants.ACTIVE_PART) MPart part) {
+        Object partObject = part.getObject();
 
-		if (partObject instanceof CompatibilityEditor) {
-			CompatibilityEditor compatibilityEditor = (CompatibilityEditor) partObject;
-			if (compatibilityEditor.getEditor() instanceof TextEditor) {
-				TextEditor editor = (TextEditor) compatibilityEditor.getEditor();
+        if (partObject instanceof CompatibilityEditor) {
+            CompatibilityEditor compatibilityEditor = (CompatibilityEditor) partObject;
+            if (compatibilityEditor.getEditor() instanceof TextEditor) {
+                TextEditor editor = (TextEditor) compatibilityEditor.getEditor();
 
-				// get current selection in the text editor
-				Object selection = selectionService.getSelection();
+                // get current selection in the text editor
+                Object selection = selectionService.getSelection();
 
-				if (selection instanceof TextSelection) {
-					IDocument document = editor.getDocumentProvider().getDocument(editor.getEditorInput());
-					TextSelection textSelection = (TextSelection) selection;
-					try {
-						// put selection into **...** (mark symbol for bold
-						// text)
-						document.replace(textSelection.getOffset(), textSelection.getLength(),
-								"**" + textSelection.getText() + "**");
-					} catch (BadLocationException e) {
-						e.printStackTrace();
-					}
-				}
-			}
-		}
-	}
+                if (selection instanceof TextSelection) {
+                    IDocument document = editor.getDocumentProvider().getDocument(editor.getEditorInput());
+                    TextSelection textSelection = (TextSelection) selection;
+                    try {
+                        // put selection into **...** (mark symbol for bold
+                        // text)
+                        document.replace(textSelection.getOffset(), textSelection.getLength(),
+                                "**" + textSelection.getText() + "**");
+                    } catch (BadLocationException e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+        }
+    }
 
 }
 ```
