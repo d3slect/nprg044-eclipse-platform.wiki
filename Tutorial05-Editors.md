@@ -519,48 +519,53 @@ public class MarkdownContentAssistProcessor implements IContentAssistProcessor {
 #### Text manipulation
 
 We want to support the *Ctrl+B* shortcut to mark bold text in the editor:
+  - add the model fragment to the project
+  - add *Model Fragment Definition* with *Feature Name* `commands` and *Extended Element ID* `org.eclipse.e4.legacy.ide.application`
+    - add *Command* subelement with *Name* `Bold` and *ID* `cz.cuni.mff.d3s.nprg044.twitter.editor.MarkBoldCommand`
+  - add *Model Fragment Definition* with *Feature Name* `handlers` and *Extended Element ID* `org.eclipse.e4.legacy.ide.application`
+    - add *Handler* subelement with *ID* `cz.cuni.mff.d3s.nprg044.twitter.editor.MarkBoldHandler` and *Command* `cz.cuni.mff.d3s.nprg044.twitter.editor.MarkBoldCommand`
+      - as *Class URI* add following implementation which recognizes selection and encapsulates it with the `**` marks:
 
-  - add the extension `org.eclipse.ui.commands`
-   - add a new command `cz.cuni.mff.d3s.nprg044.twitter.editor.MarkBoldCommand`
-    - implement a *default handler* `cz.cuni.mff.d3s.nprg044.twitter.editor.text.commands.MarkBoldHandler`
-      - recognizes selection and encapsulates it with the `**` marks
 ```java
-public class MarkBoldHandler extends AbstractHandler {
+public class MarkBoldHandler {
 
-	@Override
-	public Object execute(ExecutionEvent event) throws ExecutionException {
-		IEditorPart editorPart = HandlerUtil.getActiveEditor(event);
-		
-		if (editorPart instanceof TextEditor) {
-			// get current selection in the text editor
-			ISelection selection = HandlerUtil.getCurrentSelection(event);
-			
-			if (selection instanceof TextSelection) {
-				TextEditor editor = (TextEditor) editorPart;
-				IDocument document = editor.getDocumentProvider().getDocument(editor.getEditorInput());				
-				TextSelection textSelection = (TextSelection) selection;
-				try {
-					// put selection into **...** (mark symbol for bold text)
-					document.replace(textSelection.getOffset(), textSelection.getLength(), "**" + textSelection.getText()+ "**");
-				}
-				catch (BadLocationException e) {
-					e.printStackTrace();
+	@Execute
+	public void exec(ESelectionService selectionService, @Named(IServiceConstants.ACTIVE_PART) MPart part) {
+		Object partObject = part.getObject();
+
+		if (partObject instanceof CompatibilityEditor) {
+			CompatibilityEditor compatibilityEditor = (CompatibilityEditor) partObject;
+			if (compatibilityEditor.getEditor() instanceof TextEditor) {
+				TextEditor editor = (TextEditor) compatibilityEditor.getEditor();
+
+				// get current selection in the text editor
+				Object selection = selectionService.getSelection();
+
+				if (selection instanceof TextSelection) {
+					IDocument document = editor.getDocumentProvider().getDocument(editor.getEditorInput());
+					TextSelection textSelection = (TextSelection) selection;
+					try {
+						// put selection into **...** (mark symbol for bold
+						// text)
+						document.replace(textSelection.getOffset(), textSelection.getLength(),
+								"**" + textSelection.getText() + "**");
+					} catch (BadLocationException e) {
+						e.printStackTrace();
+					}
 				}
 			}
 		}
-		
-		return null;
 	}
+
 }
 ```
 
 Now it is necessary to associate the command with the key-binding:
-  - add the extension `org.eclipse.ui.bindings`
-   - *commandId* = `cz.cuni.mff.d3s.nprg044.twitter.editor.MarkBoldCommand`
-   - *sequence* = `M1+B`
-   - *schemeId* = `org.eclipse.ui.defaultAcceleratorConfiguration`
-   - *contextId* =`org.eclipse.ui.textEditorScope`
-     - context: we want to activate the key-binding only inside `TextEditor`
+  - add *Model Fragment Definition* with *Feature Name* `bindings` and *Extended Element ID* `org.eclipse.ui.textEditorScope`
+    - note that the Extended Element ID is different from previous examples - now it identifies binding context of the `TextEditor` (want to activate the key-binding only inside the editor). 
+    - add *KeyBinding* subelement
+      - *Sequence* = `M1+B`
+      - *Command* = `cz.cuni.mff.d3s.nprg044.twitter.editor.MarkBoldCommand`
 
 <table>
   <tr><td>Interfaces <code>IDocumentProvider</code>, <code>IDocument</code>, <code>ISourceViewer</code> and other interfaces evolve during the development of Eclipse. Hence, there are often several extensions of the base interface, e.g., <code>IDocumentProviderExtension2</code>. All of them are typically implemented by a common base class (e.g., <code>SourceViewer</code> in case of the interface <code>ISourceViewer</code>)</td></tr>
