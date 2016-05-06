@@ -416,7 +416,7 @@ To support hovers in the text, add the following method to the implementation of
 ```java
 @Override
 public ITextHover getTextHover(ISourceViewer sourceViewer, String contentType) {
-	return new MarkdownTextHover();
+    return new MarkdownTextHover();
 }
 
 /**
