@@ -589,26 +589,26 @@ A typical way of providing the implementation is via the `IAdaptable` interface:
  - text editor `MarkdownTextEditor` implements an adapter for the `IContentOutlinePage` interface
    - override the `getAdapter` method:
      ```java
-     // page that will show the text structure (headings)
-     private MarkdownTextOutlinePage outlinePage;
-     
-     /**
-      * Returns an object of the IContentOutlinePage class that is associated
-      * with this editor. The page is displayed inside the outline window.
-      */
-     @Override
-     public Object getAdapter(@SuppressWarnings("rawtypes") Class adapter) {
-         if (IContentOutlinePage.class.equals(adapter)) {
-             if (outlinePage == null) {
-                 outlinePage = new MarkdownTextOutlinePage();
-                 outlinePage.setInput(getDocumentProvider().getDocument(getEditorInput()));
-             }
-     
-             return outlinePage;
-         }
-     
-         return super.getAdapter(adapter);
-     }
+    // page that will show the text structure (headings)
+    private MarkdownTextOutlinePage outlinePage;
+
+    /**
+     * Returns an object of the IContentOutlinePage class that is associated
+     * with this editor. The page is displayed inside the outline window.
+     */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    @Override
+    public Object getAdapter(Class adapter) {
+        if (IContentOutlinePage.class.equals(adapter)) {
+            if (outlinePage == null) {
+                outlinePage = new MarkdownTextOutlinePage();
+                outlinePage.setInput(getDocumentProvider().getDocument(getEditorInput()));
+
+            return outlinePage;
+        }
+
+        return super.getAdapter(adapter);
+    }
      ```
  - the class `MarkdownTextOutlinePage` implements the interface `IContentOutlinePage` via extending the support class `ContentOutlinePage`
    - override the method `createControl` and provide appropriate content provider and label provider
