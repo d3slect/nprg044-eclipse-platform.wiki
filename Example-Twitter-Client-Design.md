@@ -1,7 +1,5 @@
 # Example: Twitter client
 
-<wiki:toc max_depth="2" />
-
 ## Scenario
 
 Create a Twitter client as an updateable Eclipse application (PDE as well as standalone RCP). It should allow displaying users' statuses, posting a new message, etc.
