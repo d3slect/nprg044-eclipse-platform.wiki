@@ -1,10 +1,10 @@
 - [Introduction](Home)
 - Tutorial structure
-  - [OSGi basics](Tutorial01 OSGi Basics)
-  - [Eclipse basics](Tutorial02 Eclipse Basics)
-  - [UI basics and views](Tutorial03 UI basics and views)
-  - [Advanced UI, perspectives, wizards, and jobs](Tutorial04 Advanced UI)
-  - [Editors](Tutorial05 Editors)
-  - [Product branding and updating](Tutorial06 Branding)
+  - [[OSGi basics|Tutorial01-OSGi-Basics]]
+  - [[Eclipse basics|Tutorial02-Eclipse-Basics]]
+  - [[UI basics and views|Tutorial03 UI basics and views]]
+  - [[Advanced UI, perspectives, wizards, and jobs|Tutorial04 Advanced UI]]
+  - [[Editors|Tutorial05 Editors]]
+  - [[Product branding and updating|Tutorial06 Branding]]
 - Examples
-  - [Twitter Client](Example Twitter Client Design)
+  - [[Twitter Client|Example Twitter Client Design]]
