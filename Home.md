@@ -1,4 +1,4 @@
-# Eclipse Platform Classes 2015-16 
+# Eclipse Platform Classes 2016-17
 
 This is a tutorial for the Eclipse-related part of the course [Netbeans and Eclipse platforms - NPRG044](http://is.cuni.cz/studium/eng/predmety/index.php?do=predmet&kod=NPRG044).
 
