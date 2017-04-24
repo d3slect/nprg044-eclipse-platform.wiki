@@ -207,8 +207,6 @@ Copy file `twitter4j.properties` into `src` folder before running.
 
 <table><tr><td>Note: In the following example we will mix Eclipse 4.x and 3.x API, because current 4.x implementation doesn't support adaptation for Properties view. Eclipse 3.x and 4.x use different mechanism for selection listening which can be used together only in the Eclipse Neon (4.6 M6 or newer) version (see https://bugs.eclipse.org/bugs/show_bug.cgi?id=403930).</td></tr></table>
 
-- download Eclipse Neon 4.6 M6 from http://www.eclipse.org/downloads/packages/eclipse-rcp-and-rap-developers/neonm6
-
 Eclipse *parts* (*views* and *editors*) are in e4 declared in *application model* and their implementation is defined in annotated POJO classes.
  - create controls in method annotated with `@PostConstruct`, add `Composite parent` as a parameter (and additional service parameters if needed).
  - use `@Inject` for fields or methods that should be injected by dependency injection framework.
