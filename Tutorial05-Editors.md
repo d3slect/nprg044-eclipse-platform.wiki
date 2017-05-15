@@ -588,7 +588,8 @@ A typical way of providing the implementation is via the `IAdaptable` interface:
 
  - text editor `MarkdownTextEditor` implements an adapter for the `IContentOutlinePage` interface
    - override the `getAdapter` method:
-     ```java
+
+    ```java
     // page that will show the text structure (headings)
     private MarkdownTextOutlinePage outlinePage;
 
