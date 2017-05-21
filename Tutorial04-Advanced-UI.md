@@ -3,7 +3,7 @@
 - [Workbench UI](#workbench-ui)
   - [Commands in Views](#commands-in-views)
   - [Property sheet](#property-sheet)
-  - [Selection service](#selection-service)
+  - [Selection listening](#selection-listening)
 - [Perspective](#perspective)
   - [Perspective extension](#perspective-extension)
 - [Wizards](#wizards)
